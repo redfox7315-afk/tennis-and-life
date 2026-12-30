@@ -138,7 +138,7 @@ details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{
 /* 공지, 설치 안내, 체험 시작 */
 .ntc{grid-template-columns:minmax(0,1fr) auto 16px}.ntc:not(:has(.gauge)){grid-template-columns:minmax(0,1fr) 16px}.ntc>span:first-child{display:grid;gap:2px}.ntc b{font-size:18px;font-weight:700;letter-spacing:-.025em}.ntc .gauge b{font-size:23px;font-weight:600;letter-spacing:0}.ntc>.ic{color:var(--edge)}.ntc .row{gap:4px 8px}.ell{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nb{font-size:17px;line-height:1.65}
 .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar)}.prog.full{margin-top:8px}.prog.full i{width:100%;height:8px}
-.page>section.nw.nw.nw{padding:0 20px 0 0;display:flex;align-items:stretch}.nw button{border:0;background:none;min-height:58px;text-align:left}.nw button:first-child{flex:1;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 20px}.nw b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nw .ic{color:var(--go)}.nw button:last-child{flex:none;font-size:15px;font-weight:500}
+.nw .hd{align-items:center;margin-bottom:4px}.nw .nr{width:100%;display:flex;align-items:center;gap:8px;min-height:46px;padding:0;border:0;border-top:1px solid var(--line);background:none;text-align:left}.nw .hd+.nr{border-top:0}.nw .nr b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nw .nr>.mute{flex:none;font-size:14px}
 .page>section.ins.ins.ins{display:grid;grid-template-columns:40px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:12px 8px 12px 20px}.ins span b,.ins span span{display:block;line-height:1.35}.ins .xx{margin:0}
 .how{margin:0;padding:0;list-style:none;display:grid;gap:14px}.how li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;font-weight:500}.how .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--go);font-size:19px}
 .start{max-width:560px;min-height:100vh;margin:auto;background:var(--bg)}.start .top{position:relative;isolation:isolate;overflow:hidden;background:var(--out);color:#fff;min-height:330px;display:flex;align-items:flex-end;padding:28px 24px 64px;--x:128px;--y:150px;--b:176px}.start .top p{color:rgb(255 255 255/.86);font-weight:600}.start .top h1{color:#fff;font-size:42px}
@@ -241,7 +241,7 @@ summary{min-height:48px;gap:11px}details .in{padding-bottom:16px}.goal{font-size
 .tabs{padding:2px 6px calc(2px + env(safe-area-inset-bottom,0px))}.tabs a,.tabs button{min-height:49px;gap:2px;font-size:13px}.tabs .ic{width:22px;height:22px}.tabs i{top:1px;min-width:17px;height:17px;font-size:13px;line-height:17px}.mnu .item{min-height:50px}.mnu b{font-size:16px}
 .me .band{padding:12px 20px 2px}.me .page{padding-top:0}.me .hero{padding:16px 20px 18px;--x:66px;--y:78px;--b:92px}.me .page,.me .half{gap:8px}.me .card,.me .page>section:not(.half,.bare,.hero),.me .page>section.half>div{padding:18px 20px}
 .home .hi{font-size:15.5px}.cnt0{display:flex;align-items:baseline;gap:8px;margin-top:10px}.cnt0 .big{margin:0 0 0 -2px}.big{font-size:76px}.cnt0 .un{margin:0;font-size:17px}.home .balls{margin-top:12px}.hero .balls i{width:21px;height:21px}.hero .balls.m i{width:18px;height:18px}.home .sub{margin-top:9px;font-size:13.5px}.lvh .big{margin:8px 0 0 -2px}.lvh .big small{font-size:.36em}.lvh .ln{font-size:19px}.me .lvh{--x:70px;--y:84px}
-.nw button{min-height:46px}.nw button:last-child{font-size:13.5px}.nx{margin-top:8px;gap:13px}.nx .n{font-size:32px}.nx b{font-size:15.5px}.nx p{font-size:14px}.tix{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:12px}.tix>*{padding:8px 2px;border-radius:11px;gap:1px;font-size:13px}.tix .n{font-size:21px}.tix .n+.n{font-size:15.5px}.tix em{font-size:13px;margin-top:1px}
+.page>section.nw.nw.nw,.two .nw.nw.nw{padding:10px 20px 6px}.nw .hd{margin-bottom:0}.nw .nr{min-height:40px}.nw .nr>.mute{font-size:13px}.nx{margin-top:8px;gap:13px}.nx .n{font-size:32px}.nx b{font-size:15.5px}.nx p{font-size:14px}.tix{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:12px}.tix>*{padding:8px 2px;border-radius:11px;gap:1px;font-size:13px}.tix .n{font-size:21px}.tix .n+.n{font-size:15.5px}.tix em{font-size:13px;margin-top:1px}
 .lvcard{padding:15px 20px}.lvcard .lv{width:44px;height:44px;font-size:23px}.lvcard b{font-size:16.5px}.lvcard .ticks{margin-top:6px}.ticks i{height:6px}.mini{padding:14px 0}.mini .n{font-size:26px}.mini .mute{font-size:13px}.pair{padding:9px 0}.pair .n{font-size:19px}.pair span{font-size:13.5px}.dia{padding:10px 0}.dia .n{font-size:21px}.dia .n span{font-size:13px}.sum{font-size:34px}.sum small{font-size:16px}
 .cal{gap:3px 0}.cal .d{width:36px;height:36px;font-size:16px}.cal .w{font-size:13px}.cap{margin-top:-2px}
 .login h1{font-size:33px}
@@ -250,6 +250,8 @@ dialog h2{font-size:19px}dialog header{padding:14px 16px 6px 20px}dialog form{ga
 dialog :is(input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=time],select,textarea){min-height:44px;font-size:16px;padding-block:8px}
 .sw2 button{min-height:36px;font-size:14px}.sw2 button+button{font-size:16.5px}
 }}
+/* 폭이 아주 좁은 휴대폰: 날짜와 단추가 겹치지 않게 */
+@media(max-width:350px){:root[data-size=s] .td h1 span{display:block;margin:0}:root[data-size=s] .next{column-gap:9px}:root[data-size=s] .next .tm{font-size:32px}:root[data-size=s] .next .t2 p{white-space:normal}:root[data-size=s] .next .acts .btn{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -1443,7 +1445,7 @@ V.today = () => {
   return h`<header class="band td"><div class="hd"><h1>${d === today ? '오늘 수업' : '수업'} <span>${mdw(d)}</span></h1><div class="row">${d !== today ? h`<button class="btn sm" data-a="date" data-v="${today}">오늘로</button>` : ''}<button class="btn sm sq" data-a="date" data-v="${addDays(d, -7)}" aria-label="지난주">${ic('prev', 's')}</button><button class="btn sm sq" data-a="date" data-v="${addDays(d, 7)}" aria-label="다음 주">${ic('next', 's')}</button><button class="btn sm" data-a="open" data-dlg="add" data-d="${d}" aria-label="수업 추가">${ic('plus', 's')}<span class="wd">수업 추가</span></button></div></div>
   <div class="days">${[0, 1, 2, 3, 4, 5, 6].map(i => { const k = addDays(mon, i), c = day(k).length; return h`<button data-a="date" data-v="${k}" aria-pressed="${String(k === d)}" class="${k === today ? 'on' : ''}">${k === today ? '오늘' : DOW[dow(k)]}<b class="n">${+k.slice(8)}</b>${S.closures[k] ? '휴관' : c ? `${c}명` : '–'}</button>`; })}</div></header>
   ${secs.length ? h`<div class="chips" role="group" aria-label="챙길 일">${secs.map(([, t, a]) => h`<button class="${URGENT.includes(t) ? 'hot' : ''}" data-a="open" data-dlg="todo" data-v="${t}">${t}<b class="n">${a.length}</b></button>`)}</div>` : ''}
-  <div class="page two"><div>${nx ? nextCard(nx) : ''}<section class="card"><div class="hd"><h2>${list.length ? `${list.length}명 수업` : '수업'}</h2>${list.length ? h`<div class="row"><span class="prog"><i><u style="width:${100 * done / list.length}%"></u></i>${done}명 확인</span>${ready.length > 1 ? h`<button class="btn sm" data-a="markAll">시작한 ${ready.length}명 모두 출석</button>` : ''}</div>` : ''}</div>${coachSeg()}
+  <div class="page two"><div>${d === today && Object.keys(S.members).length ? noticeCard() : ''}${nx ? nextCard(nx) : ''}<section class="card"><div class="hd"><h2>${list.length ? `${list.length}명 수업` : '수업'}</h2>${list.length ? h`<div class="row"><span class="prog"><i><u style="width:${100 * done / list.length}%"></u></i>${done}명 확인</span>${ready.length > 1 ? h`<button class="btn sm" data-a="markAll">시작한 ${ready.length}명 모두 출석</button>` : ''}</div>` : ''}</div>${coachSeg()}
   ${S.closures[d] ? h`<p class="empty">휴관일입니다. ${S.closures[d].reason}</p>` : !list.length ? h`<div class="empty"><p>이 날은 잡힌 수업이 없습니다.</p>${Object.keys(S.members).length ? '' : h`<div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" data-a="open" data-dlg="member">첫 회원 등록하기</button><button class="btn" data-a="open" data-dlg="import">구글시트에서 가져오기</button></div>`}</div>` : times.map(t => h`<div class="slot ${nx?.time === t ? 'now' : ''}"><span class="n">${t}</span><div>${list.filter(l => l.time === t).map(lessonRow)}</div></div>`)}</section></div>
   <aside class="todo"><section class="card"><h2>챙길 일</h2>${secs.map(([icon, title, arr, body, to]) => { const o = cur === title, k = title === '이번 주 평가' ? n : 5; return h`<button class="tg ${URGENT.includes(title) ? 'hot' : ''}" data-a="todo" data-v="${title}" data-o="${String(o)}" aria-expanded="${String(o)}">${ic(icon)}${title}<span class="n">${arr.length}</span>${ic('next', 's')}</button>${o ? h`<ul>${arr.slice(0, k).map(body)}${arr.length > k ? h`<li>${to ? h`<button class="link small" data-a="go" data-to="${to}">${arr.length - k}건 더 보기</button>` : h`<span class="small mute">외 ${arr.length - k}건</span>`}</li>` : ''}</ul>` : ''}`; })}
   ${secs.length ? '' : h`<p class="empty">챙길 일이 없습니다.</p>`}</section></aside></div>`;
@@ -1560,6 +1562,11 @@ const onAir = n => !n.until || n.until >= today;
 const audience = () => Object.values(S.members).filter(m => m.status !== 'left');
 const readOf = n => audience().filter(m => isRead(S, n.id, m.id)).length;
 const when = n => [n.date && md(n.date), n.until && (onAir(n) ? `${md(n.until)}까지 보임` : `${md(n.until)}에 내림`)].filter(Boolean).join(' · ');
+/** 오늘 화면의 공지: 바로 쓰고, 몇 명이 읽었는지 봄 */
+const noticeCard = () => {
+  const on = noticesOf(S, today), total = audience().length;
+  return h`<section class="card nw"><div class="hd"><h2>공지사항</h2><div class="row">${on.length ? h`<button class="link" data-a="go" data-to="notice">전체 ${on.length}</button>` : ''}<button class="btn sm" data-a="open" data-dlg="notice">공지 쓰기</button></div></div>${on.slice(0, 2).map(n => h`<button class="nr" data-a="open" data-dlg="noticeInfo" data-id="${n.id}">${n.pin ? h`<span class="tag a">고정</span>` : ''}<b>${n.title}</b><span class="mute">${n.id === 'old' ? '' : `${readOf(n)}/${total}명 읽음`}</span></button>`)}${on.length ? '' : h`<p class="mute">올린 공지가 없습니다. 쓴 공지는 모든 회원의 첫 화면에 보입니다.</p>`}</section>`;
+};
 V.notice = () => {
   const all = noticesOf(S), on = all.filter(onAir), off = all.filter(n => !onAir(n)), total = audience().length;
   const row = n => h`<button class="item ntc" data-a="open" data-dlg="noticeInfo" data-id="${n.id}"><span><span class="row">${n.pin ? h`<span class="tag a">고정</span>` : ''}<b>${n.title}</b></span><span class="mute ell">${n.body}</span><span class="small mute">${when(n)}</span></span>${n.id === 'old' ? h`<span></span>` : h`<span class="gauge"><b class="n">${readOf(n)}</b>/${total}명 읽음</span>`}${ic('next', 's')}</button>`;
@@ -1615,10 +1622,10 @@ M.home = (m, i) => {
   <section class="mini m2 bare"><div><p class="n">${mon.filter(l => l.status === 'attended').length}<small>회</small></p><p class="mute">이번 달 출석</p></div><div><p class="n">${num(i.paidMonth)}<small>원</small></p><p class="mute">이번 달 결제</p></div></section>
   ${s.phone ? h`<section class="row sp nowrap"><span><h3>센터에 문의</h3><span class="mute">${s.phone}</span></span><span class="row nowrap"><a class="btn sm" href="tel:${digits(s.phone)}">전화</a><a class="btn sm" href="sms:${digits(s.phone)}">문자</a></span></section>` : ''}</div>`;
 };
-/** 첫 화면의 공지 한 줄: 안 읽은 글이 먼저 */
+/** 회원 첫 화면의 공지: 안 읽은 글이 먼저 */
 const newsRow = m => {
-  const all = noticesOf(S, today), fresh = all.filter(n => !isRead(S, n.id, m.id)), n = fresh[0] || all[0];
-  return n ? h`<section class="nw"><button data-a="read" data-id="${n.id}">${ic('notice')}<b>${n.title}</b>${fresh.length ? h`<i class="dot" role="img" aria-label="안 읽은 공지"></i>` : ''}</button><button class="mute" data-a="go" data-to="news">전체 ${all.length}</button></section>` : '';
+  const all = noticesOf(S, today), old = n => isRead(S, n.id, m.id), list = [...all.filter(n => !old(n)), ...all.filter(old)];
+  return all.length ? h`<section class="nw"><div class="hd"><h2>공지사항</h2><button class="link" data-a="go" data-to="news">전체 ${all.length}</button></div>${list.slice(0, 2).map(n => h`<button class="nr" data-a="read" data-id="${n.id}">${old(n) ? '' : h`<i class="dot" role="img" aria-label="안 읽음"></i>`}<b>${n.title}</b><span class="mute">${n.date ? md(n.date) : ''}</span></button>`)}</section>` : '';
 };
 M.news = m => {
   const all = noticesOf(S, today);
