@@ -145,7 +145,7 @@ details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{
 .ntc{grid-template-columns:minmax(0,1fr) auto 16px}.ntc:not(:has(.gauge)){grid-template-columns:minmax(0,1fr) 16px}.ntc>span:first-child{display:grid;gap:2px}.ntc b{font-size:18px;font-weight:700;letter-spacing:-.025em}.ntc .gauge b{font-size:23px;font-weight:600;letter-spacing:0}.ntc>.ic{color:var(--edge)}.ntc .row{gap:4px 8px}.ell{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nb{font-size:17px;line-height:1.65}
 .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar)}.prog.full{margin-top:8px}.prog.full i{width:100%;height:8px}
 .nw .hd{align-items:center;margin-bottom:4px}.nw .nr{width:100%;display:flex;align-items:center;gap:8px;min-height:46px;padding:0;border:0;border-top:1px solid var(--line);background:none;text-align:left}.nw .hd+.nr{border-top:0}.nw .nr b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nw .nr>.mute{flex:none;font-size:14px}
-.page>section.ins.ins.ins{display:grid;grid-template-columns:40px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:12px 8px 12px 20px}.ins span b,.ins span span{display:block;line-height:1.35}.ins .xx{margin:0}
+:is(.page,.two>div)>section.ins.ins.ins{display:grid;grid-template-columns:40px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:12px 8px 12px 20px}.ins span b,.ins span span{display:block;line-height:1.35}.ins .xx{margin:0}
 .how{margin:0;padding:0;list-style:none;display:grid;gap:14px}.how li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;font-weight:500}.how .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--go);font-size:19px}
 .start{max-width:560px;min-height:100vh;margin:auto;background:var(--bg)}.start .top{position:relative;isolation:isolate;overflow:hidden;background:var(--out);color:#fff;min-height:340px;display:flex;align-items:flex-end;padding:28px 24px 64px;--x:128px;--y:114px;--b:176px}.start .top p{color:rgb(255 255 255/.86);font-weight:600}.start .top h1{color:#fff;font-size:42px}.start .top>div:last-child{width:100%}.start .top .logo{width:min(100%,430px)}.start .top p{margin-top:12px}
 .doors{position:relative;display:grid;gap:10px;margin:-40px 16px 0}.doors button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:96px;padding:16px 20px;border:0;border-radius:var(--r);background:var(--card);text-align:left;color:var(--mute);box-shadow:0 6px 22px rgb(4 26 15/.16)}.doors b{display:block;font-size:23px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}.doors .ic{color:var(--go)}
@@ -185,6 +185,8 @@ details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{
 .login>.btn{color:#fff;background:rgb(255 255 255/.16)}.login>.btn[hidden]{display:none}.login .art{width:min(400px,100%);display:grid;gap:12px}.login .art .brand{padding:0 0 10px}.login .brand .mark{display:none}.login h1{max-width:9em;font-size:40px}.login .art p:last-child{color:rgb(255 255 255/.86);max-width:17em}
 .login form{width:min(400px,100%);padding:26px 24px;border-radius:20px;display:grid;gap:18px;color:var(--ink);background:var(--card)}.login form .btn{min-height:52px;font-size:17px}.login form .link{text-align:center}
 
+/* 알림 */
+.ins .bi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--go)}.als{list-style:none;margin:0;padding:0;display:grid;gap:10px}.als li{display:grid;gap:1px}.alk{gap:8px}.alk .chk span{display:grid;gap:1px;padding:9px 0}.alk .chk b{font-weight:600}.alk .chk small{color:var(--mute);line-height:1.4}
 /* 요일 고르기 */
 .dsel{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:6px;align-items:stretch}.dsel .btn.sq{min-height:0;min-width:0;width:auto;height:auto;padding:0}.dself{min-width:0}.dsel .seg.tl{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr))}.dsel .seg.tl label{min-width:0;flex-direction:column;gap:1px;min-height:50px;padding:0;font-size:16px;line-height:1.25;color:var(--ink)}.dsel small{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:-.04em}
 /* 기술 습득 여섯 단계 */
@@ -1236,9 +1238,88 @@ function demoState(today) {
 return { demoState };
 })();
 
+const $alerts = (() => {
+const { DOW, cfg, schedule, blocks, memberInfo, todos, addDays, addMin, dow } = $core;
+// 알림 규칙: 누구에게, 언제, 어떤 문구로 알릴지 정함. 서버와 체험판이 함께 쓰고, 실제로 보내는 일은 하지 않음
+
+/** [종류, 이름, 설명]. 받는 사람이 종류마다 끌 수 있음 */
+const KINDS = {
+  member: [['notice', '공지사항', '새 공지가 올라오면'], ['lesson', '수업 미리 알림', '전날 저녁 8시와 수업 1시간 전'], ['change', '수업 변경', '수업과 보강이 잡히거나 취소되면, 결석 신청의 결과'], ['pass', '수강권과 보강 기한', '등록되거나 얼마 남지 않으면'], ['grow', '성장 기록', '새 평가와 승급']],
+  admin: [['request', '결석 신청', '회원이 신청하거나 취소하면'], ['daily', '아침 요약', '매일 아침 8시에 오늘 수업과 챙길 일']],
+};
+const day = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일 (${DOW[dow(d)]})`, cut = (s, n) => (s = s.replace(/\s+/g, ' ').trim()).length > n ? s.slice(0, n - 1) + '…' : s;
+const at = (S, l) => `${day(l.date)} ${l.time}${l.n > 1 ? `, ${l.n * cfg(S).lessonMin}분` : ''}`;
+const asked = (S, l) => l.parts.some(p => S.requests['r-' + p.id]?.status === 'pending');
+
+/** 방금 한 일(명령과 바뀐 기록)에서 생기는 알림. now는 { today, time } */
+const alertsFor = (S, type, changes, now) => {
+  const of = (coll, f) => changes.filter(c => c.coll === coll && f(c)), later = l => l.date + l.time > now.today + now.time, out = [];
+  const say = (to, kind, url, title, body = '') => out.push({ to, kind, url, title, body });
+  // 이어진 수업 여러 칸을 한 건으로
+  const one = list => blocks(S, list.filter(l => S.members[l.memberId]))[0], ask = list => list.length && { ...list[0], n: list.length };
+  if (type === 'notice.save' || type === 'closure.add') {
+    // 고친 글은 '다시 알리기'를 골랐을 때만
+    for (const { after: n } of of('notices', c => c.after && c.before?.createdAt !== c.after.createdAt)) if (!n.until || n.until >= now.today)
+      for (const m of Object.values(S.members)) if (m.status !== 'left') say(m.id, 'notice', '#news', n.title, cut(n.body, 140));
+  } else if (type === 'lesson.add') {
+    const l = one(of('lessons', c => c.after).map(c => c.after)); if (l && later(l)) say(l.memberId, 'change', '#home', l.type === 'makeup' ? '보강이 잡혔습니다' : '수업이 잡혔습니다', at(S, l));
+  } else if (type === 'lesson.cancel') {
+    const l = one(of('lessons', c => c.before && !c.after).map(c => c.before)); if (l && later(l)) say(l.memberId, 'change', '#home', l.type === 'makeup' ? '보강이 취소되었습니다' : '수업이 취소되었습니다', at(S, l));
+  } else if (type === 'lesson.mark') {
+    const r = ask(of('requests', c => c.before?.status === 'pending' && c.after?.status === 'approved').map(c => c.after));
+    if (r) say(r.memberId, 'change', '#home', '결석 신청이 승인되었습니다', `${at(S, r)}. ${of('lessons', c => c.after?.owed).length ? '보강으로 받을 수 있습니다.' : '회차는 차감되지 않습니다.'}`);
+  } else if (type === 'request.decline') {
+    const r = ask(of('requests', c => c.after?.status === 'declined').map(c => c.after)); if (r) say(r.memberId, 'change', '#home', '결석 신청이 승인되지 않았습니다', `${at(S, r)}. 자세한 내용은 센터에 문의해 주세요.`);
+  } else if (type === 'pass.add') {
+    for (const { after: p } of of('passes', c => c.after && !c.before)) say(p.memberId, 'pass', '#pay', '수강권이 등록되었습니다', `${p.name} ${p.count}회, ${day(p.end)}까지`);
+  } else if (type === 'eval.save') {
+    for (const { after: e } of of('evals', c => c.after && !c.before)) if (e.date >= addDays(now.today, -7)) say(e.memberId, 'grow', '#grow', '새 평가가 올라왔습니다', '성장 화면에서 기술별 단계를 확인해 보세요.');
+  } else if (type === 'progress.level') {
+    for (const { before: b, after: m } of of('members', c => c.before && c.after)) if (m.level > b.level) say(m.id, 'grow', '#grow', `Lv.${m.level} 승급을 축하합니다`, `${S.curriculum.main.levels[m.level - 1].name} 과정을 시작합니다.`);
+  } else if (type === 'request.add' || type === 'request.cancel') {
+    const add = type === 'request.add', r = ask(of('requests', c => add ? c.after : c.before && !c.after).map(c => c.after || c.before));
+    if (r) say('admin', 'request', '#today', `${S.members[r.memberId]?.name} 회원 결석 신청${add ? '' : ' 취소'}`, at(S, r) + (add && r.reason ? ` · ${r.reason}` : ''));
+  }
+  return out;
+};
+
+const lessonAlert = (S, l, title) => ({ to: l.memberId, kind: 'lesson', url: '#home', title, body: at(S, l) });
+const daily = (S, now) => {
+  const ls = blocks(S, schedule(S, now.today)).filter(l => l.status === 'scheduled'), t = todos(S, now);
+  const todo = [['결석 신청', t.requests, '건'], ['출석 확인', t.late, '건'], ['재등록', t.renew, '명'], ['미납', t.due, '명'], ['보강 잡기', t.makeup, '건']].filter(([, a]) => a.length).map(([k, a, u]) => `${k} ${a.length}${u}`).join(', ');
+  if (!ls.length && !t.requests.length && !t.late.length) return null;
+  return { to: 'admin', kind: 'daily', url: '#today', title: ls.length ? `오늘 수업 ${ls.length}건, 첫 수업 ${ls[0].time}` : '오늘은 수업이 없습니다', body: todo ? `챙길 일: ${todo}` : '' };
+};
+/** 시간이 되면 보내는 알림. 정해진 때부터 10분 안에만 보내고, key가 같은 알림은 서버가 한 번만 보냄 */
+const dueAlerts = (S, now) => {
+  const out = [], hit = t => now.time >= t && now.time < addMin(t, 10), put = (key, a) => a && out.push({ key, ...a });
+  if (hit('08:00')) put('daily:' + now.today, daily(S, now));
+  if (hit('20:00')) {
+    const d = addDays(now.today, 1), seen = new Set();
+    for (const l of blocks(S, schedule(S, d))) if (l.status === 'scheduled' && !seen.has(l.memberId) && !asked(S, l)) { seen.add(l.memberId); put(`eve:${l.memberId}:${d}`, { ...lessonAlert(S, l, `내일 ${l.time} 수업이 있습니다`), body: `${at(S, l)}. 못 오시면 오늘 결석을 신청해 주세요.` }); }
+  }
+  for (const l of blocks(S, schedule(S, now.today))) if (l.status === 'scheduled' && l.time >= '01:00' && hit(addMin(l.time, -60)) && !asked(S, l)) put(`hour:${l.id}`, lessonAlert(S, l, `1시간 뒤 ${l.time} 수업입니다`));
+  if (hit('10:00')) for (const m of Object.values(S.members)) if (m.status === 'active') {
+    const i = memberInfo(S, m, now), last = i.current || i.passes[0], say = (key, title, body) => put(key, { to: m.id, kind: 'pass', url: '#pay', title, body }), week = addDays(now.today, 7);
+    if (i.renew && last) say('renew:' + last.pass.id, i.regular ? `수강권이 ${i.regular}회 남았습니다` : '남은 회차가 없습니다', '계속 다니시려면 센터에 재등록을 말씀해 주세요.');
+    else for (const p of i.passes) if (p.state === 'active' && p.free > 0 && p.pass.end === week) say(`end:${p.pass.id}:${week}`, '수강권 기한이 일주일 남았습니다', `${day(week)}까지 ${p.free}회를 쓸 수 있습니다.`);
+    for (const l of i.pending) if (l.deadline === week) say(`mk:${l.id}:${week}`, '보강 기한이 일주일 남았습니다', `${day(l.date)} 결석의 보강을 ${day(week)}까지 받을 수 있습니다.`);
+  }
+  return out;
+};
+/** 시험 알림: 실제로 받게 될 모양으로 */
+const sampleAlert = (S, who, now) => {
+  if (who === 'admin') return daily(S, now) || { to: who, kind: 'daily', url: '#today', title: '알림이 켜졌습니다', body: '결석 신청과 아침 요약을 이렇게 알려 드립니다.' };
+  const l = memberInfo(S, S.members[who], now).next; return l ? lessonAlert(S, l, l.date === now.today ? `오늘 ${l.time} 수업이 있습니다` : `다음 수업은 ${day(l.date)}입니다`) : { to: who, kind: 'notice', url: '#news', title: '알림이 켜졌습니다', body: '공지와 수업을 이렇게 알려 드립니다.' };
+};
+
+return { KINDS, alertsFor, dueAlerts, sampleAlert };
+})();
+
 const $store = (() => {
 const { COLLS, apply, revert, upgrade, emptyState, seoulNow, uid } = $core;
 const { demoState } = $seed;
+const { alertsFor, sampleAlert } = $alerts;
 // 체험판 저장소. 처음에는 예시 데이터(이 브라우저에만 저장), [실제 운영 시작]을 누르면 claude.ai 비공개 저장소를 씁니다.
 // 원장님께 보내는 체험판은 예시로만 움직이고 저장소를 쓰지 않음 (빌드할 때 true로 바뀜)
 const SHARE = true;
@@ -1248,7 +1329,7 @@ try { for (const k of ['tennis-share-1', 'tennis-trial-1', 'tennis-share-2', 'te
 const undo = new Map();
 let db, unsub = [], queue = Promise.resolve(), pending = 0; const snaps = {};
 const store = {
-  kind: 'trial', share: SHARE, mode: 'demo', S: null, pins: new Set(), changed() {}, failed() {}, canLive: false, ready: true,
+  kind: 'trial', share: SHARE, mode: 'demo', S: null, pins: new Set(), changed() {}, failed() {}, alerted() {}, canLive: false, ready: true,
   async init() {
     store.demo(); if (!SHARE) (async () => {
       db = await window.claude?.use?.('db'); if (!db) return;
@@ -1299,10 +1380,13 @@ const store = {
   async cmd(type, args) {
     if (!store.ready) throw new Error('데이터를 불러오는 중입니다. 잠시만 기다려 주세요.');
     const { result, changes } = apply(store.S, type, args, { ...seoulNow(), uid }); store.persist(changes); store.changed();
+    if (store.mode === 'demo') store.alerted(alertsFor(store.S, type, changes, seoulNow()));
     let key; if (changes.length) { key = uid(); undo.set(key, changes); }
     return { ...result, undo: key };
   },
   async undo(key) { const back = revert(store.S, undo.get(key)); undo.delete(key); store.persist(back); store.changed(); },
+  // 체험판에는 알림을 보내는 서버가 없으므로, 보냈을 알림을 이 기기에 바로 띄움
+  async alarmOn() {}, async alarmOff() {}, async alarmTest(reg, who) { store.alerted([sampleAlert(store.S, who, seoulNow())]); },
   async download(name, text, type) { if (self === top) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); return true; }
     const d = !SHARE && await window.claude?.use?.('downloads'); if (!d) return false; try { await d.save({ filename: name, data: text }); } catch (e) { throw new Error(e?.code === 'declined' ? '저장을 취소했습니다.' : '파일을 저장하지 못했습니다. 컴퓨터나 다른 브라우저에서 다시 해 보세요.', { cause: e }); } return true; },
 };
@@ -1322,6 +1406,7 @@ const { DOW, OUT_CATS, IN_CATS, METHODS, addDays, addMonths, addMin, dow, diffDa
 const { SKILLS, STAGES, PROGRAMS, COLORS, DEBUT, CUES, NTRP, inNtrp } = $curriculum;
 const { store } = $store;
 const { backupFile, readBackup, MIME } = $xlsx;
+const { KINDS } = $alerts;
 
 // ── 화면 조각 도구: h`...`는 끼워 넣는 값을 모두 자동으로 이스케이프 ──
 class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
@@ -1464,7 +1549,7 @@ V.today = () => {
   return h`<header class="band td"><div class="hd"><h1>${d === today ? '오늘 수업' : '수업'} <span>${mdw(d)}</span></h1><div class="row">${d !== today ? h`<button class="btn sm" data-a="date" data-v="${today}">오늘로</button>` : ''}<button class="btn sm sq" data-a="date" data-v="${addDays(d, -7)}" aria-label="지난주">${ic('prev', 's')}</button><button class="btn sm sq" data-a="date" data-v="${addDays(d, 7)}" aria-label="다음 주">${ic('next', 's')}</button><button class="btn sm" data-a="open" data-dlg="add" data-d="${d}" aria-label="수업 추가">${ic('plus', 's')}<span class="wd">수업 추가</span></button></div></div>
   <div class="days">${[0, 1, 2, 3, 4, 5, 6].map(i => { const k = addDays(mon, i), c = day(k).length; return h`<button data-a="date" data-v="${k}" aria-pressed="${String(k === d)}" class="${k === today ? 'on' : ''}">${k === today ? '오늘' : DOW[dow(k)]}<b class="n">${+k.slice(8)}</b>${S.closures[k] ? '휴관' : c ? `${c}명` : '–'}</button>`; })}</div></header>
   ${secs.length ? h`<div class="chips" role="group" aria-label="챙길 일">${secs.map(([, t, a]) => h`<button class="${URGENT.includes(t) ? 'hot' : ''}" data-a="open" data-dlg="todo" data-v="${t}">${t}<b class="n">${a.length}</b></button>`)}</div>` : ''}
-  <div class="page two"><div>${d === today && Object.keys(S.members).length ? noticeCard() : ''}${nx ? nextCard(nx) : ''}<section class="card"><div class="hd"><h2>${list.length ? `${list.length}명 수업` : '수업'}</h2>${list.length ? h`<div class="row"><span class="prog"><i><u style="width:${100 * done / list.length}%"></u></i>${done}명 확인</span>${ready.length > 1 ? h`<button class="btn sm" data-a="markAll">시작한 ${ready.length}명 모두 출석</button>` : ''}</div>` : ''}</div>${coachSeg()}
+  <div class="page two"><div>${d === today && Object.keys(S.members).length ? h`${alarmRow('card')}${noticeCard()}` : ''}${nx ? nextCard(nx) : ''}<section class="card"><div class="hd"><h2>${list.length ? `${list.length}명 수업` : '수업'}</h2>${list.length ? h`<div class="row"><span class="prog"><i><u style="width:${100 * done / list.length}%"></u></i>${done}명 확인</span>${ready.length > 1 ? h`<button class="btn sm" data-a="markAll">시작한 ${ready.length}명 모두 출석</button>` : ''}</div>` : ''}</div>${coachSeg()}
   ${S.closures[d] ? h`<p class="empty">휴관일입니다. ${S.closures[d].reason}</p>` : !list.length ? h`<div class="empty"><p>이 날은 잡힌 수업이 없습니다.</p>${Object.keys(S.members).length ? '' : h`<div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" data-a="open" data-dlg="member">첫 회원 등록하기</button><button class="btn" data-a="open" data-dlg="import">구글시트에서 가져오기</button></div>`}</div>` : times.map(t => h`<div class="slot ${nx?.time === t ? 'now' : ''}"><span class="n">${t}</span><div>${list.filter(l => l.time === t).map(lessonRow)}</div></div>`)}</section></div>
   <aside class="todo"><section class="card"><h2>챙길 일</h2>${secs.map(([icon, title, arr, body, to]) => { const o = cur === title, k = title === '이번 주 평가' ? n : 5; return h`<button class="tg ${URGENT.includes(title) ? 'hot' : ''}" data-a="todo" data-v="${title}" data-o="${String(o)}" aria-expanded="${String(o)}">${ic(icon)}${title}<span class="n">${arr.length}</span>${ic('next', 's')}</button>${o ? h`<ul>${arr.slice(0, k).map(body)}${arr.length > k ? h`<li>${to ? h`<button class="link small" data-a="go" data-to="${to}">${arr.length - k}건 더 보기</button>` : h`<span class="small mute">외 ${arr.length - k}건</span>`}</li>` : ''}</ul>` : ''}`; })}
   ${secs.length ? '' : h`<p class="empty">챙길 일이 없습니다.</p>`}</section></aside></div>`;
@@ -1603,6 +1688,7 @@ V.config = () => {
   <div><div class="row sp"><h2>운영 규칙</h2><button class="btn sm" data-a="open" data-dlg="policy">고치기</button></div><dl class="info"><dt>보강 기한</dt><dd>결석한 날부터 ${s.makeupDays}일</dd><dt>재등록 알림</dt><dd>${s.renewAt}회 이하로 남으면</dd><dt>수업 1회</dt><dd>${s.lessonMin}분 <span class="mute">(${s.lessonMin * 2}분 수업은 2회로 차감)</span></dd><dt>평가 주기</dt><dd>${s.evalDays}일마다, 매주 ${s.evalPerWeek}명 정도</dd></dl></div></section>
   <section><div class="row sp"><h2>휴관일</h2><button class="btn sm" data-a="open" data-dlg="closure">휴관일 추가</button></div><div class="list">${cl.map(c => h`<div class="item" style="grid-template-columns:1fr auto"><span>${mdw(c.id)} <span class="mute">${c.reason}</span></span><button class="btn sm" data-a="cmd" data-c="closure.remove" data-id="${c.id}">지우기</button></div>`)}${cl.length ? '' : h`<p class="empty">등록된 휴관일이 없습니다. 휴관일에는 수업이 잡히지 않고 회차도 차감되지 않습니다.</p>`}</div></section>
   <section class="szs">${sizeRow()}</section>
+  ${alarmState() === 'none' ? '' : h`<section><div class="bk"><span><h2>알림</h2><small class="mute">${ALARM[alarmState()]}</small></span><button class="btn" data-a="open" data-dlg="alarm">알림 설정</button></div></section>`}
   <section><h2>자료 관리</h2><div class="bk"><span><b>엑셀로 백업하기</b><small class="mute">${s.backupAt ? `마지막 백업 ${mdw(s.backupAt)}${s.backupAt === today ? ' 오늘' : `, ${diffDays(s.backupAt, today)}일 전`}` : '아직 백업하지 않았습니다'}${store.kind === 'server' ? '. 서버에도 매일 저장됩니다' : ''}</small></span><button class="btn pri" data-a="open" data-dlg="backup">${ic('save', 's')}백업하기</button></div><div class="row"><button class="btn" data-a="open" data-dlg="restore">백업에서 되살리기</button><button class="btn" data-a="csvMembers">회원 목록만 저장</button><button class="btn" data-a="open" data-dlg="import">구글시트에서 회원 가져오기</button>${canInstall() ? h`<button class="btn" data-a="install">${ic('phone', 's')}이 기기에 앱으로 설치</button>` : ''}</div>
   ${store.kind === 'trial' ? h`<h2 style="margin-top:26px">${store.mode === 'demo' ? '예시 데이터로 체험 중' : '내 데이터로 운영 중'}</h2><p style="margin:6px 0 10px">${store.mode === 'demo' ? '지금 보이는 회원과 금액은 모두 가상입니다.' + (store.share ? ' 눌러 본 내용은 이 기기에만 남고, 다음 날 처음 상태로 돌아갑니다.' : ' 충분히 눌러 본 뒤, 빈 상태에서 내 회원을 등록하며 시작할 수 있습니다.') : '입력한 내용은 내 Claude 계정의 비공개 저장소에 저장되며, 다른 기기에서 열어도 이어집니다.'}</p><div class="row">${store.mode === 'demo' ? h`${store.canLive ? h`<button class="btn pri" data-a="live">내 데이터로 시작하기</button>` : ''}<button class="btn" data-a="resetDemo">예시 처음부터 다시</button>` : h`<button class="btn" data-a="demo">예시 화면 보기</button>`}</div>` : h`<h2 style="margin-top:26px">로그인</h2><div class="row" style="margin-top:10px"><button class="btn" data-a="open" data-dlg="password">관리자 비밀번호 변경</button><button class="btn" data-a="logout">로그아웃</button></div>`}</section></div>`;
 };
@@ -1619,7 +1705,41 @@ if (web) {
 /** 옆으로 넘기는 단추 줄에서 고른 것이 보이게 */
 const showOn = () => document.querySelectorAll('.sc').forEach(r => { const b = r.querySelector('[aria-pressed=true]'); if (b) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; });
 const noInst = () => { try { return ui.noInst || localStorage.getItem('no-install'); } catch { return ui.noInst; } };
-const installRow = () => canInstall() && !noInst() ? h`<section class="ins"><i class="mark"></i><span><b>앱으로 설치하기</b><span class="small mute">홈 화면에서 바로 엽니다</span></span><button class="btn sm pri" data-a="install">설치</button><button class="xx" data-a="noInstall" aria-label="설치 안내 닫기">${ic('x')}</button></section>` : '';
+const installRow = () => canInstall() && !noInst() ? h`<section class="ins"><i class="mark"></i><span><b>앱으로 설치하기</b><span class="small mute">홈 화면에서 바로 열고 알림도 받습니다</span></span><button class="btn sm pri" data-a="install">설치</button><button class="xx" data-a="noInstall" aria-label="설치 안내 닫기">${ic('x')}</button></section>` : '';
+
+// ── 알림 ── 앱을 닫아 둬도 휴대폰과 PC에 뜸. 아이폰은 홈 화면에 설치한 앱에서만 됨
+const kept = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 저장 불가 */ } } };
+const myKey = () => store.kind === 'trial' ? 'trial' : session.memberId || session.role, installed = () => matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
+/** 이 기기의 알림 설정. 다른 사람이 로그인하면 꺼진 것으로 봄 */
+const alarm = () => { const a = kept.get('alarm'); return a?.who === myKey() ? a : { who: myKey(), on: false, off: a?.off || [] }; }, setAlarm = x => kept.set('alarm', { ...alarm(), ...x });
+const alarmState = () => !web ? 'none' : inApp ? 'app' : ios && !installed() ? 'install' : !('Notification' in window) || !navigator.serviceWorker || (store.kind === 'server' && !('PushManager' in window)) ? 'no' : Notification.permission === 'denied' ? 'blocked' : alarm().on && Notification.permission === 'granted' ? 'on' : 'off';
+const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('아직 알림을 켤 준비가 되지 않았습니다. 화면을 새로 고친 뒤 다시 눌러 주세요.')), 8000))]);
+const alarmRow = (c = '') => alarmState() === 'off' && !ui.noAlarm && !kept.get('no-alarm') ? h`<section class="ins ${c}"><span class="bi">${ic('bell')}</span><span><b>알림 받기</b><span class="small mute">${isAdmin() ? '결석 신청, 아침 요약' : '공지, 수업 시간'}</span></span><button class="btn sm pri" data-a="alarmOn">켜기</button><button class="xx" data-a="noAlarm" aria-label="알림 안내 닫기">${ic('x')}</button></section>` : '';
+const ALARM = { on: '이 기기에서 받고 있습니다', off: '이 기기에서는 꺼져 있습니다', blocked: '이 기기에서 막혀 있습니다', install: '앱으로 설치하면 받을 수 있습니다', app: '기본 브라우저에서 열면 받을 수 있습니다', no: '이 브라우저에서는 받을 수 없습니다' };
+/** 서버에 등록한 것이 풀렸을 수 있으므로 열 때마다 맞춤 */
+const alarmSync = async () => { if (store.kind === 'server' && session.role && alarmState() === 'on') try { await store.alarmOn(await worker(), alarm().off); } catch { /* 다음에 열 때 다시 함 */ } };
+// 체험판: 보냈을 알림을 이 기기에 띄움. 공지처럼 여럿에게 가는 것은 하나만
+store.alerted = async list => {
+  const a = list[0]; if (!a || alarmState() !== 'on' || alarm().off.includes(a.kind)) return;
+  const who = a.to === 'admin' ? '원장님이' : list.length > 1 ? '모든 회원이' : `${store.S.members[a.to]?.name} 회원이`;
+  try { await (await worker()).showNotification(a.title, { body: `${a.body}\n${who} 받는 알림입니다`, tag: a.kind + Date.now(), icon: 'icon-192.png', badge: 'badge.png', lang: 'ko', data: { url: a.url, to: a.to } }); } catch { /* 체험판 알림은 실패해도 하던 일을 막지 않음 */ }
+};
+if (web) navigator.serviceWorker?.addEventListener('message', ({ data: d }) => {
+  if (typeof d?.go !== 'string') return; if (store.kind === 'trial' && d.to) ui.preview = store.S.members[d.to] ? d.to : null; close(); go(d.go || (isAdmin() ? 'today' : 'home'));
+});
+D.alarm = () => {
+  const st = alarmState(), { off } = alarm(), kinds = KINDS[isAdmin() ? 'admin' : 'member'], nm = cfg(S).centerName;
+  const list = h`<ul class="als">${kinds.map(([, t, x]) => h`<li><b>${t}</b><span class="small mute">${x}</span></li>`)}</ul>`;
+  const how = { blocked: ios ? `아이폰 설정에서 알림을 누르고, ${nm}을 찾아 알림 허용을 켜 주세요.` : /Android/.test(UA) ? (installed() ? `휴대폰 설정의 애플리케이션에서 ${nm}을 찾아 알림을 켜 주세요.` : '주소창 왼쪽 단추를 누르고, 권한에서 알림을 허용으로 바꿔 주세요.') : '주소창 왼쪽 단추를 누르고 알림을 허용으로 바꾼 뒤, 화면을 새로 고쳐 주세요.', install: '아이폰과 아이패드는 홈 화면에 설치한 앱에서만 알림이 옵니다. 설치한 앱을 열고 여기서 알림을 켜 주세요.', app: '지금 보고 있는 창에서는 알림을 켤 수 없습니다. 기본 브라우저로 열어 주세요.', no: '크롬, 엣지, 사파리, 파이어폭스 최신 버전에서 열면 받을 수 있습니다.' }[st];
+  return { title: '알림', none: true, body: h`<p>${ALARM[st]}.${how ? h` <span class="mute">${how}</span>` : ''}</p>
+    ${st === 'on' ? h`<fieldset class="alk">${kinds.map(([k, t, x]) => h`<label class="chk"><input type="checkbox" name="al-${k}" ${off.includes(k) ? '' : 'checked'}><span><b>${t}</b><small>${x}</small></span></label>`)}</fieldset><div class="row"><button type="button" class="btn pri" data-a="alarmTest">시험 알림 보내기</button><button type="button" class="btn" data-a="alarmOff">이 기기에서 끄기</button></div>${/Android/.test(UA) || ios ? '' : h`<p class="small mute">컴퓨터에서는 브라우저가 켜져 있을 때 옵니다.</p>`}`
+      : h`${list}${st === 'off' ? h`<button type="button" class="btn pri" data-a="alarmOn">알림 켜기</button>` : ['install', 'app'].includes(st) ? h`<button type="button" class="btn pri" data-a="open" data-dlg="install">${st === 'app' ? '여는 방법 보기' : '설치 방법 보기'}</button>` : ''}`}
+    ${store.kind === 'trial' && ['on', 'off'].includes(st) ? h`<p class="small mute">체험판에서는 원장이 받을 알림과 회원이 받을 알림이 모두 이 기기에, 앱이 열려 있을 때만 뜹니다. 실제 서비스에서는 받는 사람의 기기에, 앱을 닫아 둬도 옵니다.</p>` : ''}`,
+    async change(e) {
+      if (!e?.name?.startsWith('al-')) return; const k = e.name.slice(3), was = alarm().off, now = e.checked ? was.filter(x => x !== k) : [...new Set([...was, k])];
+      try { if (store.kind === 'server') await store.alarmOn(await worker(), now); setAlarm({ off: now }); } catch (x) { e.checked = !e.checked; dialog.querySelector('.err').textContent = x.message; }
+    } };
+};
 
 // ── 회원 화면 ──
 const M = {};
@@ -1633,7 +1753,7 @@ M.home = (m, i) => {
   const tile = l => { const free = l.status === 'scheduled' && l.type !== 'makeup', body = h`${DOW[dow(l.date)]}<b class="n">${day(l.date)}</b><b class="n">${l.time}</b>${long(l) ? h`<small>${long(l)}</small>` : ''}`; return !free ? h`<div class="ok">${body}<em>${l.status === 'scheduled' ? '보강' : label(l)}</em></div>` : ask(l) ? h`<button class="off" data-a="ask" data-c="request.cancel" data-id="r-${l.id}" data-n="${l.n}" data-msg="${mdw(l.date)} 결석 신청을 취소할까요?">${body}<em>결석 신청함</em></button>` : h`<button data-a="open" data-dlg="request" data-d="${l.date}" data-t="${l.time}" data-n="${l.n}">${body}<em>결석 신청</em></button>`; };
   return h`<div class="hero home">${court()}${brand(s.centerName, '')}<p class="hi">${m.name} 회원님</p><div class="cnt0"><p class="n big">${i.remain}</p><p class="un">회 남음</p></div>
   ${i.remain ? h`<div class="balls ${(used + i.remain <= 20 ? used : 0) + i.remain > 10 ? 'm' : ''}" aria-hidden="true">${used + i.remain <= 20 ? Array(used).fill(h`<i class="x"></i>`) : ''}${Array(i.owed).fill(h`<i class="o"></i>`)}${Array(Math.min(24, Math.max(0, i.regular))).fill(h`<i class="r"></i>`)}</div>` : ''}<p class="sub">${[i.owed ? `정규 ${i.regular} · 보강 ${i.owed}` : '', i.unit > 1 && i.remain >= i.unit ? `${i.unit * s.lessonMin}분 수업 ${Math.floor(i.remain / i.unit)}번` : '', last ? `${i.coupon ? '쿠폰 · ' : ''}${md(last.pass.end)}까지` : ''].filter(Boolean).join(' · ')}</p></div>
-  <div class="page">${newsRow(m)}${installRow()}${i.due ? h`<section style="background:var(--clays)"><h3>미납 ${won(i.due)}</h3>${s.account ? h`<div class="row sp" style="margin-top:4px"><span>${s.account}</span><button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button></div>` : ''}</section>` : i.renew ? h`<section><div class="row sp nowrap"><span><h3>재등록 시기입니다</h3><span class="mute">${s.account || '센터에 말씀해 주세요'}</span></span>${s.account ? h`<button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button>` : ''}</div></section>` : ''}
+  <div class="page">${newsRow(m)}${alarmRow() || installRow()}${i.due ? h`<section style="background:var(--clays)"><h3>미납 ${won(i.due)}</h3>${s.account ? h`<div class="row sp" style="margin-top:4px"><span>${s.account}</span><button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button></div>` : ''}</section>` : i.renew ? h`<section><div class="row sp nowrap"><span><h3>재등록 시기입니다</h3><span class="mute">${s.account || '센터에 말씀해 주세요'}</span></span>${s.account ? h`<button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button>` : ''}</div></section>` : ''}
   <section><div class="row sp"><h2>다음 수업</h2>${nx ? h`<b class="blue">${ago(nx.date)}</b>` : ''}</div>${nx ? h`<div class="nx"><span class="n">${nx.time}</span><p><b>${mdw(nx.date)}</b><br><span class="mute">${[long(nx), nx.type === 'makeup' ? linkText(nx) : crt(nx)].filter(Boolean).join(' · ')}</span></p>${nx.type === 'makeup' ? '' : act(nx, 'btn sm')}</div>${ask(nx) ? h`<p class="clay" style="margin-top:8px">결석 신청함. 센터에서 확인하고 있습니다.</p>` : ''}` : h`<p class="${i.coupon && i.remain && m.status === 'active' ? 'mute' : 'empty'}" style="margin-bottom:12px">${m.status === 'paused' ? '지금은 휴회 중입니다.' : i.coupon && i.remain ? '잡힌 수업이 없습니다. 원하는 날짜와 시간을 센터에 알려 주세요.' : '예정된 수업이 없습니다.'}</p>${i.coupon && i.remain && s.phone && m.status === 'active' ? h`<div class="row"><a class="btn sm pri" href="sms:${digits(s.phone)}">문자로 수업 잡기</a><a class="btn sm" href="tel:${digits(s.phone)}">전화</a></div>` : ''}`}
   ${rest.length ? h`<div class="tix">${rest.map(tile)}</div>` : ''}</section>
   ${i.waiting.length ? h`<section><h2>받을 보강 ${i.waiting.length}회</h2>${i.pending.map(pair)}</section>` : ''}
@@ -1799,7 +1919,7 @@ const NTPL = [
 D.notice = ({ id }) => {
   const n = noticesOf(S).find(x => x.id === id) || {};
   return { title: id ? '공지 고치기' : '공지 쓰기', body: h`${id ? '' : h`<fieldset><legend>자주 쓰는 공지</legend><div class="seg q">${NTPL.map(([t], i) => h`<button type="button" data-a="ntpl" data-i="${i}">${t}</button>`)}</div></fieldset>`}${F.text('title', '제목', n.title, { req: true, attr: 'maxlength="60"' })}${F.area('body', '내용', n.body, { rows: 6 })}${F.text('until', '보여 줄 마지막 날', n.until, { type: 'date', hint: '비워 두면 계속 보입니다' })}${F.chk('pin', '중요한 공지로 맨 위에 고정', n.pin)}${id && id !== 'old' ? F.chk('again', '회원에게 새 글로 다시 알리기', false) : ''}`,
-    okText: id ? '저장' : '올리기', ok(f) { if (/○/.test(f.title + f.body)) throw new Error('○로 남은 자리를 채워 주세요.'); return run('notice.save', { id, title: f.title, body: f.body, until: f.until, pin: !!f.pin, again: !!f.again }, id ? '공지를 고쳤습니다.' : '공지를 올렸습니다. 회원 첫 화면에 보입니다.'); } };
+    okText: id ? '저장' : '올리기', ok(f) { if (/○/.test(f.title + f.body)) throw new Error('○로 남은 자리를 채워 주세요.'); return run('notice.save', { id, title: f.title, body: f.body, until: f.until, pin: !!f.pin, again: !!f.again }, id ? '공지를 고쳤습니다.' : store.alarms ? `공지를 올렸습니다. 알림을 켠 회원 ${store.alarms}명에게 곧 알림이 갑니다.` : '공지를 올렸습니다. 회원 첫 화면에 보입니다.'); } };
 };
 D.noticeInfo = ({ id }) => {
   const n = noticesOf(S).find(x => x.id === id); if (!n) return { title: '공지', none: true, body: h`<p>지워진 공지입니다.</p>` };
@@ -1821,7 +1941,7 @@ D.levelMembers = ({ n }) => {
 D.level = ({ n }) => { const l = L(+n); return { title: `레벨 ${n} 과정 고치기`, wide: true, body: h`<div class="g2">${F.text('name', '레벨 이름', l.name, { req: true })}${F.text('ko', '과정명', l.ko, { req: true })}</div>${F.area('goal', '최종 과정 (성취 목표)', l.goal)}${F.area('core', '교육의 핵심', l.core)}${F.area('topics', '배우는 내용', l.topics.join('\n'), { rows: 7, hint: '한 줄에 하나씩' })}<div class="g2">${F.text('w1', '주 1회 예상 기간', l.w1)}${F.text('w2', '주 2회 예상 기간', l.w2)}${F.text('ntrp', '마쳤을 때 NTRP', l.ntrp, { ph: '예: 2.5' })}${F.text('program', '추천 프로그램', l.program)}</div><fieldset><legend>기술별 목표 단계</legend><div class="g2">${SKILLS.map(s => F.sel('t-' + s.id, s.name, STAGES.map(g => [g.n, g.n ? `${g.n} ${g.name}` : '필수 아님']), l.target[s.id]))}</div></fieldset>`, ok: f => run('curriculum.level', { n: +n, name: f.name, ko: f.ko, goal: f.goal, core: f.core, topics: f.topics.split('\n'), w1: f.w1, w2: f.w2, ntrp: f.ntrp, program: f.program, target: Object.fromEntries(SKILLS.map(s => [s.id, +f['t-' + s.id]])) }, '과정을 고쳤습니다.') }; };
 D.criteria = ({ s }) => ({ title: `${SKILLS.find(x => x.id === s).name} 평가 기준`, body: h`${S.curriculum.main.criteria[s].map((c, i) => F.area('c' + i, `${i + 1} ${STAGES[i + 1].name}`, c, { rows: 2 }))}`, ok: f => run('curriculum.criteria', { skill: s, items: [0, 1, 2, 3, 4, 5].map(i => f['c' + i]) }, '평가 기준을 고쳤습니다.') });
 D.request = ({ d, t, n = 1 }) => ({ title: '결석 신청', body: h`<p>${mdw(d)} ${t} ${n > 1 ? `${n * cfg(S).lessonMin}분 ` : ''}수업에 못 나오시나요? 센터에서 확인하면 알려 드립니다.</p>${d === today ? h`<p class="clay">오늘 수업입니다. 당일 취소는 회차가 차감될 수 있으니 센터에도 연락해 주세요.</p>` : ''}<div class="fld">${F.text('reason', '사유', '', { ph: '직접 적거나 아래에서 고르세요' })}${F.quick('reason', REASONS)}</div>`, okText: '신청하기', ok: f => run('request.add', { memberId: meId(), date: d, time: t, n, reason: f.reason }, '결석을 신청했습니다.') });
-D.password = () => ({ title: '관리자 비밀번호 변경', body: h`${F.text('old', '지금 비밀번호', '', { type: 'password', req: true, ac: 'current-password' })}${F.text('password', '새 비밀번호', '', { type: 'password', req: true, ac: 'new-password', hint: '8자 이상' })}`, async ok(f) { await store.password(f.old, f.password); toast('비밀번호를 바꿨습니다.'); } });
+D.password = () => ({ title: '관리자 비밀번호 변경', body: h`${F.text('old', '지금 비밀번호', '', { type: 'password', req: true, ac: 'current-password' })}${F.text('password', '새 비밀번호', '', { type: 'password', req: true, ac: 'new-password', hint: '8자 이상' })}`, async ok(f) { await store.password(f.old, f.password); alarmSync(); toast('비밀번호를 바꿨습니다.'); } });
 D.import = () => ({ title: '구글시트에서 회원 가져오기', wide: true, body: h`<p>시트에서 아래 순서로 열을 맞춘 뒤 복사해서 붙여 넣으세요. 이름만 있어도 등록됩니다. 수업이 ${LEN()[1][1]}이면 시간 뒤에 (${LEN()[1][1]})을 붙이세요.</p><div class="scroll"><table class="hist"><thead><tr>${['이름', '전화번호', '레벨', '등록일', '수업시간', '남은 횟수'].map(t => h`<th>${t}</th>`)}</tr></thead><tbody><tr>${['홍길동', '010-0000-0000', '3', '2026-03-02', '월 19:00, 수 19:00(40분)', '5'].map(t => h`<td>${t}</td>`)}</tr></tbody></table></div>${F.area('raw', '붙여 넣기', '', { rows: 6 })}<div id="pre" class="small"></div>`, okText: '등록하기',
   change(e, f) { const r = parseSheet(f.raw.value, cfg(S).lessonMin), bad = r.filter(x => x.err.length); $('#pre').innerHTML = out(r.length ? h`<p><b>${r.length}명</b>을 읽었습니다.${bad.length ? h` <span class="clay">${bad.length}줄은 확인이 필요합니다.</span>` : ''}</p><ul class="dots">${r.slice(0, 60).map(x => h`<li>${x.name || '(이름 없음)'} · Lv.${x.level}${x.slots.length ? ' · ' + slotText(x) : ''}${x.remain ? ` · 남은 ${x.remain}회` : ''}${x.err.length ? h` <b class="clay">${x.err.join(', ')} 확인</b>` : ''}</li>`)}</ul>` : ''); },
   async ok(f) { const rows = parseSheet(f.raw, cfg(S).lessonMin), bad = rows.find(r => r.err.length); if (!rows.length) throw new Error('붙여 넣은 내용이 없습니다.'); if (bad) throw new Error(`${bad.name || '이름 없는 줄'}의 ${bad.err.join(', ')}을 확인해 주세요.`); const c = cfg(S); await run('member.import', { rows: rows.map(({ err, ...r }) => ({ ...r, slots: r.slots.map(s => ({ ...s, court: c.courts[0], coach: c.coaches[0], from: today })) })) }, `${rows.length}명을 등록했습니다.`); go('members'); } });
@@ -1884,12 +2004,20 @@ Object.assign(A, {
   undo: async d => { $('#toast').innerHTML = ''; await store.undo(d.k); toast('되돌렸습니다.'); }, copy: d => copy(d.v), fixed: () => run('tx.copyFixed', { month: ui.ym }, r => `고정비 ${r.n}건을 불러왔습니다.`),
   slotAdd: () => $('#slots').insertAdjacentHTML('beforeend', out(slotRow({ dow: 1, time: '19:00' }))), slotDel: (d, el) => el.closest('[data-slot]').remove(),
   preview: d => { ui.preview = d.m; close(); go('home'); }, exit: () => { const m = ui.preview; ui.preview = null; ui.tab = 'sum'; go(m ? 'm-' + m : 'today'); },
-  pin: async d => open('pin', { m: d.m, pin: await store.pin(d.m) }), logout: async () => { await store.logout(); location.hash = ''; location.reload(); },
+  pin: async d => open('pin', { m: d.m, pin: await store.pin(d.m) }), logout: async () => { try { if (store.kind === 'server' && alarmState() === 'on') await store.alarmOff(await worker()); } catch { /* 서버가 로그아웃할 때 함께 지움 */ } setAlarm({ on: false }); await store.logout(); location.hash = ''; location.reload(); },
   // 원장이 미리 볼 때는 읽은 것으로 세지 않음 (체험판 예시는 예외)
   read: async d => { open('news', { id: d.id }); if (!isRead(S, d.id, meId()) && (session.role === 'member' || store.mode === 'demo')) await store.cmd('notice.read', { id: d.id, memberId: meId() }); },
   ntpl: d => { const [, t, b] = NTPL[d.i], f = dialog.querySelector('form').elements; if (f.body.value.trim() && !NTPL.some(x => x[2] === f.body.value)) throw new Error('이미 쓴 내용이 있습니다. 내용을 지운 뒤 고르세요.'); f.title.value = t; f.body.value = b; f.title.focus(); },
   install: async () => { if (!prompt0) return open('install'); const p = prompt0; prompt0 = null; p.prompt(); await p.userChoice; render(); },
   noInstall: () => { try { localStorage.setItem('no-install', '1'); } catch { /* 저장 불가 */ } ui.noInst = true; render(); },
+  // 허락을 묻는 창은 누른 직후에만 띄울 수 있어 맨 먼저 부름
+  alarmOn: async () => {
+    if (await Notification.requestPermission() === 'granted') { await store.alarmOn(await worker(), alarm().off); setAlarm({ on: true }); }
+    render(); open('alarm');
+  },
+  alarmOff: async () => { await store.alarmOff(await worker()); setAlarm({ on: false }); render(); open('alarm'); },
+  alarmTest: async () => { await store.alarmTest(await worker(), isAdmin() ? 'admin' : meId()); toast('알림을 보냈습니다. 안 보이면 기기의 알림 설정이나 방해 금지를 확인해 주세요.'); },
+  noAlarm: () => { kept.set('no-alarm', 1); ui.noAlarm = true; render(); },
   size: d => { setSize(d.v); render(); if (dlg?.n === 'menu') open('menu'); },
   reload: () => location.reload(), live: () => store.startLive(), demo: () => store.demo(), resetDemo: () => { store.resetDemo(); toast('예시를 처음 상태로 되돌렸습니다.'); },
   csv: () => save(`수입지출-${ui.ym}.csv`, csv([['날짜', '구분', '항목', '내용', '회원', '결제방법', '금액'], ...monthMoney(S, ui.ym).list.map(t => [t.date, t.type === 'in' ? '수입' : '지출', t.category, t.memo, name(t.memberId), t.method, t.type === 'out' ? -t.amount : t.amount])])),
@@ -1926,7 +2054,7 @@ function render() {
     html = h`${strip}<div class="shell"><nav class="side" aria-label="메뉴"><p class="brand">${brand(cfg(S).centerName)}</p>${NAV.map(([k, n]) => h`${{ today: h`<small>수업</small>`, members: h`<small>회원</small>`, money: h`<small>경영</small>` }[k]}<a href="#${k}" ${on(k)}>${ic(k)}${n}${cnt[k] ? h`<span class="cnt n ${k === 'today' ? 'hot' : ''}">${cnt[k]}</span>` : ''}</a>`)}</nav><main>${isM ? V.member(p.slice(2)) : V[cur]()}</main><nav class="tabs" aria-label="메뉴">${['today', 'members', 'makeup', 'money'].map(k => NAV.find(x => x[0] === k)).map(([k, n]) => h`<a href="#${k}" ${on(k)}>${ic(k)}${n.replace(' 수업', '')}${cnt[k] ? h`<i class="${k === 'today' ? 'hot' : ''}" aria-label="${cnt[k]}건">${cnt[k]}</i>` : ''}</a>`)}<button data-a="open" data-dlg="menu" ${['notice', 'week', 'levels', 'config'].includes(cur) ? new Raw('aria-current="page"') : ''}>${ic('more')}더 보기${cnt.levels ? h`<i aria-label="${cnt.levels}건">${cnt.levels}</i>` : ''}</button></nav></div>`;
   } else {
     const m = S.members[meId()], cur = M[p] ? p : 'home'; key = 'me' + cur;
-    html = m ? h`${strip}<div class="me"><main>${M[cur](m, memberInfo(S, m, at()))}</main><div class="foot">${sizeRow()}${session.role === 'member' ? h`<button class="link" data-a="logout">로그아웃</button>` : ''}</div><nav class="tabs" aria-label="메뉴">${MNAV.map(([k, n]) => h`<a href="#${k}" ${k === (cur === 'news' ? 'home' : cur) ? new Raw('aria-current="page"') : ''}>${ic({ home: 'home', log: 'today', grow: 'levels', pay: 'money' }[k])}${n}</a>`)}</nav></div>` : h`<p class="boot">회원 정보를 찾을 수 없습니다.</p>`;
+    html = m ? h`${strip}<div class="me"><main>${M[cur](m, memberInfo(S, m, at()))}</main><div class="foot">${sizeRow()}<div class="row sp">${alarmState() === 'none' ? h`<span></span>` : h`<button class="link" data-a="open" data-dlg="alarm">알림 설정</button>`}${session.role === 'member' ? h`<button class="link" data-a="logout">로그아웃</button>` : ''}</div></div><nav class="tabs" aria-label="메뉴">${MNAV.map(([k, n]) => h`<a href="#${k}" ${k === (cur === 'news' ? 'home' : cur) ? new Raw('aria-current="page"') : ''}>${ic({ home: 'home', log: 'today', grow: 'levels', pay: 'money' }[k])}${n}</a>`)}</nav></div>` : h`<p class="boot">회원 정보를 찾을 수 없습니다.</p>`;
   }
   app.innerHTML = out(html); document.title = isAdmin() ? `${cfg(S).centerName} 운영` : cfg(S).centerName;
   for (const k of open) app.querySelector(`details[data-k="${k}"]`)?.setAttribute('open', '');
@@ -1942,13 +2070,13 @@ const sample = () => Object.values(store.S.members).find(m => m.status === 'acti
 /** 원장님께 보내는 체험판의 첫 화면 */
 const startPage = () => h`<div class="start"><div class="top">${court()}<div><h1>${brand(cfg(S).centerName, cfg(S).centerName)}</h1><p>운영 프로그램 체험판</p></div></div>
   <div class="doors"><button data-a="go" data-to="today"><span><b>원장 화면</b>출석, 보강, 수강권, 공지, 수입과 지출</span>${ic('next')}</button><button data-a="preview" data-m="${sample()}"><span><b>회원 화면</b>남은 회차, 결석 신청, 출결, 성장 기록</span>${ic('next')}</button></div>
-  <div class="try"><h2>이렇게 눌러 보세요</h2><ol>${[['today', '출석을 누르면', '남은 회차가 바로 줄어듭니다'], ['notice', '공지를 쓰면', '회원 첫 화면에 뜨고, 몇 명이 읽었는지 보입니다'], ['home', '회원이 결석을 신청하면', '원장 화면의 챙길 일에 올라옵니다']].map(([to, a, b]) => h`<li><button data-a="${to === 'home' ? 'preview' : 'go'}" data-to="${to}" data-m="${sample()}"><span><b>${a}</b><br>${b}</span>${ic('next', 's')}</button></li>`)}</ol>
+  <div class="try"><h2>이렇게 눌러 보세요</h2><ol>${[['today', '출석을 누르면', '남은 회차가 바로 줄어듭니다'], ['notice', '공지를 쓰면', '회원 첫 화면에 뜨고, 몇 명이 읽었는지 보입니다'], ['home', '회원이 결석을 신청하면', '원장 화면의 챙길 일에 올라옵니다']].map(([to, a, b]) => h`<li><button data-a="${to === 'home' ? 'preview' : 'go'}" data-to="${to}" data-m="${sample()}"><span><b>${a}</b><br>${b}</span>${ic('next', 's')}</button></li>`)}${alarmState() === 'none' ? '' : h`<li><button data-a="open" data-dlg="alarm"><span><b>알림을 켜면</b><br>공지나 결석 신청이 어떤 모양으로 오는지 보입니다</span>${ic('next', 's')}</button></li>`}</ol>
   ${canInstall() ? h`<button class="btn wide" data-a="install">${ic('phone', 's')}휴대폰에 앱으로 설치</button>` : ''}<p class="small mute">회원 ${Object.keys(S.members).length}명과 여섯 달 기록은 모두 가상입니다. 눌러 본 내용은 이 기기에만 남고 다음 날 처음 상태로 돌아갑니다. 실제 회원 정보는 넣지 마세요.</p></div></div>`;
 D.install = () => {
   const steps = inApp ? [kakao ? '아래 단추로 기본 브라우저를 엽니다' : '오른쪽 위 메뉴에서 다른 브라우저로 열기를 고릅니다', '열린 화면에서 앱으로 설치하기를 누릅니다'] : ios ? ['화면 아래나 위의 공유 단추(네모에서 화살표가 올라가는 모양)를 누릅니다', '목록에서 홈 화면에 추가를 고릅니다', '오른쪽 위 추가를 누릅니다'] : ['브라우저 오른쪽 위 메뉴(점 세 개)를 누릅니다', '앱 설치 또는 홈 화면에 추가를 고릅니다'];
   return { title: '앱으로 설치', none: true, body: h`${inApp ? h`<p>지금 보고 있는 창에서는 설치할 수 없습니다.</p>` : ''}<ol class="how">${steps.map((t, i) => h`<li><span class="n">${i + 1}</span>${t}</li>`)}</ol>${kakao ? h`<a class="btn pri" href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}">기본 브라우저로 열기</a>` : ''}${ios && !inApp && store.kind === 'server' ? h`<p class="small mute">설치한 앱을 처음 열면 로그인을 한 번 더 물을 수 있습니다.</p>` : ''}` };
 };
-D.menu = () => ({ title: '더 보기', none: true, body: h`${sizeRow()}<div class="list mnu">${NAV.filter(([k]) => ['notice', 'week', 'levels', 'config'].includes(k)).map(([k, n]) => h`<button type="button" class="item" data-a="go" data-to="${k}">${ic(k)}<b>${n}</b>${counts()[k] ? h`<span class="cnt n">${counts()[k]}</span>` : h`<span></span>`}${ic('next', 's')}</button>`)}</div>${brand(cfg(S).centerName, '')}` });
+D.menu = () => ({ title: '더 보기', none: true, body: h`${sizeRow()}<div class="list mnu">${NAV.filter(([k]) => ['notice', 'week', 'levels', 'config'].includes(k)).map(([k, n]) => h`<button type="button" class="item" data-a="go" data-to="${k}">${ic(k)}<b>${n}</b>${counts()[k] ? h`<span class="cnt n">${counts()[k]}</span>` : h`<span></span>`}${ic('next', 's')}</button>`)}${alarmState() === 'none' ? '' : h`<button type="button" class="item" data-a="open" data-dlg="alarm">${ic('bell')}<b>알림</b><span class="small mute">${alarmState() === 'on' ? '켜짐' : ''}</span>${ic('next', 's')}</button>`}</div>${brand(cfg(S).centerName, '')}` });
 const counts = () => { const t = todos(S, at()); return { today: t.requests.length + t.late.length, makeup: t.makeup.length, levels: t.evals.length + t.promote.length }; };
 function login() {
   if ($('#login')) return; const setup = session.needSetup, admin = page() === 'admin' || setup;
@@ -1959,7 +2087,7 @@ function login() {
 addEventListener('hashchange', () => { if (!session.role) $('#login')?.remove(); if (!moving) close(); moving = false; render(); });
 let queued; store.changed = () => { if (store.S === null && session.role) { session = { ...session, role: null }; close(); } if (!queued) { queued = true; queueMicrotask(() => { queued = false; render(); }); } };
 store.failed = e => toast(e.message || '저장소에 연결하지 못했습니다.');
-let started; async function boot() { try { session = started ? await store.session() : await store.init(); if (started) { store.rev = 0; await store.pull(); } started = true; render(); } catch (e) { $('#app').innerHTML = out(h`<p class="boot">${e.message}<br><br><button class="btn" data-a="reload">다시 시도</button></p>`); } }
+let started; async function boot() { try { session = started ? await store.session() : await store.init(); if (started) { store.rev = 0; await store.pull(); } started = true; render(); alarmSync(); } catch (e) { $('#app').innerHTML = out(h`<p class="boot">${e.message}<br><br><button class="btn" data-a="reload">다시 시도</button></p>`); } }
 // 새 버전이 올라와 화면이 새로 열려도 쓰던 내용을 되살림 (비밀번호 제외)
 const hot = globalThis.claude?.hot, begin = async d => { if (d?.ui) Object.assign(ui, d.ui); await boot(); if (d?.dlg && D[d.dlg.n]) try { open(d.dlg.n, d.dlg.a, d.dlg.v); } catch { /* 대상이 사라짐 */ } };
 hot?.snapshot(() => ({ ui, dlg: dlg && !['password', 'pin', 'confirm'].includes(dlg.n) ? { n: dlg.n, a: dlg.a, v: [...new FormData(dialog.querySelector('form'))] } : null }));
