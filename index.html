@@ -179,6 +179,9 @@ details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{
 .login>.btn{color:#fff;background:rgb(255 255 255/.16)}.login>.btn[hidden]{display:none}.login .art{width:min(400px,100%);display:grid;gap:12px}.login .art .brand{padding:0 0 10px}.login .brand .mark{display:none}.login h1{max-width:9em;font-size:40px}.login .art p:last-child{color:rgb(255 255 255/.86);max-width:17em}
 .login form{width:min(400px,100%);padding:26px 24px;border-radius:20px;display:grid;gap:18px;color:var(--ink);background:var(--card)}.login form .btn{min-height:52px;font-size:17px}.login form .link{text-align:center}
 
+/* 백업 */
+.bk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 16px}.bk b{display:block}.bk .btn{flex:none}input[type=file]{width:100%;min-height:50px;padding:8px;border-radius:12px;background:var(--soft);font-size:15px}input[type=file]::file-selector-button{min-height:36px;margin-right:12px;padding:0 14px;border:0;border-radius:9px;background:var(--fill);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.cmp{width:100%;margin-top:10px}.cmp td,.cmp thead th{text-align:right}
+
 /* 화면 크기 고르기: 휴대폰에서만 */
 .szr{display:none;align-items:center;justify-content:space-between;gap:12px;font-weight:600}.sw2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;border-radius:12px;background:var(--fill)}.sw2 button{min-height:38px;padding:0 18px;border:0;border-radius:9px;background:none;font-size:15px;font-weight:600;color:var(--mute)}.sw2 button+button{font-size:18px}.sw2 button[aria-pressed=true]{background:light-dark(#fff,#3a413c);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.14)}.page>section.szs{display:none}
 .foot{padding:4px 20px 18px;display:grid;gap:8px}.foot .link{justify-self:end}.lvh .big small{font-size:.3em;letter-spacing:-.01em;margin-right:.1em}.lvh .ln{font-size:24px;letter-spacing:-.03em}.cap{padding:0 20px}.wk td button small{font-size:13px;font-weight:500;color:var(--mute)}.tix small{font-size:13px}
@@ -512,12 +515,14 @@ const memberInfo = (S, m, at) => {
     const d = addDays(today, i);
     next = blocks(S, schedule(S, d, m.id)).find(l => l.status === 'scheduled' && (i || l.time >= time));
   }
+  // 쿠폰 회원은 고정 시간 없이 그때그때 잡으므로, 한 번에 몇 분 하는지는 가장 최근 수업에서 앎
+  const coupon = (current || passes[0])?.pass.kind === 'coupon', recent = m.slots.length ? [] : blocks(S, lessons.filter(l => l.type !== 'makeup').slice(0, 8));
   const evals = evalsOf(S, m.id), stages = evals[0]?.stages || {}, level = levelStatus(S, m.level, stages), evalDue = evals[0] ? addDays(evals[0].date, cfg(S).evalDays) : null;
-  const unit = Math.max(1, ...slotBlocks(S, m.slots).map(s => s.n)), low = regular <= cfg(S).renewAt * unit; // 40분 회원은 한 번에 2회씩 쓰므로 알림도 두 배로 일찍
+  const unit = Math.max(1, recent[0]?.n || 1, ...slotBlocks(S, m.slots).map(s => s.n)), low = regular <= cfg(S).renewAt * unit; // 40분 회원은 한 번에 2회씩 쓰므로 알림도 두 배로 일찍
   const ym = today.slice(0, 7);
   const paidMonth = txOf(S, m.id).filter(t => t.type === 'in' && t.date.startsWith(ym)).reduce((a, t) => a + t.amount, 0);
   return {
-    passes, current, regular, owed, remain: regular + owed, lessons, waiting, pending: blocks(S, waiting), unit, low, uncharged, due, next, paidMonth,
+    passes, current, regular, owed, remain: regular + owed, lessons, waiting, pending: blocks(S, waiting), unit, coupon, low, uncharged, due, next, paidMonth,
     evals, stages, level, evalDue, evalLeft: evalDue ? diffDays(today, evalDue) : 0,
     renew: m.status === 'active' && low, canPromote: m.status !== 'left' && m.level < 9 && evals.length > 0 && level.met === level.total,
   };
@@ -848,6 +853,17 @@ const H = {
     for (const k of ['account', 'phone']) if (k in c) s[k] = text(c[k], 500);
     c.put('settings', s);
   },
+  /** 백업한 날을 기록. 오래되면 챙길 일에 다시 뜸 */
+  'data.backup'(c, x) { c.put('settings', { ...cfg(c.S), backupAt: x.today }); },
+  /** 백업 파일의 자료로 전부 바꿈. 자료가 맞지 않으면 아무것도 바꾸지 않음 */
+  'data.restore'(c) {
+    const T = sound(c.state);
+    for (const k of COLLS) {
+      for (const id of Object.keys(c.S[k])) if (!Object.hasOwn(T[k], id)) c.del(k, id);
+      for (const r of Object.values(T[k])) if (JSON.stringify(c.S[k][r.id]) !== JSON.stringify(r)) c.put(k, r);
+    }
+    return { members: Object.keys(T.members).length };
+  },
   'curriculum.level'(c) {
     const cur = c.S.curriculum.main, n = int(c.n, '레벨', 1, 9), target = {};
     for (const s of SKILLS) target[s.id] = int(c.target?.[s.id], `${s.name} 목표`, 0, 6);
@@ -894,6 +910,23 @@ const H = {
   }),
   'request.cancel'(c) { for (const r of asks(c)) { if (r.memberId !== c.memberId || r.status !== 'pending') fail('취소할 수 없는 신청입니다.'); c.del('requests', r.id); } },
   'request.decline'(c) { for (const r of asks(c)) { if (r.status !== 'pending') fail('이미 처리한 신청입니다.'); c.put('requests', { ...r, status: 'declined' }); } },
+};
+/** 백업에서 꺼낸 자료 점검. 이미 지운 회원의 기록은 뺌 */
+const sound = src => {
+  const bad = () => fail('백업 파일의 내용이 맞지 않아 되살리지 않았습니다.'), T = {}, obj = v => v && typeof v === 'object' && !Array.isArray(v);
+  if (!obj(src)) bad();
+  for (const k of COLLS) {
+    T[k] = {}; if (src[k] !== undefined && !obj(src[k])) bad();
+    for (const [id, r] of Object.entries(src[k] || {})) { if (!/^[\w-]{1,120}$/.test(id) || id in Object.prototype || !obj(r) || r.id !== id) bad(); T[k][id] = r; }
+  }
+  const s = T.settings.main, names = a => Array.isArray(a) && a.length && a.every(v => typeof v === 'string' && v), whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, day = v => /^\d{4}-\d\d-\d\d$/.test(v), clock = v => /^\d\d:\d\d$/.test(v);
+  if (!s || typeof s.centerName !== 'string' || !names(s.courts) || !names(s.coaches) || !whole(s.lessonMin, 5, 240) || !whole(s.openHour, 0, 23) || !whole(s.closeHour, 1, 24) || T.curriculum.main?.levels?.length !== 9) bad();
+  for (const m of Object.values(T.members)) if (typeof m.name !== 'string' || !whole(m.level, 1, 9) || !['active', 'paused', 'left'].includes(m.status) || !day(m.joined) || !Array.isArray(m.slots) || !m.slots.every(v => whole(v.dow, 0, 6) && clock(v.time))) bad();
+  for (const k of ['passes', 'lessons', 'evals', 'requests', 'reads']) for (const r of Object.values(T[k])) if (!Object.hasOwn(T.members, r.memberId)) delete T[k][r.id];
+  for (const l of [...Object.values(T.lessons), ...Object.values(T.requests)]) if (!day(l.date) || !clock(l.time) || typeof l.status !== 'string') bad();
+  for (const p of Object.values(T.passes)) if (!day(p.start) || !day(p.end) || !whole(p.count, 1, 500) || !whole(p.price, 0, 1e9)) bad();
+  for (const t of Object.values(T.tx)) if (!day(t.date) || !Number.isFinite(t.amount) || !['in', 'out'].includes(t.type)) bad();
+  return upgrade(T);
 };
 const dropNotice = (c, id) => { for (const r of Object.values(c.S.reads)) if (r.noticeId === id) c.del('reads', r.id); c.del('notices', id); };
 const memoOf = c => ({ ...('note' in c ? { note: text(c.note, 1000) } : {}), ...(Array.isArray(c.skills) ? { skills: SKILLS.map(s => s.id).filter(k => c.skills.includes(k)) } : {}) });
@@ -960,15 +993,139 @@ const reportText = (S, m, e) => {
 return { COLLS, DOW, OUT_CATS, IN_CATS, METHODS, addDays, addMonths, dow, diffDays, daysIn, seoulNow, REASONS, digits, emptyState, upgrade, cfg, lessonsOf, passesOf, txOf, lessonId, makeupOf, makeupState, passInfo, schedule, blocks, slotBlocks, evalsOf, levelStatus, debutDate, levelOf, memberInfo, practice, noticesOf, isRead, noticeText, suggest, clash, freeTimes, monthStats, todos, addMin, monthMoney, viewFor, RuleError, MEMBER_CMDS, uid, apply, merge, revert, parseSheet, reportText };
 })();
 
+const $xlsx = (() => {
+const { COLLS, DOW, cfg, dow, addMonths, diffDays, memberInfo, passInfo, passesOf, blocks, slotBlocks, makeupOf, makeupState, monthMoney, levelOf, evalsOf, RuleError } = $core;
+const { SKILLS, STAGES } = $curriculum;
+// 엑셀 백업. 한 파일에 사람이 읽는 표와, 그대로 되살릴 때 쓰는 자료(숨긴 시트)를 함께 담음. 외부 패키지 없이 xlsx를 직접 쓰고 읽음
+
+const enc = new TextEncoder(), dec = new TextDecoder();
+const TABLE = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc32 = b => { let c = ~0; for (let i = 0; i < b.length; i++) c = TABLE[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
+const pipe = async (b, T) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+
+// ── ZIP ──
+const zip = async files => {
+  const parts = [], dir = []; let at = 0;
+  for (const [name, text] of files) {
+    const n = enc.encode(name), raw = enc.encode(text), small = await pipe(raw, globalThis.CompressionStream).catch(() => raw); // 압축을 못 하는 브라우저에서는 그대로 담음
+    // 표시, 압축 방식, 날짜(1980-01-01), 검사값, 압축 크기, 원래 크기, 이름 길이
+    const info = new Uint8Array(26), v = new DataView(info.buffer); v.setUint16(0, 20, true); v.setUint16(2, 0x0800, true); v.setUint16(4, small === raw ? 0 : 8, true); v.setUint16(8, 33, true); v.setUint32(10, crc32(raw), true); v.setUint32(14, small.length, true); v.setUint32(18, raw.length, true); v.setUint16(22, n.length, true);
+    const tail = new Uint8Array(14); new DataView(tail.buffer).setUint32(10, at, true);
+    parts.push(Uint8Array.of(80, 75, 3, 4), info, n, small); dir.push(Uint8Array.of(80, 75, 1, 2, 20, 0), info, tail, n); at += 30 + n.length + small.length;
+  }
+  const size = dir.reduce((a, b) => a + b.length, 0), end = new Uint8Array(22), v = new DataView(end.buffer); v.setUint32(0, 0x06054b50, true); v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, size, true); v.setUint32(16, at, true);
+  return new Uint8Array(await new Blob([...parts, ...dir, end]).arrayBuffer());
+};
+const unzip = b => {
+  const v = new DataView(b.buffer, b.byteOffset, b.length); let e = b.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw 0; const files = new Map();
+  for (let i = 0, p = v.getUint32(e + 16, true); i < v.getUint16(e + 10, true); i++) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw 0;
+    const how = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), full = v.getUint32(p + 24, true), n = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true), name = dec.decode(b.subarray(p + 46, p + 46 + n));
+    files.set(name, async () => { if (full > 3e8) throw 0; const s = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true), d = b.subarray(s, s + size); return dec.decode(how ? await pipe(d, DecompressionStream) : d); });
+    p += 46 + n + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return name => files.get(name)?.() ?? '';
+};
+
+// ── 시트 쓰기 ── 셀: 글자, 숫자, day('YYYY-MM-DD')
+const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+const x = s => String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, '').replace(/[\ud800-\udbff][\udc00-\udfff]|[\ud800-\udfff]/g, m => m.length > 1 ? m : '').replace(/_(?=x[\dA-Fa-f]{4}_)/g, '_x005F_').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const col = n => (n > 25 ? String.fromCharCode(64 + Math.floor(n / 26)) : '') + String.fromCharCode(65 + n % 26);
+const day = d => d ? { d } : '';
+const cell = (v, r, head) => v === '' || v == null ? '' : typeof v === 'number' ? `<c r="${r}" s="3"><v>${v}</v></c>` : v.d ? `<c r="${r}" s="2"><v>${diffDays('1899-12-30', v.d)}</v></c>` : `<c r="${r}" t="inlineStr" s="${head ? 1 : 4}"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+const STYLES = `${HEAD}<styleSheet xmlns="${NS}"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEBE1"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>${[164, 3].map(n => `<xf numFmtId="${n}" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>`).join('')}<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+/** sheets: [{ name, rows, widths, hidden, plain }]. 첫 줄은 제목 줄(plain이면 아님) */
+const makeXlsx = sheets => {
+  const range = s => `$A$1:$${col(s.rows[0].length - 1)}$${s.rows.length}`, n = i => i + 1;
+  return zip([
+    ['[Content_Types].xml', `${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${n(i)}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `${HEAD}<workbook xmlns="${NS}" xmlns:r="${REL}"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${n(i)}"${s.hidden ? ' state="hidden"' : ''} r:id="rId${n(i)}"/>`).join('')}</sheets><definedNames>${sheets.map((s, i) => s.plain || s.rows.length < 2 ? '' : `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${x(s.name)}'!${range(s)}</definedName>`).join('')}</definedNames></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${n(i)}" Type="${REL}/worksheet" Target="worksheets/sheet${n(i)}.xml"/>`).join('')}<Relationship Id="rId${n(sheets.length)}" Type="${REL}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', STYLES],
+    ...sheets.map((s, i) => [`xl/worksheets/sheet${n(i)}.xml`, `${HEAD}<worksheet xmlns="${NS}"><sheetViews><sheetView workbookViewId="0"${i ? '' : ' tabSelected="1"'}>${s.plain ? '' : '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'}</sheetView></sheetViews>${s.widths ? `<cols>${s.widths.map((w, k) => `<col min="${n(k)}" max="${n(k)}" width="${w}" customWidth="1"/>`).join('')}</cols>` : ''}<sheetData>${s.rows.map((r, y) => `<row r="${n(y)}">${r.map((v, k) => cell(v, col(k) + n(y), !y && !s.plain)).join('')}</row>`).join('')}</sheetData>${s.plain || s.rows.length < 2 ? '' : `<autoFilter ref="${range(s).replaceAll('$', '')}"/>`}</worksheet>`]),
+  ]);
+};
+// ── 시트 읽기 ── 엑셀이나 구글시트에서 다시 저장한 파일도 읽음
+const un = s => s.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (_, d, h, k) => d ? String.fromCodePoint(+d) : h ? String.fromCodePoint(parseInt(h, 16)) : { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[k] ?? '').replace(/_x([\dA-Fa-f]{4})_/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+const attr = (s, k) => un(new RegExp(`\\s${k}="([^"]*)"`).exec(s)?.[1] ?? '');
+const texts = s => [...s.replace(/<(?:\w+:)?rPh\b[\s\S]*?<\/(?:\w+:)?rPh>/g, '').matchAll(/<(?:\w+:)?t(?:\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?t>)/g)].map(m => un(m[1] || '')).join('');
+/** 시트 하나를 글자 표로 읽음. 없으면 null */
+const readXlsx = async (bytes, sheet) => {
+  const file = unzip(bytes), book = await file('xl/workbook.xml'), s = [...book.matchAll(/<(?:\w+:)?sheet\s[^>]*>/g)].find(m => attr(m[0], 'name') === sheet)?.[0]; if (!s) return null;
+  const rel = [...(await file('xl/_rels/workbook.xml.rels')).matchAll(/<(?:\w+:)?Relationship\s[^>]*>/g)].find(m => attr(m[0], 'Id') === attr(s, '\\w+:id'))?.[0]; if (!rel) return null;
+  const to = attr(rel, 'Target'), xml = await file(to.startsWith('/') ? to.slice(1) : 'xl/' + to), shared = [...(await file('xl/sharedStrings.xml')).matchAll(/<(?:\w+:)?si(?:\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?si>)/g)].map(m => texts(m[1] || ''));
+  return [...xml.matchAll(/<(?:\w+:)?row\b[^>]*?(?:\/>|>([\s\S]*?)<\/(?:\w+:)?row>)/g)].map(r => {
+    const out = [];
+    for (const m of (r[1] || '').matchAll(/<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g)) {
+      const at = attr(m[1], 'r').replace(/\d/g, ''), k = at ? [...at].reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1 : out.length, t = attr(m[1], 't'), v = un(/<(?:\w+:)?v(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?v>/.exec(m[2] || '')?.[1] ?? '');
+      out[k] = t === 'inlineStr' ? texts(m[2] || '') : t === 's' ? shared[+v] ?? '' : v;
+    }
+    return Array.from(out, v => v ?? '');
+  });
+};
+
+// ── 백업 내용 ──
+const MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const STORE = '되살리기용(고치지 마세요)', TAG = 'TENNIS-BACKUP', CUT = 30000; // 엑셀 한 칸에는 32,767자까지
+const slots = (S, m) => slotBlocks(S, m.slots).map(s => `${DOW[s.dow]} ${s.time}${s.n > 1 ? ` (${s.min}분)` : ''}`).join(', ');
+/** 사람이 보는 표 */
+const tables = (S, at) => {
+  const { today } = at, by = (a, b) => a.name.localeCompare(b.name), ms = Object.values(S.members).sort(by), nm = id => S.members[id]?.name || '', skill = a => SKILLS.filter(s => a?.includes(s.id)).map(s => s.name).join(', ');
+  const all = blocks(S, Object.values(S.lessons).filter(l => S.members[l.memberId])).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)), what = l => l.type === 'makeup' ? '보강' : l.type === 'extra' ? '따로 잡은 수업' : '정규';
+  const tx = Object.values(S.tx).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)), months = []; if (tx.length) for (let ym = tx.at(-1).date.slice(0, 7); ym <= tx[0].date.slice(0, 7); ym = addMonths(ym, 1)) months.unshift(ym);
+  const T = (name, widths, head, rows) => ({ name, widths, rows: [head, ...rows] });
+  return [
+    T('회원', [10, 16, 8, 18, 12, 10, 26, 10, 10, 12, 24, 24, 34], ['이름', '전화번호', '상태', '레벨', '등록일', '방식', '고정 수업 시간', '남은 정규', '남은 보강', '미납', '수업 전 확인', '목표', '원장 메모'],
+      ms.map(m => { const i = memberInfo(S, m, at); return [m.name, m.phone, { active: '이용', paused: '휴회', left: '탈퇴' }[m.status], `${m.level} ${levelOf(S, m.level).name}`, day(m.joined), i.coupon ? '쿠폰' : i.passes.length ? '매주' : '', slots(S, m), i.regular, i.owed, i.due, m.care, m.goal, m.memo]; })),
+    T('수강권', [10, 16, 12, 12, 10, 10, 10, 12, 12, 12, 10], ['회원', '종류', '시작일', '만료일', '총 횟수', '사용', '남음', '금액', '받은 금액', '미납', '상태'],
+      ms.flatMap(m => passesOf(S, m.id).slice().sort((a, b) => b.start.localeCompare(a.start)).map(p => { const i = passInfo(S, p, today); return [m.name, p.name, day(p.start), day(p.end), p.count, i.used, i.remaining, p.price, i.paid, i.due, { active: '사용 중', upcoming: '시작 전', expired: '기간 만료', done: '모두 사용', refunded: '환불' }[i.state]]; }))),
+    T('출결', [12, 6, 8, 8, 10, 14, 12, 18, 28, 44, 12, 10], ['날짜', '요일', '시간', '분', '회원', '구분', '출결', '사유', '연습한 기술', '코치 메모', '코트', '코치'],
+      all.map(l => [day(l.date), DOW[dow(l.date)], l.time, l.min, nm(l.memberId), what(l), { scheduled: '예정', attended: '출석', absent: '결석', noshow: '무단 결석' }[l.status], l.reason, skill(l.skills), l.note, l.court, l.coach])),
+    T('보강', [12, 8, 8, 10, 18, 12, 14, 12, 8], ['결석한 날', '시간', '분', '회원', '사유', '보강 기한', '상태', '보강한 날', '시간'],
+      all.filter(l => makeupState(S, l) !== 'none').map(l => { const k = makeupOf(S, l.id), s = makeupState(S, l); return [day(l.date), l.time, l.min, nm(l.memberId), l.reason, day(l.deadline), s === 'waiting' ? (l.deadline < today ? '기한 지남' : '날짜 정하기 전') : { scheduled: '보강 예정', done: '보강 완료', forfeited: '소멸' }[s], day(k?.date), k?.time]; })),
+    T('수입·지출', [12, 8, 14, 26, 10, 12, 14], ['날짜', '구분', '항목', '내용', '회원', '결제 방법', '금액'], tx.map(t => [day(t.date), t.type === 'in' ? '수입' : '지출', t.category, t.memo, nm(t.memberId), t.method, t.type === 'in' ? t.amount : -t.amount])),
+    T('월별 합계', [12, 14, 14, 14], ['월', '수입', '지출', '남은 돈'], months.map(ym => { const m = monthMoney(S, ym); return [ym, m.income, m.expense, m.net]; })),
+    T('레벨 평가', [12, 10, 18, ...SKILLS.map(() => 11), 36, 50], ['평가일', '회원', '레벨', ...SKILLS.map(s => s.name), '집중할 것', '코치 의견'], ms.flatMap(m => evalsOf(S, m.id).map(e => [day(e.date), m.name, `${e.level} ${levelOf(S, e.level).name}`, ...SKILLS.map(s => STAGES[e.stages[s.id] || 0].name), (e.missions || []).join('\n'), e.comment]))),
+    T('공지', [12, 30, 60, 12], ['올린 날', '제목', '내용', '마지막 날'], Object.values(S.notices).sort((a, b) => b.date.localeCompare(a.date)).map(n => [day(n.date), n.title, n.body, day(n.until)])),
+    T('휴관일', [12, 30], ['날짜', '사유'], Object.values(S.closures).sort((a, b) => b.id.localeCompare(a.id)).map(c => [day(c.id), c.reason])),
+  ];
+};
+const sum = rows => 'crc-' + crc32(enc.encode(rows.join('\n'))).toString(16);
+/** 전체 자료를 엑셀 파일 하나로. at: { today, time, now } */
+const backupFile = (S, at) => {
+  const recs = COLLS.flatMap(c => Object.values(S[c]).map(r => [c, JSON.stringify(r)])), list = tables(S, at);
+  return makeXlsx([
+    { name: '안내', plain: true, widths: [18, 80], rows: [[`${cfg(S).centerName} 백업`], ['만든 때', at.now], [''], ['들어 있는 것'], ...list.map(t => [t.name, `${(t.rows.length - 1).toLocaleString('ko-KR')}줄`]), [''], ['되살리는 방법', '프로그램의 설정 → 자료 관리 → 백업에서 되살리기에서 이 파일을 고르면 백업한 때의 자료로 돌아갑니다.'], ['고쳐도 되나요?', '표를 고치거나 정렬해도 괜찮습니다. 다만 고친 내용은 프로그램에 반영되지 않고, 되살리면 백업한 때의 자료로 돌아갑니다.'], ['들어 있지 않은 것', '원장과 회원의 로그인 비밀번호. 새 서버에 되살리면 회원 비밀번호를 다시 만들어 주세요.'], ['보관', '회원 연락처와 결제 내역이 들어 있습니다. 다른 사람에게 보내지 마세요.']] },
+    ...list,
+    { name: STORE, plain: true, hidden: true, rows: [[TAG, '1', at.now, cfg(S).centerName, String(recs.length), sum(recs.map(r => r.join(' ')))], ...recs.map(([c, j]) => [c, ...j.match(new RegExp(`[\\s\\S]{1,${CUT}}`, 'g'))])] },
+  ]);
+};
+/** 백업 파일에서 자료를 꺼냄: { state, at, center } */
+const readBackup = async bytes => {
+  const no = m => { throw new RuleError(m); }; let rows;
+  try { rows = await readXlsx(bytes, STORE); } catch { no('엑셀 파일을 읽을 수 없습니다. 이 프로그램에서 저장한 백업 파일(.xlsx)을 골라 주세요.'); }
+  if (!rows || rows[0]?.[0] !== TAG) no('이 프로그램에서 저장한 백업 파일이 아닙니다.');
+  const [[, ver, at, center, count, check], ...list] = rows, recs = list.map(([c, ...j]) => [c, j.join('')]);
+  if (ver !== '1') no('더 새로운 버전에서 만든 백업입니다. 프로그램을 먼저 최신으로 바꿔 주세요.');
+  if (recs.length !== +count || sum(recs.map(r => r.join(' '))) !== check) no('백업 파일이 손상되었거나 되살리기용 시트가 바뀌었습니다. 다른 백업 파일을 골라 주세요.');
+  const state = Object.fromEntries(COLLS.map(c => [c, {}])); for (const [c, j] of recs) { const r = JSON.parse(j); if (COLLS.includes(c)) state[c][r.id] = r; }
+  return { state, at, center };
+};
+
+return { makeXlsx, readXlsx, MIME, backupFile, readBackup };
+})();
+
 const $seed = (() => {
-const { emptyState, apply, addDays, addMonths, schedule, memberInfo, passInfo, passesOf, diffDays, addMin, levelOf, blocks, clash } = $core;
+const { emptyState, apply, addDays, addMonths, schedule, memberInfo, passInfo, passesOf, diffDays, addMin, levelOf, blocks, clash, freeTimes } = $core;
 const { SKILLS } = $curriculum;
 // 체험용 예시 데이터. 실제 운영 규칙(apply)을 그대로 거쳐 6개월치를 만듭니다. 이름·연락처·금액은 모두 가상입니다.
 
 const NAMES = ['김서연', '이준호', '박지민', '최윤아', '정도현', '강하은', '조민재', '윤서진', '장우진', '임채원', '한지호', '오수빈', '서재윤', '신예린', '권태양', '황민서', '안유진', '송지훈', '류하린', '전시우', '홍가은', '고은찬', '문지아', '배성민'];
 // 40분씩 수업하는 회원과 요일. 어느 날 열어도 40분 수업이 하나는 보이게
-const LONG = { 1: 3, 7: 2, 9: 0, 12: 1, 14: 6, 18: 5, 21: 4 };
-const PLAN = ['w2', 'w1d', 'w2', 'c10', 'w3', 'w1', 'w2', 'w1d', 'w2', 'c10', 'w1', 'w2', 'w1d', 'w3', 'w1d', 'w2', 'w1', 'w2', 'c10', 'w1', 'w2', 'w1d', 'w1', 'w2'];
+const LONG = { 1: 3, 5: 0, 7: 2, 10: 5, 12: 1, 14: 6, 21: 4 };
+const PLAN = ['w2', 'w1d', 'w2', 'c10', 'w3', 'w1d', 'w2', 'w1d', 'w2', 'c10', 'w1d', 'w2', 'w1d', 'w3', 'w1d', 'w2', 'w1', 'w2', 'c10', 'w1', 'w2', 'w1d', 'w1', 'w2'];
 const LEVEL = [4, 2, 3, 1, 6, 1, 5, 2, 3, 2, 1, 4, 7, 3, 1, 2, 1, 6, 3, 2, 8, 1, 2, 5];
 const MONTHS = [11, 7, 7, 3, 19, 2, 14, 9, 9, 8, 4, 10, 25, 8, 5, 6, 3, 21, 11, 10, 34, 2, 6, 15];
 const NOTES = ['임팩트 때 손목이 풀리지 않게 잡아 주면 훨씬 좋아집니다.', '스플릿 스텝 타이밍이 좋아졌어요. 다음엔 첫발 방향에 집중할게요.', '백핸드 어깨 회전이 부족해요. 집에서 빈 스윙 20번 해 보세요.', '토스 높이가 일정해졌습니다. 다음 수업부터 코스 서브로 넘어갑니다.', '크로스 랠리 12회 성공! 깊이만 조금 더 만들면 됩니다.', '발리할 때 라켓을 뒤로 빼지 않는 연습을 이어 갈게요.'];
@@ -985,8 +1142,8 @@ function demoState(today) {
 
   const taken = new Set(), plan = [];
   NAMES.forEach((name, i) => {
-    const per = { w1: 1, w1d: 1, w2: 2, w3: 3, c10: 1 }[PLAN[i]], slots = [], len = i in LONG ? 2 : 1;
-    const days = [[1, 3, 5], [2, 4, 6], [3, 5, 1], [4, 6, 2], [5, 1, 3], [6, 2, 4]][i % 6].slice(0, per); if ([3, 5, 11].includes(i)) days[0] = 0; if (i in LONG) days[0] = LONG[i]; // 일요일에 열어 봐도 수업이 보이게
+    const per = { w1: 1, w1d: 1, w2: 2, w3: 3, c10: 0 }[PLAN[i]], slots = [], len = i in LONG ? 2 : 1;
+    const days = [[1, 3, 5], [2, 4, 6], [3, 5, 1], [4, 6, 2], [5, 1, 3], [6, 2, 4]][i % 6].slice(0, per); if (i === 11) days[0] = 0; if (i in LONG) days[0] = LONG[i]; // 일요일에 열어 봐도 수업이 보이게
     for (const dow of days) for (let t = 0; t < 40; t++) {
       const time = dow % 6 === 0 ? addMin('10:00', 20 * int(0, 14)) : addMin(pick(['10:00', '18:00', '19:00', '20:00']), 20 * int(0, 5)), ts = Array.from({ length: len }, (_, k) => addMin(time, 20 * k));
       if (ts.some(x => taken.has(dow + x))) continue; for (const x of ts) { taken.add(dow + x); slots.push({ dow, time: x, court, coach: '원장' }); } break;
@@ -1016,6 +1173,8 @@ function demoState(today) {
     const pr = S.products[p.product];
     run(d, 'pass.add', { memberId: p.id, productId: p.product, start: d, paid: unpaid ? 0 : pr.price, method: pick(['카드', '카드', '계좌이체', '현금']), payDate: d });
   };
+  // 쿠폰 회원은 고정 시간 없이 빈 시간에 그때그때 잡음. 한 명은 40분씩
+  const book = (d, p, day, prefer, n = p.i === 18 ? 2 : 1) => { const free = freeTimes(S, day, court, { today: d, time: '12:00' }, n), time = prefer.find(t => free.includes(t)) || free[0]; if (time) run(d, 'lesson.add', { memberId: p.id, date: day, time, n, court, coach: '원장' }); };
   for (let d = first; d <= today; d = addDays(d, 1)) {
     const day = +d.slice(8), age = diffDays(d, today);
     if (day === 1) for (const [category, amount, memo] of [['임대료', 2200000, '코트 임대료'], ['세금·보험', 90000, '영업배상 보험']]) run(d, 'tx.save', { type: 'out', date: d, category, amount, method: '계좌이체', memo, fixed: true });
@@ -1027,6 +1186,7 @@ function demoState(today) {
       const m = S.members[p.id], left = passesOf(S, p.id).map(q => passInfo(S, q, d)).filter(q => q.pass.end >= d && !q.pass.refunded).reduce((a, q) => a + q.free, 0);
       const holdOff = age < 14 && [2, 5, 9, 16, 20].includes(p.i);
       if (left <= 0 && !holdOff) buy(d, p, age < 25 && [7, 11].includes(p.i));
+      if (p.product === 'c10' && age > 9 && rnd() < .3 && !memberInfo(S, m, { today: d }).next) book(d, p, addDays(d, int(1, 5)), [pick(['11:00', '14:20', '15:40']), pick(['16:20', '17:00', '21:00'])]);
       // 보강: 대기 중인 결석을 며칠 뒤로 잡음
       const w = memberInfo(S, m, { today: d }).pending[0];
       if (w && diffDays(w.date, d) >= 3 && age !== 0 && rnd() < .16 && !memberInfo(S, m, { today: d }).lessons.some(l => l.type === 'makeup' && l.status === 'scheduled')) {
@@ -1043,8 +1203,9 @@ function demoState(today) {
       if (Object.keys(memo).length) run(d, 'lesson.note', { id: l.id, ...memo });
     }
   }
-  // 오늘 화면에서 바로 볼 수 있는 상황 만들기
-  const soon = plan.map(p => memberInfo(S, S.members[p.id], { today, time: '23:59' }).next).filter(l => l && l.date > today).slice(3, 5);
+  // 오늘 화면에서 바로 볼 수 있는 상황 만들기: 오늘 오는 쿠폰 회원, 며칠 뒤로 잡은 회원, 아직 잡지 않은 회원
+  const cp = k => plan.find(p => p.i === k); book(addDays(today, -1), cp(3), today, ['17:00', '16:20', '15:40']); book(today, cp(3), addDays(today, 6), ['17:00', '16:20', '15:40']); book(today, cp(18), addDays(today, 2), ['16:20', '15:40', '14:20']);
+  const soon = plan.filter(p => p.product !== 'c10').map(p => memberInfo(S, S.members[p.id], { today, time: '23:59' }).next).filter(l => l && l.date > today).slice(3, 5);
   for (const l of soon) run(today, 'request.add', { memberId: l.memberId, date: l.date, time: l.time, n: l.n, reason: pick(['출장이 잡혔어요', '병원 예약이 있어요']) });
   // 공지: 휴관일 하나와 안내 글, 회원마다 다르게 읽은 상태
   let off = addDays(today, 9); while ([0, 6].includes(new Date(off + 'T00:00Z').getUTCDay()) || Object.values(S.lessons).some(l => l.date === off) || Object.values(S.requests).some(q => q.date === off)) off = addDays(off, 1);
@@ -1052,6 +1213,7 @@ function demoState(today) {
   post(41, 23, 'notice.save', { title: '실내용 테니스화를 신어 주세요', body: '코트 바닥을 오래 쓰기 위해 실내용 테니스화를 부탁드립니다.\n입구 신발장에서 갈아 신어 주세요. 처음 오시는 분께는 대여화를 준비해 두었습니다.' });
   post(16, 20, 'notice.save', { title: '수업 5분 전에 도착해 주세요', body: '앞뒤 수업이 바로 이어져 있어 정해진 시간에 시작하고 마칩니다.\n5분 먼저 오셔서 몸을 풀어 두시면 수업을 온전히 쓰실 수 있습니다.' });
   post(6, 17, 'notice.save', { title: '이번 달 레벨 평가를 시작합니다', body: '매주 다섯 분씩 수업 시간에 평가합니다. 따로 준비하실 것은 없습니다.\n결과는 성장 화면에서 지난 평가와 나란히 보실 수 있습니다.' });
+  run(addDays(today, -2), 'data.backup');
   post(1, 9, 'closure.add', { date: off, reason: '코트 바닥 보수', notify: true });
   return S;
 }
@@ -1065,9 +1227,9 @@ const { demoState } = $seed;
 // 체험판 저장소. 처음에는 예시 데이터(이 브라우저에만 저장), [실제 운영 시작]을 누르면 claude.ai 비공개 저장소를 씁니다.
 // 원장님께 보내는 체험판은 예시로만 움직이고 저장소를 쓰지 않음 (빌드할 때 true로 바뀜)
 const SHARE = true;
-const KEY = SHARE ? 'tennis-share-2' : 'tennis-trial-2', local = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장 불가 환경 */ } } };
+const KEY = SHARE ? 'tennis-share-3' : 'tennis-trial-3', local = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장 불가 환경 */ } } };
 const ROOT = 'app/live/', keyOf = (c, r) => c === 'lessons' ? `${r.memberId}-${r.date.slice(0, 7)}` : c === 'tx' ? r.date.slice(0, 7) : c === 'reads' ? r.noticeId : r.id;
-try { for (const k of ['tennis-share-1', 'tennis-trial-1']) localStorage.removeItem(k); } catch { /* 저장 불가 환경 */ } // 코트가 두 개이던 때의 예시
+try { for (const k of ['tennis-share-1', 'tennis-trial-1', 'tennis-share-2', 'tennis-trial-2']) localStorage.removeItem(k); } catch { /* 저장 불가 환경 */ } // 예전 예시 데이터
 const undo = new Map();
 let db, unsub = [], queue = Promise.resolve(), pending = 0; const snaps = {};
 const store = {
@@ -1126,8 +1288,8 @@ const store = {
     return { ...result, undo: key };
   },
   async undo(key) { const back = revert(store.S, undo.get(key)); undo.delete(key); store.persist(back); store.changed(); },
-  async download(name, text) { if (self === top) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text])); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); return true; }
-    const d = !SHARE && await window.claude?.use?.('downloads'); if (!d) return false; await d.save({ filename: name, data: text }); return true; },
+  async download(name, text, type) { if (self === top) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); return true; }
+    const d = !SHARE && await window.claude?.use?.('downloads'); if (!d) return false; try { await d.save({ filename: name, data: text }); } catch (e) { throw new Error(e?.code === 'declined' ? '저장을 취소했습니다.' : '파일을 저장하지 못했습니다. 컴퓨터나 다른 브라우저에서 다시 해 보세요.', { cause: e }); } return true; },
 };
 function adopt(c) {
   const next = {}; for (const d of snaps[c].docs) Object.assign(next, d.data().items);
@@ -1144,6 +1306,7 @@ const $app = (() => {
 const { DOW, OUT_CATS, IN_CATS, METHODS, addDays, addMonths, addMin, dow, diffDays, daysIn, seoulNow, digits, cfg, lessonsOf, passesOf, txOf, lessonId, makeupOf, makeupState, passInfo, schedule, evalsOf, levelOf, levelStatus, debutDate, memberInfo, todos, monthMoney, viewFor, parseSheet, reportText, practice, suggest, freeTimes, clash, monthStats, REASONS, noticesOf, isRead, noticeText, blocks, slotBlocks } = $core;
 const { SKILLS, STAGES, PROGRAMS, COLORS, DEBUT, CUES, NTRP, inNtrp } = $curriculum;
 const { store } = $store;
+const { backupFile, readBackup, MIME } = $xlsx;
 
 // ── 화면 조각 도구: h`...`는 끼워 넣는 값을 모두 자동으로 이스케이프 ──
 class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
@@ -1172,6 +1335,7 @@ const PATH = {
   today: 'M4 5.5h12v11H4zM4 8.8h12M7 3.5v3.4M13 3.5v3.4M7.4 12.8l1.8 1.7 3.4-3.5', week: 'M3.5 4h13v12.5h-13zM3.5 8h13M8 8v8.5M12.2 8v8.5', makeup: 'M4 8.2h10.5L11.6 5M16 11.8H5.5l2.9 3.2',
   members: 'M8 9.6a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6ZM2.8 16.2c.3-2.7 2.4-4.2 5.2-4.2s4.9 1.5 5.2 4.2M13 4.4a2.6 2.6 0 0 1 0 5M14.8 12.4c1.4.6 2.3 1.9 2.5 3.8', levels: 'M3.5 16.5v-4h4.3V9h4.4V5.5h4.3M3.5 16.5h13v-11',
   money: 'M3.5 6h13v9.5h-13zM3.5 9h13M6.3 12.6h2.6', config: 'M3.5 6h7.2M14.3 6h2.2M3.5 14h2.2M9.3 14h7.2M12.5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7.5 16a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  save: 'M10 3.5v8.7M6.4 8.8l3.6 3.5 3.6-3.5M4 16.4h12',
   home: 'M3.5 9.2 10 3.8l6.5 5.4v7.3h-4.3v-4.3H7.8v4.3H3.5z', bell: 'M5 13.8V9a5 5 0 0 1 10 0v4.8l1.2 1.4H3.8zM8.4 17.2h3.2', clock: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM10 6v4.2l2.8 1.6', renew: 'M15.6 8.2A6 6 0 0 0 4.7 7M4.4 11.8A6 6 0 0 0 15.3 13M4.4 3.8V7h3.2M15.6 16.2V13h-3.2', up: 'M10 16V4.5M5 9.2l5-4.9 5 4.9', check: 'M5 3.5h10v13.2H5zM7.6 10.2l1.8 1.8 3.2-3.6',
   warn: 'M10 3.8 17 16H3zM10 8.6v3.400M10 14.200v.1', msg: 'M3.500 4.500h13v9H9.600L6.200 16.600v-3.100H3.500z', tel: 'M6.800 3.500 8.400 7 6.700 8.600c.9 2 2.700 3.800 4.700 4.700l1.600-1.700 3.500 1.600v2.600c0 .6-.5 1-1.100.9C8.900 16 4 11.100 3.300 4.600c0-.6.4-1.100.9-1.100z',
   notice: 'M3.5 8v4h2.7l7.300 3.300V4.700L6.200 8zM6.700 12.200l.9 4h2l-.8-3M16 8.300a2.600 2.600 0 0 1 0 3.400', phone: 'M6 2.800h8v14.400H6zM9 14.600h2',
@@ -1241,15 +1405,17 @@ const argsOf = l => h`data-m="${l.memberId}" data-d="${l.date}" data-t="${l.time
 const lessonRow = l => {
   const m = S.members[l.memberId], i = memberInfo(S, m, { today }), req = S.requests['r-' + l.id]?.status === 'pending';
   const low = i.low, co = coachList().length && l.coach;
-  return h`<div class="les ${l.status === 'scheduled' && begun(l) ? 'late' : ''}">${lv(m.level)}<button class="bd" data-a="open" data-dlg="lesson" ${argsOf(l)}><span class="row"><span class="mo n tm1">${l.time}</span><b>${m.name}</b>${long(l) ? h`<span class="tag c">${long(l)}</span>` : ''}<span class="mo small mute">Lv.${m.level}</span>${l.type === 'makeup' ? h`<span class="tag c">보강</span>` : l.type === 'extra' ? h`<span class="tag">추가 수업</span>` : ''}${m.care ? h`<span class="warn" title="${m.care}" role="img" aria-label="주의: ${m.care}">${ic('warn')}</span>` : ''}${req ? h`<span class="tag b">결석 신청</span>` : ''}</span><span class="small mute wd">${[L(m.level).name, crt(l), co].filter(Boolean).join(' · ')}</span><span class="small mute mo"><b class="${low ? 'clay' : ''}">${i.regular}회 남음</b>${[crt(l), co].filter(Boolean).map(x => ` · ${x}`)}</span></button>${gauge(i)}<div class="acts">${actsOf(l, argsOf(l))}</div>
+  return h`<div class="les ${l.status === 'scheduled' && begun(l) ? 'late' : ''}">${lv(m.level)}<button class="bd" data-a="open" data-dlg="lesson" ${argsOf(l)}><span class="row"><span class="mo n tm1">${l.time}</span><b>${m.name}</b>${long(l) ? h`<span class="tag c">${long(l)}</span>` : ''}<span class="mo small mute">Lv.${m.level}</span>${l.type === 'makeup' ? h`<span class="tag c">보강</span>` : i.coupon ? h`<span class="tag c">쿠폰</span>` : l.type === 'extra' ? h`<span class="tag">추가 수업</span>` : ''}${m.care ? h`<span class="warn" title="${m.care}" role="img" aria-label="주의: ${m.care}">${ic('warn')}</span>` : ''}${req ? h`<span class="tag b">결석 신청</span>` : ''}</span><span class="small mute wd">${[L(m.level).name, crt(l), co].filter(Boolean).join(' · ')}</span><span class="small mute mo"><b class="${low ? 'clay' : ''}">${i.regular}회 남음</b>${[crt(l), co].filter(Boolean).map(x => ` · ${x}`)}</span></button>${gauge(i)}<div class="acts">${actsOf(l, argsOf(l))}</div>
   ${linkText(l) || l.reason || l.note ? h`<p class="memo">${linkText(l)}${l.reason ? h` ${l.reason}` : ''}${l.note ? h`${linkText(l) || l.reason ? h`<br>` : ''}<span class="pl">${l.note}</span>` : ''}</p>` : ''}</div>`;
 };
 /** 곧 시작할 수업과 코치가 미리 볼 내용 */
 const nextCard = l => {
   const m = S.members[l.memberId], i = memberInfo(S, m, { today }), note = i.lessons.find(x => x.note), goal = i.evals[0]?.missions?.[0];
-  return h`<section class="hero next">${court()}<div><p>${begun(l) ? '지금 수업' : '다음 수업'}</p><p class="n tm">${l.time}</p></div><div class="t2"><button class="nm who" data-a="open" data-dlg="lesson" ${argsOf(l)}>${m.name}</button><p><span class="lx">Lv.${m.level} · </span>${[long(l), crt(l), l.type === 'makeup' ? '보강' : i.regular > 0 ? `${i.regular}회 남음` : '남은 회차 없음'].filter(Boolean).join(' · ')}</p></div><div class="row acts">${actsOf(l, argsOf(l))}</div>
+  return h`<section class="hero next">${court()}<div><p>${begun(l) ? '지금 수업' : '다음 수업'}</p><p class="n tm">${l.time}</p></div><div class="t2"><button class="nm who" data-a="open" data-dlg="lesson" ${argsOf(l)}>${m.name}</button><p><span class="lx">Lv.${m.level} · </span>${[long(l), crt(l), l.type === 'makeup' ? '보강' : i.regular > 0 ? `${i.coupon ? '쿠폰 ' : ''}${i.regular}회 남음` : '남은 회차 없음'].filter(Boolean).join(' · ')}</p></div><div class="row acts">${actsOf(l, argsOf(l))}</div>
   ${m.care || note || goal ? h`<div class="tip">${m.care ? h`<p class="care">${ic('warn')}<b>${m.care}</b></p>` : ''}${note ? h`<p><small>지난 메모</small><span class="pl">${note.note}</span></p>` : ''}${goal ? h`<p><small>집중할 것</small><span>${goal}</span></p>` : ''}</div>` : ''}</section>`;
 };
+/** 백업한 지 일주일이 지났는지. 한 번도 안 했으면 첫 회원을 등록한 날부터 셈 */
+const oldBackup = () => { const last = cfg(S).backupAt, from = last || Object.values(S.members).map(m => (m.createdAt || '').slice(0, 10)).filter(Boolean).sort()[0], days = from ? diffDays(from, today) : 0; return days >= 7 && !(store.share && self !== top) ? [{ days, never: !last }] : []; };
 /** 챙길 일: PC에서는 오른쪽 목록, 휴대폰에서는 위쪽 단추와 시트 */
 const sent = (m, k) => { const c = m.contacts?.[k]; return c && diffDays(c, today) <= 14 ? (c === today ? ' · 오늘 안내함' : ` · ${md(c)} 안내함`) : ''; };
 const todoSecs = () => {
@@ -1264,6 +1430,7 @@ const todoSecs = () => {
     ['makeup', '보강 대기', t.makeup, ([m, l]) => li(m, `${md(l.date)} 결석${long(l) && ' ' + long(l)} · ${l.deadline < today ? '기한 지남' : md(l.deadline) + '까지'}`, h`<button class="btn sm" data-a="open" data-dlg="add" data-m="${m.id}" data-for="${l.id}">보강 잡기</button>`), 'makeup'],
     ['up', '승급 검토', t.promote, ([m]) => li(m, `Lv.${m.level} 목표 달성`, h`<button class="btn sm" data-a="open" data-dlg="promote" data-m="${m.id}">승급</button>`)],
     ['check', '이번 주 평가', t.evals, ([m, i]) => li(m, i.evalDue ? (i.evalLeft < 0 ? `평가일 ${-i.evalLeft}일 지남` : `${md(i.evalDue)} 예정`) : '첫 레벨 진단', h`<button class="btn sm" data-a="open" data-dlg="eval" data-m="${m.id}">평가</button>`), 'levels'],
+    ['save', '엑셀 백업', oldBackup(), k => h`<li><span><b>${k.never ? '아직 백업하지 않았습니다' : `마지막 백업이 ${k.days}일 전입니다`}</b><small>자료 전체를 엑셀 파일 하나로 저장합니다</small></span><button class="btn sm pri" data-a="open" data-dlg="backup">백업하기</button></li>`],
   ].filter(x => x[2].length);
 };
 /** 오늘 안에 답해야 하는 일만 색으로 표시 */
@@ -1290,13 +1457,15 @@ V.week = () => {
 };
 
 // ── 원장: 회원 ──
-const FILTERS = [['all', '전체'], ['renew', '재등록 필요'], ['makeup', '보강 대기'], ['due', '미납'], ['eval', '평가할 때'], ['paused', '휴회'], ['left', '탈퇴']];
+const FILTERS = [['all', '전체'], ['renew', '재등록 필요'], ['makeup', '보강 대기'], ['due', '미납'], ['coupon', '쿠폰'], ['eval', '평가할 때'], ['paused', '휴회'], ['left', '탈퇴']];
 const slotText = m => slotBlocks(S, m.slots).map(s => `${DOW[s.dow]} ${s.time}${long(s) && ` (${long(s)})`}`).join(', ') || '고정 시간 없음';
+/** 고정 시간이 없는 회원은 다음에 잡힌 수업을 대신 보여 줌 */
+const timeText = (m, i) => m.slots.length ? slotText(m) : i.next ? `${mdw(i.next.date)} ${i.next.time}${long(i.next) && ` (${long(i.next)})`}` : i.coupon ? '잡힌 수업 없음' : slotText(m);
 const memberRows = () => {
   const q = ui.q.trim(), qd = digits(q), all = Object.values(S.members).map(m => [m, memberInfo(S, m, { today })]).sort((a, b) => a[0].name.localeCompare(b[0].name));
-  const F = { all: ([m]) => m.status !== 'left', renew: ([, i]) => i.renew, makeup: ([, i]) => i.waiting.length, due: ([, i]) => i.due, eval: ([m, i]) => m.status === 'active' && i.evalLeft <= 7, paused: ([m]) => m.status === 'paused', left: ([m]) => m.status === 'left' };
+  const F = { all: ([m]) => m.status !== 'left', renew: ([, i]) => i.renew, makeup: ([, i]) => i.waiting.length, due: ([, i]) => i.due, coupon: ([m, i]) => m.status !== 'left' && i.coupon, eval: ([m, i]) => m.status === 'active' && i.evalLeft <= 7, paused: ([m]) => m.status === 'paused', left: ([m]) => m.status === 'left' };
   const list = all.filter(F[ui.filter]).filter(([m]) => !q || m.name.includes(q) || (qd.length > 2 && digits(m.phone).includes(qd)));
-  return h`<div class="seg sc" style="margin-bottom:16px">${FILTERS.map(([k, t]) => h`<button data-a="filter" data-v="${k}" aria-pressed="${String(ui.filter === k)}">${t} <span class="n">${all.filter(F[k]).length}</span></button>`)}</div>${list.length ? h`<div class="memh"><span>레벨</span><span>이름</span><span>수업 시간</span><span>남은 회차</span><span>확인할 것</span></div>` : ''}<div>${list.length ? list.map(([m, i]) => h`<button class="item mem" data-a="go" data-to="m-${m.id}">${lv(m.level)}<span><b>${m.name}</b> <span class="mo small mute">Lv.${m.level}</span><span class="small mute wd"><br>${m.phone || '연락처 없음'}</span></span><span class="t">${slotText(m)}</span>${gauge(i, i.remain)}<span class="row f" style="gap:4px">${m.status === 'paused' ? h`<span class="tag">휴회 중</span>` : m.status === 'left' ? h`<span class="tag">탈퇴</span>` : ''}${i.renew ? h`<span class="tag">재등록</span>` : ''}${i.due ? h`<span class="tag b">미납<span class="wd">${num(i.due)}원</span></span>` : ''}${i.waiting.length ? h`<span class="tag c">보강 ${i.waiting.length}</span>` : ''}${i.canPromote && m.status === 'active' ? h`<span class="tag a">승급</span>` : ''}</span>${ic('next', 's')}</button>`) : h`<p class="empty">해당하는 회원이 없습니다.</p>`}</div>`;
+  return h`<div class="seg sc" style="margin-bottom:16px">${FILTERS.map(([k, t]) => h`<button data-a="filter" data-v="${k}" aria-pressed="${String(ui.filter === k)}">${t} <span class="n">${all.filter(F[k]).length}</span></button>`)}</div>${list.length ? h`<div class="memh"><span>레벨</span><span>이름</span><span>수업 시간</span><span>남은 회차</span><span>확인할 것</span></div>` : ''}<div>${list.length ? list.map(([m, i]) => h`<button class="item mem" data-a="go" data-to="m-${m.id}">${lv(m.level)}<span><b>${m.name}</b> <span class="mo small mute">Lv.${m.level}</span>${i.coupon ? h` <span class="tag c">쿠폰</span>` : ''}<span class="small mute wd"><br>${m.phone || '연락처 없음'}</span></span><span class="t">${timeText(m, i)}</span>${gauge(i, i.remain)}<span class="row f" style="gap:4px">${m.status === 'paused' ? h`<span class="tag">휴회 중</span>` : m.status === 'left' ? h`<span class="tag">탈퇴</span>` : ''}${i.renew ? h`<span class="tag">재등록</span>` : ''}${i.due ? h`<span class="tag b">미납<span class="wd">${num(i.due)}원</span></span>` : ''}${i.waiting.length ? h`<span class="tag c">보강 ${i.waiting.length}</span>` : ''}${i.canPromote && m.status === 'active' ? h`<span class="tag a">승급</span>` : ''}</span>${ic('next', 's')}</button>`) : h`<p class="empty">해당하는 회원이 없습니다.</p>`}</div>`;
 };
 V.members = () => h`<header class="band"><div class="hd"><h1>회원 <span>${Object.values(S.members).filter(m => m.status === 'active').length}명</span></h1><div class="row">${Object.keys(S.members).length < 10 ? h`<button class="btn sm" data-a="open" data-dlg="import">구글시트에서 가져오기</button>` : ''}<button class="btn sm pri" data-a="open" data-dlg="member">${ic('plus', 's')}회원 등록</button></div></div></header><div class="page"><div class="find">${ic('find')}<input type="search" id="q" placeholder="이름이나 전화번호로 찾기" aria-label="회원 찾기" value="${ui.q}"></div><section id="rows">${memberRows()}</section></div>`;
 
@@ -1335,7 +1504,7 @@ V.member = id => {
   const i = memberInfo(S, m, at()), months = Math.max(0, Math.floor(diffDays(m.joined, today) / 30.4)), tab = ui.tab;
   const body = {
     sum: () => h`<section class="half"><div><h2>수강권</h2>${i.passes.filter(p => !['done', 'refunded', 'expired'].includes(p.state) || p.due || p.owed).map(p => passBlock(p, true))}${i.passes.some(p => ['active', 'upcoming'].includes(p.state)) ? '' : h`<p class="empty">쓸 수 있는 수강권이 없습니다.</p>`}${i.uncharged ? h`<p class="clay">수강권 없이 진행한 수업 ${i.uncharged}회가 있습니다. 새 수강권을 등록하면 자동으로 차감됩니다.</p>` : ''}</div>
-      <div><div class="row sp"><h2>회원 정보</h2><button class="btn sm" data-a="open" data-dlg="member" data-id="${id}">고치기</button></div><dl class="info"><dt>연락처</dt><dd>${m.phone ? h`<a href="tel:${digits(m.phone)}">${m.phone}</a>` : '–'}</dd>${play(m) ? h`<dt>플레이</dt><dd>${play(m)}</dd>` : ''}<dt>수업 시간</dt><dd>${slotText(m)}</dd><dt>등록일</dt><dd>${dot(m.joined)} · ${months}개월째</dd>${m.goal ? h`<dt>목표</dt><dd>${m.goal}</dd>` : ''}<dt>원장 메모</dt><dd>${m.memo || '–'}<br><small class="mute">회원에게 보이지 않습니다</small></dd></dl></div></section>
+      <div><div class="row sp"><h2>회원 정보</h2><button class="btn sm" data-a="open" data-dlg="member" data-id="${id}">고치기</button></div><dl class="info"><dt>연락처</dt><dd>${m.phone ? h`<a href="tel:${digits(m.phone)}">${m.phone}</a>` : '–'}</dd>${play(m) ? h`<dt>플레이</dt><dd>${play(m)}</dd>` : ''}<dt>${m.slots.length ? '수업 시간' : '다음 수업'}</dt><dd>${timeText(m, i)}${i.coupon && !m.slots.length ? h`<br><small class="mute">쿠폰 회원이라 수업을 그때그때 잡습니다</small>` : ''}</dd><dt>등록일</dt><dd>${dot(m.joined)} · ${months}개월째</dd>${m.goal ? h`<dt>목표</dt><dd>${m.goal}</dd>` : ''}<dt>원장 메모</dt><dd>${m.memo || '–'}<br><small class="mute">회원에게 보이지 않습니다</small></dd></dl></div></section>
       ${i.waiting.length ? h`<section><h2>보강 대기</h2>${i.pending.map(l => makeupRow(m, l))}</section>` : ''}
       <section><h2>최근 출결</h2><div class="list">${blocks(S, i.lessons).slice(0, 6).map(lessonLine)}${i.lessons.length ? '' : h`<p class="empty">출결 기록이 없습니다.</p>`}</div></section>`,
     log: () => h`<section class="half">${calendar(m)}<div><h2>출결 기록</h2><div class="list">${blocks(S, i.lessons.filter(l => l.date.startsWith(ui.cal))).map(lessonLine)}${i.lessons.some(l => l.date.startsWith(ui.cal)) ? '' : h`<p class="empty">이 달에는 기록이 없습니다.</p>`}</div></div></section>`,
@@ -1407,7 +1576,7 @@ V.config = () => {
   <div><div class="row sp"><h2>운영 규칙</h2><button class="btn sm" data-a="open" data-dlg="policy">고치기</button></div><dl class="info"><dt>보강 기한</dt><dd>결석한 날부터 ${s.makeupDays}일</dd><dt>재등록 알림</dt><dd>${s.renewAt}회 이하로 남으면</dd><dt>수업 1회</dt><dd>${s.lessonMin}분 <span class="mute">(${s.lessonMin * 2}분 수업은 2회로 차감)</span></dd><dt>평가 주기</dt><dd>${s.evalDays}일마다, 매주 ${s.evalPerWeek}명 정도</dd></dl></div></section>
   <section><div class="row sp"><h2>휴관일</h2><button class="btn sm" data-a="open" data-dlg="closure">휴관일 추가</button></div><div class="list">${cl.map(c => h`<div class="item" style="grid-template-columns:1fr auto"><span>${mdw(c.id)} <span class="mute">${c.reason}</span></span><button class="btn sm" data-a="cmd" data-c="closure.remove" data-id="${c.id}">지우기</button></div>`)}${cl.length ? '' : h`<p class="empty">등록된 휴관일이 없습니다. 휴관일에는 수업이 잡히지 않고 회차도 차감되지 않습니다.</p>`}</div></section>
   <section class="szs">${sizeRow()}</section>
-  <section><h2>자료 관리</h2><div class="row" style="margin-top:10px"><button class="btn" data-a="csvMembers">회원 목록 엑셀 저장</button><button class="btn" data-a="backup">전체 자료 백업</button><button class="btn" data-a="open" data-dlg="import">구글시트에서 회원 가져오기</button>${canInstall() ? h`<button class="btn" data-a="install">${ic('phone', 's')}이 기기에 앱으로 설치</button>` : ''}</div>
+  <section><h2>자료 관리</h2><div class="bk"><span><b>엑셀로 백업하기</b><small class="mute">${s.backupAt ? `마지막 백업 ${mdw(s.backupAt)}${s.backupAt === today ? ' 오늘' : `, ${diffDays(s.backupAt, today)}일 전`}` : '아직 백업하지 않았습니다'}${store.kind === 'server' ? '. 서버에도 매일 저장됩니다' : ''}</small></span><button class="btn pri" data-a="open" data-dlg="backup">${ic('save', 's')}백업하기</button></div><div class="row"><button class="btn" data-a="open" data-dlg="restore">백업에서 되살리기</button><button class="btn" data-a="csvMembers">회원 목록만 저장</button><button class="btn" data-a="open" data-dlg="import">구글시트에서 회원 가져오기</button>${canInstall() ? h`<button class="btn" data-a="install">${ic('phone', 's')}이 기기에 앱으로 설치</button>` : ''}</div>
   ${store.kind === 'trial' ? h`<h2 style="margin-top:26px">${store.mode === 'demo' ? '예시 데이터로 체험 중' : '내 데이터로 운영 중'}</h2><p style="margin:6px 0 10px">${store.mode === 'demo' ? '지금 보이는 회원과 금액은 모두 가상입니다.' + (store.share ? ' 눌러 본 내용은 이 기기에만 남고, 다음 날 처음 상태로 돌아갑니다.' : ' 충분히 눌러 본 뒤, 빈 상태에서 내 회원을 등록하며 시작할 수 있습니다.') : '입력한 내용은 내 Claude 계정의 비공개 저장소에 저장되며, 다른 기기에서 열어도 이어집니다.'}</p><div class="row">${store.mode === 'demo' ? h`${store.canLive ? h`<button class="btn pri" data-a="live">내 데이터로 시작하기</button>` : ''}<button class="btn" data-a="resetDemo">예시 처음부터 다시</button>` : h`<button class="btn" data-a="demo">예시 화면 보기</button>`}</div>` : h`<h2 style="margin-top:26px">로그인</h2><div class="row" style="margin-top:10px"><button class="btn" data-a="open" data-dlg="password">관리자 비밀번호 변경</button><button class="btn" data-a="logout">로그아웃</button></div>`}</section></div>`;
 };
 
@@ -1420,6 +1589,8 @@ if (web) {
   addEventListener('appinstalled', () => { prompt0 = null; if (store.S) render(); toast('설치했습니다. 이제 홈 화면에서 여세요.'); });
   navigator.serviceWorker?.register('sw.js').catch(() => { /* HTTPS가 아니면 건너뜀 */ });
 }
+/** 옆으로 넘기는 단추 줄에서 고른 것이 보이게 */
+const showOn = () => document.querySelectorAll('.sc').forEach(r => { const b = r.querySelector('[aria-pressed=true]'); if (b) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; });
 const noInst = () => { try { return ui.noInst || localStorage.getItem('no-install'); } catch { return ui.noInst; } };
 const installRow = () => canInstall() && !noInst() ? h`<section class="ins"><i class="mark"></i><span><b>앱으로 설치하기</b><span class="small mute">홈 화면에서 바로 엽니다</span></span><button class="btn sm pri" data-a="install">설치</button><button class="xx" data-a="noInstall" aria-label="설치 안내 닫기">${ic('x')}</button></section>` : '';
 
@@ -1428,15 +1599,15 @@ const M = {};
 const ago = d => { const n = diffDays(today, d); return n === 0 ? '오늘' : n === 1 ? '내일' : `${n}일 뒤`; };
 const day = d => +d.slice(8);
 M.home = (m, i) => {
-  const s = cfg(S), up = []; if (m.status === 'active') for (let k = 0; k < 14; k++) { const d = addDays(today, k); for (const l of day1(d, m.id)) if (k || l.time >= at().time || l.status !== 'scheduled') up.push(l); }
+  const s = cfg(S), up = []; if (m.status === 'active') for (let k = 0; k < (m.slots.length ? 14 : 45); k++) { const d = addDays(today, k); for (const l of day1(d, m.id)) if (k || l.time >= at().time || l.status !== 'scheduled') up.push(l); }
   const nx = i.next, rest = up.filter(l => !nx || l.date !== nx.date || l.time !== nx.time).slice(0, 8), focus = (i.evals[0]?.missions || []).slice(0, 3), note = i.lessons.find(l => l.note), live = i.passes.filter(p => p.free > 0 && ['active', 'upcoming'].includes(p.state)), last = live.slice().sort((a, b) => b.pass.end.localeCompare(a.pass.end))[0] || i.current, used = live.reduce((a, p) => a + p.used, 0), mon = i.lessons.filter(l => l.date.startsWith(today.slice(0, 7)));
   const ask = l => S.requests['r-' + l.id]?.status === 'pending';
   const act = (l, cls) => ask(l) ? h`<button class="${cls}" data-a="cmd" data-c="request.cancel" data-id="r-${l.id}" data-n="${l.n}">신청 취소</button>` : h`<button class="${cls}" data-a="open" data-dlg="request" data-d="${l.date}" data-t="${l.time}" data-n="${l.n}">결석 신청</button>`;
   const tile = l => { const free = l.status === 'scheduled' && l.type !== 'makeup', body = h`${DOW[dow(l.date)]}<b class="n">${day(l.date)}</b><b class="n">${l.time}</b>${long(l) ? h`<small>${long(l)}</small>` : ''}`; return !free ? h`<div class="ok">${body}<em>${l.status === 'scheduled' ? '보강' : label(l)}</em></div>` : ask(l) ? h`<button class="off" data-a="ask" data-c="request.cancel" data-id="r-${l.id}" data-n="${l.n}" data-msg="${mdw(l.date)} 결석 신청을 취소할까요?">${body}<em>결석 신청함</em></button>` : h`<button data-a="open" data-dlg="request" data-d="${l.date}" data-t="${l.time}" data-n="${l.n}">${body}<em>결석 신청</em></button>`; };
   return h`<div class="hero home">${court()}<p class="hi">${m.name} 회원님</p><div class="cnt0"><p class="n big">${i.remain}</p><p class="un">회 남음</p></div>
-  ${i.remain ? h`<div class="balls ${(used + i.remain <= 20 ? used : 0) + i.remain > 10 ? 'm' : ''}" aria-hidden="true">${used + i.remain <= 20 ? Array(used).fill(h`<i class="x"></i>`) : ''}${Array(i.owed).fill(h`<i class="o"></i>`)}${Array(Math.min(24, Math.max(0, i.regular))).fill(h`<i class="r"></i>`)}</div>` : ''}<p class="sub">${[i.owed ? `정규 ${i.regular} · 보강 ${i.owed}` : '', i.unit > 1 && i.remain >= i.unit ? `${i.unit * s.lessonMin}분 수업 ${Math.floor(i.remain / i.unit)}번` : '', last ? `${md(last.pass.end)}까지` : ''].filter(Boolean).join(' · ')}</p></div>
+  ${i.remain ? h`<div class="balls ${(used + i.remain <= 20 ? used : 0) + i.remain > 10 ? 'm' : ''}" aria-hidden="true">${used + i.remain <= 20 ? Array(used).fill(h`<i class="x"></i>`) : ''}${Array(i.owed).fill(h`<i class="o"></i>`)}${Array(Math.min(24, Math.max(0, i.regular))).fill(h`<i class="r"></i>`)}</div>` : ''}<p class="sub">${[i.owed ? `정규 ${i.regular} · 보강 ${i.owed}` : '', i.unit > 1 && i.remain >= i.unit ? `${i.unit * s.lessonMin}분 수업 ${Math.floor(i.remain / i.unit)}번` : '', last ? `${i.coupon ? '쿠폰 · ' : ''}${md(last.pass.end)}까지` : ''].filter(Boolean).join(' · ')}</p></div>
   <div class="page">${newsRow(m)}${installRow()}${i.due ? h`<section style="background:var(--clays)"><h3>미납 ${won(i.due)}</h3>${s.account ? h`<div class="row sp" style="margin-top:4px"><span>${s.account}</span><button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button></div>` : ''}</section>` : i.renew ? h`<section><div class="row sp nowrap"><span><h3>재등록 시기입니다</h3><span class="mute">${s.account || '센터에 말씀해 주세요'}</span></span>${s.account ? h`<button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button>` : ''}</div></section>` : ''}
-  <section><div class="row sp"><h2>다음 수업</h2>${nx ? h`<b class="blue">${ago(nx.date)}</b>` : ''}</div>${nx ? h`<div class="nx"><span class="n">${nx.time}</span><p><b>${mdw(nx.date)}</b><br><span class="mute">${[long(nx), nx.type === 'makeup' ? linkText(nx) : crt(nx)].filter(Boolean).join(' · ')}</span></p>${nx.type === 'makeup' ? '' : act(nx, 'btn sm')}</div>${ask(nx) ? h`<p class="clay" style="margin-top:8px">결석 신청함. 센터에서 확인하고 있습니다.</p>` : ''}` : h`<p class="empty">${m.status === 'paused' ? '지금은 휴회 중입니다.' : '예정된 수업이 없습니다.'}</p>`}
+  <section><div class="row sp"><h2>다음 수업</h2>${nx ? h`<b class="blue">${ago(nx.date)}</b>` : ''}</div>${nx ? h`<div class="nx"><span class="n">${nx.time}</span><p><b>${mdw(nx.date)}</b><br><span class="mute">${[long(nx), nx.type === 'makeup' ? linkText(nx) : crt(nx)].filter(Boolean).join(' · ')}</span></p>${nx.type === 'makeup' ? '' : act(nx, 'btn sm')}</div>${ask(nx) ? h`<p class="clay" style="margin-top:8px">결석 신청함. 센터에서 확인하고 있습니다.</p>` : ''}` : h`<p class="${i.coupon && i.remain && m.status === 'active' ? 'mute' : 'empty'}" style="margin-bottom:12px">${m.status === 'paused' ? '지금은 휴회 중입니다.' : i.coupon && i.remain ? '잡힌 수업이 없습니다. 원하는 날짜와 시간을 센터에 알려 주세요.' : '예정된 수업이 없습니다.'}</p>${i.coupon && i.remain && s.phone && m.status === 'active' ? h`<div class="row"><a class="btn sm pri" href="sms:${digits(s.phone)}">문자로 수업 잡기</a><a class="btn sm" href="tel:${digits(s.phone)}">전화</a></div>` : ''}`}
   ${rest.length ? h`<div class="tix">${rest.map(tile)}</div>` : ''}</section>
   ${i.waiting.length ? h`<section><h2>받을 보강 ${i.waiting.length}회</h2>${i.pending.map(pair)}</section>` : ''}
   <section class="bare"><button class="lvcard" data-a="go" data-to="grow">${lc(m.level)}<span><b>${L(m.level).name}</b><br><span class="mute">목표 ${i.level.total}개 중 ${i.level.met}개 도달</span>${ticks(i)}</span>${ic('next', 's')}</button></section>
@@ -1492,7 +1663,7 @@ const slotRow = s => h`<div class="sl ${cfg(S).courts.length < 2 && cfg(S).coach
 D.member = ({ id }) => {
   const m = S.members[id] || { slots: [], level: 1, joined: today };
   return { title: id ? '회원 정보 수정' : '회원 등록', body: h`<div class="g2">${F.text('name', '이름', m.name, { req: true })}${F.text('phone', '전화번호', m.phone, { type: 'tel', ph: '010-0000-0000', hint: '회원 로그인에 쓰입니다' })}</div><div class="g2">${F.date('joined', '등록일', m.joined)}${id ? '' : F.sel('level', '시작 레벨', S.curriculum.main.levels.map(l => [l.n, `${l.n} ${l.name}${l.ntrp ? ` (NTRP ${l.ntrp})` : ''}`]), m.level)}</div>
-    <fieldset><legend>고정 수업 시간</legend><div id="slots" style="display:grid;gap:8px">${slotBlocks(S, m.slots).map(slotRow)}</div><button type="button" class="btn sm" data-a="slotAdd" style="justify-self:start">요일·시간 추가</button><small class="mute">${LEN()[1][1]} 수업은 ${LEN()[0][1]}씩 두 번 이어서 하는 것으로 보고 2회를 차감합니다. 고정 시간이 없으면 비워 두세요.</small></fieldset>
+    <fieldset><legend>고정 수업 시간</legend><div id="slots" style="display:grid;gap:8px">${slotBlocks(S, m.slots).map(slotRow)}</div><button type="button" class="btn sm" data-a="slotAdd" style="justify-self:start">요일·시간 추가</button><small class="mute">${LEN()[1][1]} 수업은 ${LEN()[0][1]}씩 두 번 이어서 하는 것으로 보고 2회를 차감합니다. 쿠폰처럼 그때그때 잡는 회원은 비워 두세요.</small></fieldset>
     ${F.text('care', '수업 전에 확인할 점', m.care, { ph: '예: 오른쪽 팔꿈치 통증, 서브는 줄여서', hint: '수업 화면에 크게 표시됩니다. 회원에게는 보이지 않습니다' })}<div class="g2">${F.sel('hand', '주로 쓰는 손', [['', '모름'], ['R', '오른손'], ['L', '왼손']], m.hand || '')}${F.sel('back', '백핸드', [['', '모름'], ['2', '두 손'], ['1', '한 손']], m.back || '')}</div>${F.text('goal', '회원의 목표', m.goal, { ph: '예: 내년 봄 코트 데뷔하기' })}${F.area('memo', '원장 메모', m.memo, { hint: '상담 내용 등. 회원에게 보이지 않습니다' })}`,
     async ok(f) {
       const slots = [...document.querySelectorAll('[data-slot]')].flatMap(r => { const v = c => r.querySelector(c).value; return Array.from({ length: +v('.ln') }, (_, k) => ({ dow: +v('.dw'), time: k ? addMin(v('.tm'), k * cfg(S).lessonMin) : v('.tm'), court: v('.co'), coach: v('.ch') })); });
@@ -1541,7 +1712,7 @@ D.add = a => {
   const m = a.m || act[0].id, info = id => memberInfo(S, S.members[id], { today }), src = a.for && info(m).pending.find(l => l.parts.some(p => p.id === a.for)), band = x => x < '12:00' ? 'am' : x < '18:00' ? 'pm' : 'ev';
   const s = cfg(S), t0 = a.t || src?.time || '19:00', n0 = src?.n || info(m).unit, per = band(t0), court0 = src?.court || s.courts[0], open0 = (d, id, court, n) => { const own = schedule(S, d, id).map(l => l.time); return freeTimes(S, d, court, at(), n).filter(x => !Array.from({ length: n }, (_, k) => addMin(x, k * s.lessonMin)).some(v => own.includes(v))); }, near = d => open0(d, m, court0, n0).filter(x => band(x) === per), day = a.d || Array.from({ length: 14 }, (_, k) => addDays(today, k)).find(d => near(d).length) || today, tm = a.t || near(day).includes(t0) ? t0 : near(day)[0] || t0, opts = id => [['', '일반 수업 (남은 회차에서 차감)'], ...info(id).pending.map(l => [l.id, `${mdw(l.date)} 결석${long(l) && ` ${long(l)}`}의 보강`])];
   const one = (k, t, list, v) => list.length > 1 ? F.sel(k, t, list, v) : h`<input type="hidden" name="${k}" value="${v || list[0]}">`;
-  return { title: src ? `${name(m)} 보강 잡기` : '수업 추가', body: h`${src ? h`<p>${mdw(src.date)} ${src.time}${long(src) && ` ${long(src)}`} 수업에 결석한 보강입니다. ${md(src.deadline)}까지 진행해 주세요.</p><input type="hidden" name="memberId" value="${m}"><input type="hidden" name="forId" value="${src.id}">` : h`${a.m ? h`<input type="hidden" name="memberId" value="${m}">` : F.sel('memberId', '회원', act.map(x => [x.id, x.name]), m)}${F.sel('forId', '구분', opts(m), '')}`}<div class="g2">${F.date('date', '날짜', day)}${F.sel('n', '수업 길이', LEN(), n0)}</div><fieldset><legend>비어 있는 시간</legend><div class="seg tl">${[['am', '오전'], ['pm', '오후'], ['ev', '저녁']].map(([v, t]) => h`<label><input type="radio" name="per" value="${v}" ${v === per ? 'checked' : ''}>${t}</label>`)}</div><div class="fts" id="free"></div></fieldset><div class="g2">${F.text('time', '시작 시간', tm, { type: 'time', req: true })}${one('court', '코트', s.courts, src?.court)}${one('coach', '코치', s.coaches, src?.coach)}</div><p id="busy" class="small"></p>`,
+  return { title: src ? `${name(m)} 보강 잡기` : '수업 추가', body: h`${src ? h`<p>${mdw(src.date)} ${src.time}${long(src) && ` ${long(src)}`} 수업에 결석한 보강입니다. ${md(src.deadline)}까지 진행해 주세요.</p><input type="hidden" name="memberId" value="${m}"><input type="hidden" name="forId" value="${src.id}">` : h`${a.m ? h`<input type="hidden" name="memberId" value="${m}">` : F.sel('memberId', '회원', act.map(x => [x.id, x.name]), m)}${a.m && opts(m).length < 2 ? h`<input type="hidden" name="forId" value="">` : F.sel('forId', '구분', opts(m), '')}`}<div class="g2">${F.date('date', '날짜', day)}${F.sel('n', '수업 길이', LEN(), n0)}</div><fieldset><legend>비어 있는 시간</legend><div class="seg tl">${[['am', '오전'], ['pm', '오후'], ['ev', '저녁']].map(([v, t]) => h`<label><input type="radio" name="per" value="${v}" ${v === per ? 'checked' : ''}>${t}</label>`)}</div><div class="fts" id="free"></div></fieldset><div class="g2">${F.text('time', '시작 시간', tm, { type: 'time', req: true })}${one('court', '코트', s.courts, src?.court)}${one('coach', '코치', s.coaches, src?.coach)}</div><p id="busy" class="small"></p>`,
     change(e, f) {
       const id = f.memberId.value;
       if (e?.name === 'memberId') { f.forId.innerHTML = out(opts(id).map(([x, y]) => h`<option value="${x}">${y}</option>`)); f.n.value = info(id).unit; }
@@ -1549,7 +1720,7 @@ D.add = a => {
       const d = f.date.value, t = f.time.value, n = +f.n.value, free = d ? open0(d, id, f.court.value, n).filter(x => band(x) === f.per.value) : [];
       $('#free').innerHTML = out(free.length ? free.map(x => h`<button type="button" class="n" data-a="fill" data-k="time" data-v="${x}" aria-pressed="${String(x === t)}">${x}</button>`) : h`<p class="small mute">${S.closures[d] ? '휴관일입니다.' : '이 시간대에는 빈 시간이 없습니다.'}</p>`);
       const all = d && t ? blocks(S, clash(S, d, t, f.court.value, n)) : [], own = all.some(l => l.memberId === id) || (d && schedule(S, d, id).some(l => l.time === t)), hit = all.filter(l => l.memberId !== id), end = t && addMin(t, n * s.lessonMin), els = d && t && !own && s.courts.length > 1 ? day1(d).filter(l => l.time < end && addMin(l.time, l.min) > t && !hit.some(x => x.id === l.id) && l.status !== 'absent') : [], say = a => a.map(l => `${l.time} ${name(l.memberId)}`).join(', ');
-      $('#busy').innerHTML = out(h`${own ? h`<span class="clay">이 회원은 이 시간에 이미 수업이 있습니다. 다른 시간을 골라 주세요.</span>` : hit.length ? h`<span class="clay">${s.courts.length > 1 ? '같은 코트에' : '이 시간에'} ${say(hit)} 수업이 있습니다. 저장하면 함께 배우는 수업이 됩니다.</span>` : t ? h`<span class="mute">${t} – ${end}, ${n}회 차감되는 수업입니다.</span>` : ''}${els.length ? h` <span class="mute">같은 시간 다른 코트: ${say(els)}</span>` : ''}`);
+      $('#busy').innerHTML = out(h`${own ? h`<span class="clay">이 회원은 이 시간에 이미 수업이 있습니다. 다른 시간을 골라 주세요.</span>` : hit.length ? h`<span class="clay">${s.courts.length > 1 ? '같은 코트에' : '이 시간에'} ${say(hit)} 수업이 있습니다. 저장하면 함께 배우는 수업이 됩니다.</span>` : t ? h`<span class="mute">${t} – ${end}, ${n}회 차감되는 수업입니다. 지금 ${info(id).regular}회 남았습니다.</span>` : ''}${els.length ? h` <span class="mute">같은 시간 다른 코트: ${say(els)}</span>` : ''}`);
     },
     ok: f => run('lesson.add', { memberId: f.memberId, date: f.date, time: f.time, n: +f.n, court: f.court, coach: f.coach, forId: f.forId || undefined }, f.forId ? '보강을 잡았습니다.' : '수업을 추가했습니다.') };
 };
@@ -1623,6 +1794,20 @@ D.password = () => ({ title: '관리자 비밀번호 변경', body: h`${F.text('
 D.import = () => ({ title: '구글시트에서 회원 가져오기', wide: true, body: h`<p>시트에서 아래 순서로 열을 맞춘 뒤 복사해서 붙여 넣으세요. 이름만 있어도 등록됩니다. 수업이 ${LEN()[1][1]}이면 시간 뒤에 (${LEN()[1][1]})을 붙이세요.</p><div class="scroll"><table class="hist"><thead><tr>${['이름', '전화번호', '레벨', '등록일', '수업시간', '남은 횟수'].map(t => h`<th>${t}</th>`)}</tr></thead><tbody><tr>${['홍길동', '010-0000-0000', '3', '2026-03-02', '월 19:00, 수 19:00(40분)', '5'].map(t => h`<td>${t}</td>`)}</tr></tbody></table></div>${F.area('raw', '붙여 넣기', '', { rows: 6 })}<div id="pre" class="small"></div>`, okText: '등록하기',
   change(e, f) { const r = parseSheet(f.raw.value, cfg(S).lessonMin), bad = r.filter(x => x.err.length); $('#pre').innerHTML = out(r.length ? h`<p><b>${r.length}명</b>을 읽었습니다.${bad.length ? h` <span class="clay">${bad.length}줄은 확인이 필요합니다.</span>` : ''}</p><ul class="dots">${r.slice(0, 60).map(x => h`<li>${x.name || '(이름 없음)'} · Lv.${x.level}${x.slots.length ? ' · ' + slotText(x) : ''}${x.remain ? ` · 남은 ${x.remain}회` : ''}${x.err.length ? h` <b class="clay">${x.err.join(', ')} 확인</b>` : ''}</li>`)}</ul>` : ''); },
   async ok(f) { const rows = parseSheet(f.raw, cfg(S).lessonMin), bad = rows.find(r => r.err.length); if (!rows.length) throw new Error('붙여 넣은 내용이 없습니다.'); if (bad) throw new Error(`${bad.name || '이름 없는 줄'}의 ${bad.err.join(', ')}을 확인해 주세요.`); const c = cfg(S); await run('member.import', { rows: rows.map(({ err, ...r }) => ({ ...r, slots: r.slots.map(s => ({ ...s, court: c.courts[0], coach: c.coaches[0], from: today })) })) }, `${rows.length}명을 등록했습니다.`); go('members'); } });
+const inAppNote = () => inApp ? h`<p class="clay">${kakao ? '카카오톡 안에서는' : '지금 보고 있는 앱 안에서는'} 파일이 저장되지 않을 수 있습니다. 크롬이나 사파리에서 열어 주세요.</p>` : '';
+D.backup = () => ({ title: '엑셀로 백업하기', okText: '엑셀 파일 저장', body: h`<p>회원, 수강권, 출결, 보강, 수입·지출, 레벨 평가, 공지를 엑셀 파일 하나에 담습니다. 자료가 지워져도 이 파일로 되살릴 수 있습니다.</p><ul class="dots"><li>저장한 파일을 구글 드라이브나 카카오톡 나와의 채팅에도 올려 두세요. 기기가 고장 나도 안전합니다.</li><li>회원 연락처와 결제 내역이 들어 있으니 다른 사람에게 보내지 마세요.</li></ul>${inAppNote()}`,
+  async ok() { const t = at(); if (!await save(`${cfg(S).centerName.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || '테니스'}-백업-${t.today}.xlsx`, await backupFile(S, t), MIME)) return; if (inApp) return toast('다운로드 폴더에 파일이 있는지 확인해 주세요. 없으면 크롬이나 사파리에서 다시 저장해 주세요.'); await store.cmd('data.backup', {}); toast('백업 파일을 저장했습니다. 다운로드 폴더를 확인해 주세요.'); } });
+D.restore = () => {
+  let got; const n = X => [['회원', X.members], ['수강권', X.passes], ['출결', X.lessons], ['평가', X.evals], ['수입·지출', X.tx]].map(([t, v]) => [t, Object.keys(v).length]);
+  return { title: '백업에서 되살리기', okText: '이 백업으로 되살리기', body: h`<p>백업한 엑셀 파일을 고르면, 지금 자료를 모두 지우고 백업한 때의 자료로 돌아갑니다.</p><label class="fld"><span>백업 파일</span><input type="file" id="f-file" name="file" accept=".xlsx,${MIME}" required></label><div id="pre"></div><p class="small mute">지금 자료도 남겨 두려면 먼저 <button type="button" class="link" data-a="open" data-dlg="backup">백업하기</button>를 눌러 주세요. 로그인 비밀번호는 백업에 들어 있지 않아 바뀌지 않습니다.</p>`,
+    async change(e, f) {
+      if (e?.name !== 'file') return; const file = f.file.files[0], pre = $('#pre'), err = f.querySelector('.err'); got = null; err.textContent = ''; pre.innerHTML = ''; if (!file) return;
+      try { if (file.size > 5e7) throw new Error('파일이 너무 큽니다.'); const r = await readBackup(new Uint8Array(await file.arrayBuffer())); if (f.file.files[0] !== file) return; got = r; const now = n(S), old = n(r.state);
+        pre.innerHTML = out(h`<p><b>${mdw(r.at.slice(0, 10))} ${r.at.slice(11)}</b>에 만든 ${r.center} 백업입니다.</p><table class="hist cmp"><thead><tr><th></th><th>지금</th><th>백업</th></tr></thead><tbody>${old.map(([t, v], i) => h`<tr><th>${t}</th><td>${num(now[i][1])}</td><td>${num(v)}</td></tr>`)}</tbody></table>`);
+      } catch (x) { err.textContent = x.message; }
+    },
+    async ok() { if (!got) throw new Error('백업 파일을 먼저 골라 주세요.'); await run('data.restore', { state: got.state }, r => `백업으로 되살렸습니다. 회원 ${r.members}명입니다.`); } };
+};
 D.confirm = ({ msg, c, to, ...a }) => ({ title: '확인', body: h`<p>${msg}</p>`, okText: '진행', async ok() { await run(c, a, '처리했습니다.'); if (to) go(to); } });
 
 // ── 동작 ──
@@ -1656,7 +1841,7 @@ dialog.addEventListener('submit', async e => {
 Object.assign(A, {
   go: d => { if (d.to.startsWith('m-')) ui.tab = 'sum'; close(); go(d.to); }, open: ({ dlg: n, a, ...x }) => open(n, x), close,
   todo: d => { ui.todo = d.o === 'true' ? '' : d.v; render(); }, date: d => { ui.date = d.v; close(); if (page() === 'today' || page() === 'week') render(); else go('today'); }, ym: d => { ui.ym = d.v; render(); }, cal: d => { ui.cal = d.v; render(); }, tab: d => { ui.tab = d.v; render(); }, lv: d => { ui.lv = +d.v; render(); open('levelMembers', { n: +d.v }); },
-  filter: d => { ui.filter = d.v; $('#rows').innerHTML = out(memberRows()); },
+  filter: d => { ui.filter = d.v; $('#rows').innerHTML = out(memberRows()); showOn(); },
   coach: d => { ui.coach = d.v; render(); }, mk: d => { ui.mk = d.v; render(); }, txAll: () => { ui.txAll = !ui.txAll; render(); },
   fill: d => { const e = $('#f-' + d.k); e.value = d.v; e.dispatchEvent(new Event('change', { bubbles: true })); },
   cue: d => { const e = $('#f-note'); e.value = (e.value.trim() ? e.value.trim() + '\n' : '') + d.v; e.dispatchEvent(new Event('change', { bubbles: true })); },
@@ -1677,10 +1862,9 @@ Object.assign(A, {
   reload: () => location.reload(), live: () => store.startLive(), demo: () => store.demo(), resetDemo: () => { store.resetDemo(); toast('예시를 처음 상태로 되돌렸습니다.'); },
   csv: () => save(`수입지출-${ui.ym}.csv`, csv([['날짜', '구분', '항목', '내용', '회원', '결제방법', '금액'], ...monthMoney(S, ui.ym).list.map(t => [t.date, t.type === 'in' ? '수입' : '지출', t.category, t.memo, name(t.memberId), t.method, t.type === 'out' ? -t.amount : t.amount])])),
   csvMembers: () => save(`회원목록-${today}.csv`, csv([['이름', '전화번호', '상태', '레벨', '등록일', '수업시간', '남은 정규', '보강', '미납'], ...Object.values(S.members).map(m => { const i = memberInfo(S, m, { today }); return [m.name, m.phone, { active: '이용', paused: '휴회', left: '탈퇴' }[m.status], `${m.level} ${L(m.level).name}`, m.joined, slotText(m), i.regular, i.owed, i.due]; })])),
-  backup: () => save(`테니스-백업-${today}.json`, JSON.stringify(S)),
 });
 const csv = rows => '\ufeff' + rows.map(r => r.map(v => { v = v ?? ''; if (typeof v === 'string' && /^[=+\-@\t]/.test(v)) v = "'" + v; return `"${String(v).replaceAll('"', '""')}"`; }).join(',')).join('\r\n');
-const save = async (n, t) => { if (!await store.download(n, t)) toast(store.share ? '체험판에서는 파일을 저장할 수 없습니다. 실제 프로그램에서는 엑셀 파일로 저장됩니다.' : '이 화면에서는 파일을 저장할 수 없습니다.'); };
+const save = async (n, t, type) => { const ok = await store.download(n, t, type); if (!ok) toast(store.share ? '이 화면에서는 파일을 저장할 수 없습니다. 체험판 주소를 크롬이나 사파리에서 열면 저장됩니다.' : '이 화면에서는 파일을 저장할 수 없습니다.'); return ok; };
 document.addEventListener('click', async e => {
   if (e.target.closest('#toast') && !e.target.closest('button')) { $('#toast').innerHTML = ''; return; }
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const f = A[b.dataset.a]; if (!f) return;
@@ -1715,6 +1899,7 @@ function render() {
   app.innerHTML = out(html); document.title = isAdmin() ? `${cfg(S).centerName} 운영` : cfg(S).centerName;
   for (const k of open) app.querySelector(`details[data-k="${k}"]`)?.setAttribute('open', '');
   if (sx != null && $('#wkS')) $('#wkS').scrollLeft = sx;
+  showOn();
   const ups = $('.ups'); if (ups) ups.scrollLeft = ups.scrollWidth; // 승급 기록은 왼쪽부터 쌓이고, 지금 레벨이 보이게 엶
   if (keep) { const e = document.getElementById(keep[0]); if (e) { e.focus({ preventScroll: true }); try { if (keep[1] != null) e.setSelectionRange(keep[1], keep[1]); } catch { /* 선택 위치가 없는 칸 */ } } }
   if (dlg?.n === 'todo') open2('todo', dlg.a);
