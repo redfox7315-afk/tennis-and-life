@@ -20,7 +20,7 @@
 --bg:light-dark(#eef0ec,#0c0e0d);--card:light-dark(#fff,#181b19);--soft:light-dark(#f4f5f2,#222623);--fill:light-dark(rgb(24 44 32/.075),rgb(230 245 236/.1));--ink:light-dark(#131815,#f3f6f3);--mute:light-dark(#5c665f,#a3ada6);--line:light-dark(rgb(24 44 32/.12),rgb(230 245 236/.13));--edge:light-dark(#b9c1bb,#4d5650);
 --court:light-dark(#17643f,#24774d);--go:light-dark(#17643f,#7ccfa1);--tint:light-dark(#e5efe9,#1c3327);--bar:light-dark(#2a7d54,#3f9d6d);--grey:light-dark(#8b948e,#7a847d);
 --clay:light-dark(#c4502a,#bd4d27);--clayt:light-dark(#ad3d1a,#ff9f7e);--clays:light-dark(#fbebe4,#3a231b);
---cp:light-dark(#e2ec5a,#646e15);--cpi:light-dark(#2f3506,#fbfde4);--mv:light-dark(#bcd8f7,#1d3f63);--mvi:light-dark(#1a4f87,#a5cdf5);
+--cp:light-dark(#e2ec5a,#646e15);--cpi:light-dark(#2f3506,#fbfde4);--mv:light-dark(#bcd8f7,#1d3f63);--mvi:light-dark(#1a4f87,#a5cdf5);--c1:light-dark(#2a7d54,#2f8f61);--c2:light-dark(#a9bf1d,#a5a324);
 --s1:light-dark(#a3ceb6,#2f5a44);--s2:light-dark(#78b595,#3a7255);--s3:light-dark(#4f9b74,#468b67);--s4:light-dark(#2f7d56,#5ba67e);--s5:light-dark(#1f6845,#7fc49d);--s6:light-dark(#0f4a30,#ade0c3);
 --in:#1f7049;--out:#134c32;--r:18px;--num:"Court Num","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -112,7 +112,7 @@ input[type=text],input[type=tel],input[type=password],input[type=search],input[t
 select{--ar:14px;appearance:none;-webkit-appearance:none;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23808a83' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E") right var(--ar) center/16px no-repeat;text-overflow:ellipsis;cursor:pointer}:is(select,.sl select,.strip select){padding-right:calc(var(--ar) + 22px)}.strip select,.sl select{--ar:9px;background-size:14px}
 .fld{display:grid;gap:7px;align-content:start}.fld>span,legend{font-weight:700;font-size:15px}.fld small{color:var(--mute);font-size:14px}fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{padding:0;margin-bottom:8px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.find{position:relative;width:min(380px,100%)}.find .ic{position:absolute;left:14px;top:14px;color:var(--mute);z-index:1}.find input{padding-left:44px;background:var(--card)}
+.find{position:relative;width:min(380px,100%)}.find .ic{position:absolute;left:14px;top:calc(14px + var(--ft,0px));color:var(--mute);z-index:1}.find input{padding-left:44px;background:var(--card)}
 
 /* 숫자 */
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;background:var(--card);border-radius:var(--r);padding:20px 0}.board>*{border:0;border-left:1px solid var(--line);text-align:left;background:none;padding:2px 26px}.board>:first-child{border:0}.board p{font-size:14.5px}.board .n{font-size:clamp(27px,2.7vw,36px);line-height:1.3;color:var(--ink);white-space:nowrap}.board small,.kpi small{font:500 16px var(--num);margin-left:2px;color:var(--mute)}.board .n.clay{color:var(--clayt)}
@@ -177,7 +177,7 @@ dialog.pop{width:min(396px,calc(100vw - 24px));border-radius:18px}dialog.pop::ba
 .mk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mk3.one{grid-template-columns:minmax(0,1fr)}.mk3 button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:92px;padding:10px 4px;border:0;border-radius:14px;background:var(--soft);line-height:1.3}.mk3 b{font-size:15px}.mk3 small{font-size:13px;color:var(--mute)}.mk3 button:hover{background:var(--fill)}.mk3 [aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--bar)}.mk3.pay button,.mk3.one button{min-height:62px}.tpl{display:flex;flex-wrap:wrap;gap:8px}
 .chg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:17px}.chg span{color:var(--mute)}.fts .tk{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);line-height:1.15;cursor:default}.fts .tk small{display:block;font:500 13px/1.2 "Pretendard Variable",Pretendard,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}.mkn{padding-top:12px}
 /* 대관 */
-.rnr{grid-template-columns:104px minmax(0,1fr) auto}.rnr>:first-child .n{display:block;font-size:22px;line-height:1.15}.rnr small{font-size:13px;color:var(--mute)}.rnr .r{display:grid;justify-items:end;gap:3px;text-align:right}.rti{background:var(--fill)!important;color:var(--mute)!important}.tag.cp{background:var(--cp);color:var(--cpi)}.sk.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rnr{grid-template-columns:104px minmax(0,1fr) auto}.rnr>:first-child .n{display:block;font-size:22px;line-height:1.15}.rnr small{font-size:13px;color:var(--mute)}.rnr .r{display:grid;justify-items:end;gap:3px;text-align:right}.rti{background:var(--fill)!important;color:var(--mute)!important}.tag.cp{background:var(--cp);color:var(--cpi)}.sk.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}.sk.two>:nth-child(odd){border:0;padding-left:0}
 .lg{gap:6px 16px!important;margin-top:8px;font-size:14px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:light-dark(#c4ddcf,#2a4a39)}.lg .dn{background:light-dark(#d5dad6,#3c433e)}.lg .mkp{background:none;box-shadow:inset 0 0 0 1.5px var(--bar)}.lg .cp{background:var(--cp)}.lg .mvd{background:var(--mv);box-shadow:inset 3px 0 0 var(--mvi)}.lg .rt{background:repeating-linear-gradient(-45deg,var(--grey) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--grey)}.lg .off{background:none;position:relative}.lg .off::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--clayt)}
 
 /* 돈 */
@@ -199,7 +199,7 @@ dialog.pop{width:min(396px,calc(100vw - 24px));border-radius:18px}dialog.pop::ba
 .dia{display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:15px 0;border-bottom:1px solid var(--line)}.dia:last-child{border:0}.dia .n{font-size:27px;line-height:1.05}.dia .n span{display:block;font:500 14px "Pretendard Variable",Pretendard,sans-serif;color:var(--mute);margin-top:2px}.dia p{font-weight:500}.dia .small{font-weight:400}
 .sum{font-size:50px;line-height:1.1}.sum small{font:700 20px var(--num);margin-left:3px}
 .tabs{background:light-dark(rgb(255 255 255/.94),rgb(24 27 25/.94));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);position:fixed;inset:auto 0 0;z-index:5;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}.tabs a,.tabs button{position:relative;color:var(--mute);text-decoration:none;min-height:56px;display:grid;place-content:center;justify-items:center;gap:3px;font-weight:600;font-size:13px;line-height:1.15;border:0;background:none;letter-spacing:-.03em}.tabs .ic{width:25px;height:25px}.tabs [aria-current]{color:var(--ink);font-weight:800}.tabs [aria-current] .ic{color:var(--go);stroke-width:2.2}.tabs i{position:absolute;top:3px;left:calc(50% + 8px);min-width:19px;height:19px;padding:0 5px;border-radius:7px;background:light-dark(#dfe4e0,#3a413c);color:var(--ink);font:600 14px/19px var(--num);text-align:center}.tabs .hot{background:var(--clay);color:#fff}
-.me .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;bottom:0}
+.me .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;bottom:0}
 .mnu .item{grid-template-columns:26px minmax(0,1fr) auto 16px;gap:14px;min-height:62px}.mnu b{font-weight:700;font-size:18px}.mnu .ic.s{color:var(--edge)}
 
 .login{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;display:grid;align-content:center;justify-items:center;gap:30px;padding:32px 20px;color:#fff;background:var(--out);--x:max(70px,16vw);--y:150px;--b:clamp(170px,24vw,300px)}
@@ -214,9 +214,18 @@ dialog.pop{width:min(396px,calc(100vw - 24px));border-radius:18px}dialog.pop::ba
 .grr{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) auto 16px}.grr .w .small{display:block}.grr .r .n{font-size:22px;line-height:1.1}
 .rkb{padding:16px 0;border-bottom:1px solid var(--line)}.rkb:last-child{border:0;padding-bottom:0}.rkb h3 small{font-weight:500;margin-left:4px}.rks{gap:18px;margin-top:10px}.rks .tn{min-width:84px;flex:none}.rks>:last-child{flex:1;white-space:normal}#gi{display:grid;gap:12px}#gi:empty,#rk:empty{display:none}
 .sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.sk>*{padding:0 18px;border-left:1px solid var(--line)}.sk>:first-child{border:0;padding-left:0}.sk .n{font-size:26px;line-height:1.3;white-space:nowrap}.sk small{font:500 15px var(--num);color:var(--mute);margin-left:1px}
-.mch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;margin-top:14px}.mch button{display:grid;justify-items:center;gap:6px;padding:8px 0;border:0;border-radius:10px;background:none;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer}.mch i{width:min(46%,30px);border-radius:4px 4px 0 0;background:var(--grey);opacity:.45}.mch [aria-pressed=true] i{background:var(--bar);opacity:1}.mch [aria-pressed=true] span{color:var(--ink);font-weight:700}
+@media(min-width:900px){.sk.four{grid-template-columns:repeat(4,minmax(0,1fr))}.sk.four>:nth-child(3){border-left:1px solid var(--line);padding-left:18px}}
+.mch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;margin-top:14px}.mch button{display:grid;justify-items:center;gap:6px;padding:8px 0;border:0;border-radius:10px;background:none;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer}.mch .bs{width:min(46%,30px);display:flex;flex-direction:column;gap:2px;border-radius:4px 4px 0 0;overflow:hidden;background:var(--fill)}.mch .bs i{display:block;min-height:2px}.mch .bs:has(i){background:none}.mch i.in{background:var(--c1)}.mch i.out{background:var(--c2)}.mch i.none{background:var(--grey)}.mch [aria-pressed=true]{background:var(--fill)}.mch [aria-pressed=true] span{color:var(--ink);font-weight:700}
+/* 레슨생과 비레슨생: 매출에서 늘 같은 색 */
+.sq.in,.sq.out,.sq.none{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--c1);flex:none}.sq.out{background:var(--c2)}.sq.none{background:var(--grey)}.sds .sq{margin-right:0}.page>.sds{gap:7px}
+.sds2{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:16px}.sds2 .n{font-size:26px;line-height:1.3;white-space:nowrap}.sds2 .n small{font:500 15px var(--num);color:var(--mute);margin-left:1px}.lgd{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px;color:var(--mute)}.lgd span{display:inline-flex;align-items:center}
+.mtb{width:100%;border-collapse:collapse;font-size:15px}.mtb th{font-weight:500;font-size:14px;color:var(--mute);padding:4px 0 8px;text-align:right;white-space:nowrap}.mtb td{padding:9px 0;border-top:1px solid var(--line);text-align:right}.mtb td.n{font-size:17px}.mtb :is(th,td):first-child{text-align:left}.mtb .on td{font-weight:700;color:var(--go)}
+/* 튜닝, 스트링을 쓴 날수 */
+.tnl{display:block;margin:4px 0;line-height:1.55}.tnl .mute{white-space:nowrap}.rkt{margin-top:10px}.dbk{display:block}.agb{display:flex;align-items:center;gap:12px;margin-top:12px}.agb i{flex:1;height:7px;border-radius:4px;background:var(--fill);overflow:hidden}.agb u{display:block;height:100%;border-radius:4px;background:var(--bar)}.agb.over u{background:var(--clay)}.agb .small{white-space:nowrap}
+.rkw{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;align-items:start}.rkw.one{grid-template-columns:minmax(0,1fr)}.bx{display:grid;gap:inherit}
+.gsh .gbar{height:9px;margin-top:20px;max-width:300px;border-radius:5px;background:rgb(255 255 255/.24);overflow:hidden}.gsh .gbar i{display:block;height:100%;border-radius:5px;background:#d9ec3f}.gsh{padding-bottom:26px}.gsh .new{margin-top:18px;font-size:26px;line-height:1.3;max-width:62%}
 .gb1{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 60px}.gb1 b{white-space:nowrap}.wkg{margin:10px 0 0;padding:13px 16px;border-radius:12px;background:var(--soft);line-height:1.5}.wkg.done{background:var(--tint)}
-@media(max-width:640px){.page>.seg+.find{padding-top:14px}.jbr{grid-template-columns:78px minmax(0,1fr)}.tn{font-size:27px}.grr{grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 10px}.grr .w{grid-column:1}.grr .w .small{display:inline;margin-left:4px}.grr .q{grid-column:1}.grr .r{grid-column:2;grid-row:1/3}.grr>.ic{grid-column:3;grid-row:1/3}.sk>*{padding:0 10px}.sk .n{font-size:20px}.sk small{font-size:13px}}
+@media(max-width:640px){.page>.seg+.find{padding-top:14px;--ft:14px}.jbr{grid-template-columns:78px minmax(0,1fr)}.tn{font-size:27px}.grr{grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 10px}.grr .w{grid-column:1}.grr .w .small{display:inline;margin-left:4px}.grr .q{grid-column:1}.grr .r{grid-column:2;grid-row:1/3}.grr>.ic{grid-column:3;grid-row:1/3}.sk>*{padding:0 10px}.sk .n{font-size:20px}.sk small{font-size:13px}.sk.two{gap:14px 0}.sk.two>:nth-child(odd){border:0;padding-left:0}.sds2{gap:10px 26px}.sds2 .n{font-size:21px}.sds2 .n small{font-size:13px}}
 
 /* 알림 */
 .ins .bi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--go)}.als{list-style:none;margin:0;padding:0;display:grid;gap:10px}.als li{display:grid;gap:1px}.alk{gap:8px}.alk .chk span{display:grid;gap:1px;padding:9px 0}.alk .chk b{font-weight:600}.alk .chk small{color:var(--mute);line-height:1.4}
@@ -243,7 +252,7 @@ dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:0 
 .sl{display:grid;grid-template-columns:1fr 1.3fr .9fr 1.2fr 1fr 44px;gap:6px;align-items:center}.sl.one{grid-template-columns:1fr 1.2fr .9fr 44px}.sl input{padding-inline:12px}.sl select{padding-left:12px}
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100vw - 24px)}#toast div{background:#131815;color:#fff;border-radius:14px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;min-height:54px;font-weight:600;box-shadow:0 10px 34px rgb(0 0 0/.34),0 0 0 1px rgb(255 255 255/.14)}#toast span:last-child{padding-right:12px}#toast button{border:0;background:rgb(255 255 255/.18);border-radius:10px;color:#fff;font-weight:700;min-height:40px;padding:0 15px;white-space:nowrap}
 
-@media(min-width:900px){.start{max-width:none}.start .top{min-height:400px;padding:28px max(24px,calc(50vw - 440px)) 104px;--x:calc(max(24px,50vw - 440px) + 190px);--y:176px;--b:250px}.start .top h1{font-size:60px}.start .top .logo{width:min(56%,560px)}.start .top p{font-size:18px}.doors{grid-template-columns:1fr 1fr;gap:16px;width:min(880px,calc(100% - 48px));margin:-68px auto 0}.doors button{min-height:124px;padding:20px 26px}.doors b{font-size:27px}.try{width:min(880px,calc(100% - 48px));margin:auto;padding-inline:0}}
+@media(min-width:900px){.start{max-width:none}.start .top{min-height:400px;padding:28px max(24px,calc(50vw - 440px)) 104px;--x:calc(max(24px,50vw - 440px) + 190px);--y:176px;--b:250px}.start .top h1{font-size:60px}.start .top .logo{width:min(56%,560px)}.start .top p{font-size:18px}.doors{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;width:min(880px,calc(100% - 48px));margin:-68px auto 0}.doors button{min-height:124px;padding:20px 26px}.doors b{font-size:27px}.try{width:min(880px,calc(100% - 48px));margin:auto;padding-inline:0}}
 /* PC에서는 알림이 창의 닫기 단추를 가리지 않게 왼쪽 아래에 */
 @media(min-width:901px){#toast{left:24px;top:auto;bottom:24px;transform:none;max-width:420px}}
 @media(max-width:1240px){.page.two{grid-template-columns:minmax(0,1fr)}.page.two>.todo{display:none}.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:18px max(2.6vw,16px) 0}.board>*{padding:2px 18px}}
@@ -251,7 +260,7 @@ dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:0 
 .mem{grid-template-columns:42px minmax(0,1fr) auto}.mem .t{grid-column:2;color:var(--mute)}.mem .f{grid-column:3;justify-content:flex-end}.mem .gauge{grid-row:1;grid-column:3;text-align:right}.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-26px;padding-inline:26px}.sc button{flex:none;white-space:nowrap}.mem>.ic{display:none}}
 @media(max-width:640px){.wd{display:none!important}.mo{display:inline!important}h1{font-size:32px}.strip{flex-wrap:nowrap;padding:8px 16px}.strip .sw button{padding:0 12px}
 /* 휴대폰: 상자를 띄우지 않고 화면 끝까지 채운 면으로 나눔 */
-.shell{background:var(--bg)}.band{padding:22px 20px 20px;background:var(--card)}.page{gap:10px;padding:10px 0 84px}.half,.two>*{gap:10px}.card,.page>section:not(.half,.bare,.hero),.page>section.half>div{border-radius:0;padding:26px 20px}.page>.hero,.two .hero{border-radius:0}.page>.seg,.page>.find,.page>.gb,.page>.notice{width:100%;border-radius:0;background:var(--card);padding:0 20px;margin-bottom:-10px;margin-top:-10px}.page>.gb{padding:16px 20px;margin:0}.page>.co{padding-bottom:16px}.page>.find{padding-bottom:4px}.page>.find input{background:var(--soft)}.page>.find .ic{left:34px}.page>.notice{margin:0;padding:18px 20px}
+.shell{background:var(--bg)}.band{padding:22px 20px 20px;background:var(--card)}.page{gap:10px;padding:10px 0 84px}.half,.two>*{gap:10px}.card,.page>section:not(.half,.bare,.hero),.page>section.half>div{border-radius:0;padding:26px 20px}.page>.hero,.two .hero{border-radius:0}.page>.seg,.page>.find,.page>.gb,.page>.notice{width:100%;border-radius:0;background:var(--card);padding:0 20px;margin-bottom:-10px;margin-top:-10px}.page>.sds{padding:16px 20px 0;margin-top:0}.page>.sds+.find{margin-top:0}.page>.gb{padding:16px 20px;margin:0}.page>.co{padding-bottom:16px}.page>.find{padding-bottom:4px}.page>.find input{background:var(--soft)}.page>.find .ic{left:34px}.page>.notice{margin:0;padding:18px 20px}
 .td .hd{flex-wrap:nowrap}.td h1{white-space:nowrap}.band h1 span{font-size:17px}.td h1 span{display:block;margin:2px 0 0;line-height:1.3}.td .hd>.row{flex-wrap:nowrap}.td .days{margin:16px -8px 0;gap:2px}.td .hd .btn:last-child{width:44px;padding:0!important}.chips{padding:2px 20px 20px;background:var(--card)}.sc{margin-inline:-20px;padding-inline:20px}
 .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.led{gap:4px 10px;padding:11px 0}.led .nm{min-height:30px}.prep{grid-template-columns:70px minmax(0,1fr);gap:10px 12px;padding:16px}.prep dt small{display:block}.tds .nm{min-height:30px}.gb .btn{min-height:46px;padding:0 14px;font-size:15px}.bar.pr{grid-template-columns:128px minmax(0,1fr) 36px}button.item:hover{box-shadow:-20px 0 var(--soft),20px 0 var(--soft)}
 .slot{grid-template-columns:minmax(0,1fr)}.slot>.n,.les>.lv,.les .gauge{display:none}.les{grid-template-columns:minmax(0,1fr) auto;padding:13px 0;gap:4px 10px}.les .bd .row{gap:3px 7px}.les .tm1{font-size:21px;min-width:51px}.slot.now .tm1{color:var(--go)}.les .acts{min-width:0}.memo{grid-column:1/-1}.les .bd>.small.mo{padding-left:58px}.les .bd>.row>.small{font-size:14px}
@@ -280,7 +289,7 @@ body{font-size:15px;line-height:1.45}h1{font-size:23px}h2{font-size:18px}h3{font
 .next{grid-template-columns:auto minmax(0,1fr) auto;gap:0 13px;align-items:center;min-height:0;padding:12px 20px 13px;--x:16px;--y:58px}.next .ct svg,.next .bl,.next .lx{display:none}.next .tm{font-size:38px;margin-top:2px;line-height:1}.next>div:not(.ct)>p:first-child{font-size:13px;line-height:1.2}.next .t2{margin:0;align-self:end}.next .who{font-size:18px;line-height:1.3}.next .t2 p{font-size:13px;white-space:nowrap}.next .acts{grid-column:auto;margin:0;gap:6px;flex-wrap:nowrap}.next .acts .btn{padding:0 14px}.hero .btn{min-height:44px;font-size:15px}.next .tip{margin-top:11px;padding-top:9px;gap:4px;font-size:14px}.next .tip p:not(.care){grid-template-columns:58px minmax(0,1fr)}.next .tip small{font-size:13px;line-height:20px}.next .tip .pl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .les{padding:7px 0;gap:2px 8px}.les .bd{min-height:40px;gap:0}.les .bd b{font-size:16px}.les .tm1{font-size:18px;min-width:44px}.les .bd>.small.mo{padding-left:51px}.les .bd .small,.les .bd .small b,.les .bd>.row>.small{font-size:13px}.les .acts{gap:5px}.les .btn{padding:0 12px}.memo{font-size:13.5px;padding-left:51px}.prog{font-size:13px}.prog i{width:64px}
 .tds li{min-height:54px;padding:6px 0}.tds .nm{font-size:15.5px;min-height:26px}.tds small{font-size:13px}
-.find .ic{top:11px}.find input[type=search]{min-height:42px;font-size:16px}.mem{grid-template-columns:auto minmax(0,1fr) auto;padding:0;gap:0 9px;min-height:46px;align-content:center}.mem .t{grid-column:2;grid-row:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mem .gauge{grid-column:3}.mem .f{grid-column:1/-1;justify-content:flex-start;padding-bottom:9px;margin-top:-3px}.mem .f:empty{display:none}.mem b,.lvm b,.ntc b,.mk .nm{font-size:16px}.mem .t{font-size:13.5px}.gauge{font-size:13px}.gauge b,.mem .gauge b,.lvm .gauge b,.ntc .gauge b{font-size:19px}.item{padding:10px 0}
+.find .ic{top:calc(11px + var(--ft,0px))}.find input[type=search]{min-height:42px;font-size:16px}.mem{grid-template-columns:auto minmax(0,1fr) auto;padding:0;gap:0 9px;min-height:46px;align-content:center}.mem .t{grid-column:2;grid-row:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mem .gauge{grid-column:3}.mem .f{grid-column:1/-1;justify-content:flex-start;padding-bottom:9px;margin-top:-3px}.mem .f:empty{display:none}.mem b,.lvm b,.ntc b,.mk .nm{font-size:16px}.mem .t{font-size:13.5px}.gauge{font-size:13px}.gauge b,.mem .gauge b,.lvm .gauge b,.ntc .gauge b{font-size:19px}.item{padding:10px 0}
 .board{margin-top:14px;gap:12px 0}.board p{font-size:13px}.board .n{font-size:22px}.board small,.kpi small,.mini small{font-size:13px}.board.one .n{font-size:20px}.board.one p{font-size:13px}.kpi{gap:12px 16px;margin-top:10px}.kpi .n{font-size:25px}
 .mk{padding:11px 0;gap:3px 10px}.mk .bx b{font-size:14.5px}.dl{font-size:13px}.led{padding:8px 0}.led>.n{font-size:15.5px}
 .balls{gap:5px}.balls i{width:19px;height:19px}.pass{padding:13px 0;gap:9px}.pass .big2{font-size:27px}.info{margin-top:4px;grid-template-columns:82px minmax(0,1fr)}.info dt,.info dd{padding:7px 0}.empty{padding:20px 0}
@@ -410,10 +419,13 @@ const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const OUT_CATS = ['임대료', '인건비', '전기·냉난방', '공·용품', '시설 보수', '홍보', '세금·보험', '기타'];
 const IN_CATS = ['레슨비', '코트 대여', '용품 판매', '기타'];
 const METHODS = ['카드', '계좌이체', '현금'];
-/** 라켓·스트링: 종류마다 수입·지출에 들어가는 항목 이름 */
 /** 대관: 레슨과 따로 요금을 받고 코트를 빌려 주는 것. 수입·지출의 항목 이름도 같음. fee는 1시간 요금의 처음 값 */
 const RENT = { court: '코트 대관', ball: '볼머신 대관' }, RENT_FEE = { court: 30000, ball: 20000 };
-const SHOP = { string: '스트링 작업', racket: '라켓 판매', goods: '용품 판매' };
+/** 라켓·스트링: 종류마다 수입·지출에 들어가는 항목 이름. WORKS는 맡아 두었다가 끝나면 돌려주는 것 */
+const SHOP = { string: '스트링 작업', tune: '라켓 튜닝', racket: '라켓 판매', goods: '용품 판매' };
+const WORKS = ['string', 'tune'];
+/** 매출을 나눠 보는 기준 */
+const SIDES = { in: '레슨생', out: '비레슨생', none: '이름 없음' };
 const STYLES = ['공격형 베이스라인', '수비형 베이스라인', '올라운드', '서브 앤 발리', '복식 위주'];
 const WANTS = ['스핀', '파워', '컨트롤', '편안함', '내구성'];
 const GRIPS = ['1', '2', '3', '4'];
@@ -485,6 +497,21 @@ const lessonsOf = (S, id) => index(S).lessons.get(id) || [];
 const passesOf = (S, id) => index(S).passes.get(id) || [];
 const txOf = (S, id) => index(S).tx.get(id) || [];
 
+// ── 레슨생과 비레슨생 ──
+/** 지금 레슨생인지. on을 주면 그날 기준. 라켓만 맡기는 손님과 탈퇴한 회원은 비레슨생 */
+const isPupil = (S, who, on) => { const m = S.members[who]; return !!m && (m.status !== 'left' || (!!on && on < m.leftAt)); };
+/** 판매·대관 기록의 구분. 그때의 상태를 기록에 남겨 두므로, 나중에 등록하거나 그만둬도 지난 매출은 바뀌지 않음 */
+const sideOf = r => r.pupil === undefined ? r.memberId ? 'in' : r.who || r.name ? 'out' : 'none' : r.pupil ? 'in' : 'out';
+const sum = a => a.reduce((n, r) => n + r.price, 0);
+/** 레슨생·비레슨생마다 건수, 금액, 사람 수 */
+const sides = list => Object.fromEntries(Object.keys(SIDES).map(k => { const a = list.filter(r => sideOf(r) === k); return [k, { n: a.length, sum: sum(a), who: new Set(a.map(r => r.who || r.memberId || r.name + digits(r.phone))).size }]; }));
+/** 자기 화면에 로그인할 수 있는 사람: 탈퇴하지 않은 회원과, 라켓만 맡기는 손님 */
+const people = S => [...Object.values(S.members).filter(m => m.status !== 'left').map(m => ({ id: m.id, name: m.name, phone: m.phone || '', pupil: true })), ...Object.values(S.gear).filter(g => !isPupil(S, g.id)).map(g => ({ id: g.id, name: whoName(S, g.id), phone: S.members[g.id]?.phone || g.phone || '', pupil: false }))];
+const canEnter = (S, id) => typeof id === 'string' && ((Object.hasOwn(S.members, id) && isPupil(S, id)) || Object.hasOwn(S.gear, id));
+/** 공지를 받는 사람: to가 비어 있으면 모두, in은 레슨생만, out은 비레슨생만 */
+const toMe = (S, n, who) => !n.to || (n.to === 'in') === isPupil(S, who);
+const audience = (S, n = {}) => people(S).filter(p => !n.to || (n.to === 'in') === p.pupil);
+
 // ── 라켓·스트링 ── 손님(who)은 회원 id이거나, 레슨을 받지 않는 손님의 gear id
 const newest = (a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt);
 const shopOf = (S, who) => (index(S).shop.get(who) || []).slice().sort(newest);
@@ -494,25 +521,28 @@ const owes = (S, r) => soldTx(S, r.id) ? 0 : r.price;
 const whoName = (S, who) => S.members[who]?.name || S.gear[who]?.name || '';
 const stringText = s => [s.main, s.cross && s.cross !== s.main && s.cross].filter(Boolean).join(' + ');
 const tension = s => s.tm ? `${s.tm}${s.tc && s.tc !== s.tm ? '/' + s.tc : ''}` : '';
-/** 손님의 라켓마다 지금 걸려 있는 스트링: 끝낸 작업과 직접 적은 것 가운데 더 최근 것 */
+/** 작업 내용 한 줄: 스트링과 텐션, 튜닝 */
+const jobText = r => [r.main && `${stringText(r)} ${tension(r)}`, r.tune && `튜닝 ${r.tune}`].filter(Boolean).join(' · ');
+/** 손님의 라켓마다 지금 걸려 있는 스트링과 튜닝: 끝낸 작업과 직접 적은 것 가운데 더 최근 것. lim은 스트링을 바꾸는 주기(일) */
 const gearInfo = (S, who, today) => {
-  const g = S.gear[who] || { id: who, style: '', want: [], rackets: [], note: '' }, jobs = shopOf(S, who), strung = jobs.filter(j => j.kind === 'string' && j.status !== 'todo');
+  const g = S.gear[who] || { id: who, style: '', want: [], rackets: [], note: '' }, jobs = shopOf(S, who), made = jobs.filter(j => WORKS.includes(j.kind) && j.status !== 'todo'), lim = g.cycle || cfg(S).stringDays || 90;
   const rackets = g.rackets.map(r => {
-    const j = strung.find(x => x.rid === r.id), on = j && (!r.at || (j.doneAt || j.date) >= r.at) ? { main: j.main, cross: j.cross, tm: j.tm, tc: j.tc, at: j.doneAt || j.date } : r, days = on.at && on.main ? diffDays(on.at, today) : null;
-    return { id: r.id, name: r.name, grip: r.grip, main: on.main, cross: on.cross, tm: on.tm, tc: on.tc, at: on.at, days, old: days !== null && days >= (cfg(S).stringDays || 90) };
+    const j = made.find(x => x.rid === r.id && x.main), t = made.find(x => x.rid === r.id && x.tune), tu = t && (!r.tunedAt || t.tunedAt >= r.tunedAt) ? t : r, on = j && (!r.at || (j.doneAt || j.date) >= r.at) ? { main: j.main, cross: j.cross, tm: j.tm, tc: j.tc, at: j.doneAt || j.date } : r, days = on.at && on.main ? diffDays(on.at, today) : null;
+    return { id: r.id, name: r.name, grip: r.grip, weight: r.weight || 0, main: on.main, cross: on.cross, tm: on.tm, tc: on.tc, at: on.at, days, old: days !== null && days >= lim, tune: tu.tune || '', tw: tu.tw || 0, tuned: tu.tune ? tu.tunedAt.slice(0, 10) : '' };
   }).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-  return { gear: g, jobs, rackets, working: jobs.filter(j => j.kind === 'string' && j.status !== 'out'), due: jobs.filter(j => j.status === 'out').reduce((a, j) => a + owes(S, j), 0) };
+  return { gear: g, jobs, rackets, lim, working: jobs.filter(j => WORKS.includes(j.kind) && j.status !== 'out'), due: jobs.filter(j => j.status === 'out').reduce((a, j) => a + owes(S, j), 0) };
 };
 /** 작업 화면: 할 것, 찾아갈 것, 스트링을 바꿀 때가 된 손님, 받지 못한 돈 */
 const shopTodos = (S, today) => {
-  const all = Object.values(S.shop), by = (a, b) => (a.due || '9').localeCompare(b.due || '9') || a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt), jobs = st => all.filter(r => r.kind === 'string' && r.status === st).sort(by);
-  const old = Object.values(S.gear).filter(g => !S.members[g.id] || S.members[g.id].status === 'active').map(g => [g, gearInfo(S, g.id, today)]).filter(([, i]) => !i.working.length && i.rackets[0]?.old).map(([g, i]) => [g, i.rackets[0]]).sort((a, b) => b[1].days - a[1].days);
+  const all = Object.values(S.shop), by = (a, b) => (a.due || '9').localeCompare(b.due || '9') || a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt), jobs = st => all.filter(r => WORKS.includes(r.kind) && r.status === st).sort(by);
+  // 휴회 중인 회원은 빼고, 탈퇴한 회원은 그 뒤에도 라켓을 맡긴 적이 있을 때만
+  const old = Object.values(S.gear).filter(g => S.members[g.id]?.status !== 'paused').map(g => [g, gearInfo(S, g.id, today)]).filter(([g, i]) => (S.members[g.id]?.status !== 'left' || i.jobs.some(j => sideOf(j) === 'out')) && !i.working.length && i.rackets[0]?.old).map(([g, i]) => [g, i.rackets[0]]).sort((a, b) => b[1].days - a[1].days);
   return { todo: jobs('todo'), done: jobs('done'), old, due: all.filter(r => r.status === 'out' && owes(S, r)).sort(by) };
 };
-/** 한 달 매출: 판 날(맡은 날) 기준 */
-const monthShop = (S, ym) => {
-  const list = Object.values(S.shop).filter(r => r.date.startsWith(ym)).sort(newest), of = k => list.filter(r => r.kind === k);
-  return { ym, list, total: list.reduce((a, r) => a + r.price, 0), due: list.reduce((a, r) => a + owes(S, r), 0), kinds: Object.fromEntries(Object.keys(SHOP).map(k => [k, { n: of(k).length, sum: of(k).reduce((a, r) => a + r.price, 0) }])) };
+/** 한 달 매출: 판 날(맡은 날) 기준. side를 주면 레슨생(in)이나 비레슨생(out)의 것만 */
+const monthShop = (S, ym, side = 'all') => {
+  const all = Object.values(S.shop).filter(r => r.date.startsWith(ym)).sort(newest), list = all.filter(r => side === 'all' || sideOf(r) === side), of = k => list.filter(r => r.kind === k);
+  return { ym, list, total: sum(list), all: sum(all), sides: sides(all), due: list.reduce((a, r) => a + owes(S, r), 0), kinds: Object.fromEntries(Object.keys(SHOP).map(k => [k, { n: of(k).length, sum: sum(of(k)) }])) };
 };
 
 // ── 대관 ── 코트를 쓰므로 그 시간에는 레슨을 잡지 못함
@@ -521,9 +551,9 @@ const rentTx = (S, id) => index(S).rented.get(id);
 const rentOwes = (S, r) => rentTx(S, r.id) ? 0 : r.price;
 const rentName = (S, r) => S.members[r.memberId]?.name || r.name;
 const rentFee = (S, kind, min = 60) => Math.round((cfg(S).rentFee?.[kind] ?? RENT_FEE[kind]) * min / 60 / 100) * 100;
-const monthRent = (S, ym) => {
-  const list = Object.values(S.rents).filter(r => r.date.startsWith(ym)).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)), of = k => list.filter(r => r.kind === k), sum = a => a.reduce((n, r) => n + r.price, 0);
-  return { ym, list, total: sum(list), due: list.reduce((a, r) => a + rentOwes(S, r), 0), min: list.reduce((a, r) => a + r.min, 0), kinds: Object.fromEntries(Object.keys(RENT).map(k => [k, { n: of(k).length, sum: sum(of(k)), min: of(k).reduce((a, r) => a + r.min, 0) }])) };
+const monthRent = (S, ym, side = 'all') => {
+  const all = Object.values(S.rents).filter(r => r.date.startsWith(ym)).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)), list = all.filter(r => side === 'all' || sideOf(r) === side), of = k => list.filter(r => r.kind === k);
+  return { ym, list, total: sum(list), all: sum(all), sides: sides(all), due: list.reduce((a, r) => a + rentOwes(S, r), 0), min: list.reduce((a, r) => a + r.min, 0), kinds: Object.fromEntries(Object.keys(RENT).map(k => [k, { n: of(k).length, sum: sum(of(k)), min: of(k).reduce((a, r) => a + r.min, 0) }])) };
 };
 
 const lessonId = (memberId, date, time) => `${memberId}-${date}-${time.replace(':', '')}`;
@@ -643,10 +673,10 @@ const practice = (S, id, since = '') => {
   return o;
 };
 /** 공지: 고정 글 먼저, 그다음 최신순. today를 주면 게시 기간이 끝난 글은 뺌 */
-const noticesOf = (S, today) => {
+const noticesOf = (S, today, who) => {
   const list = Object.values(S.notices), old = cfg(S).notice;
   if (old) list.push({ id: 'old', title: '센터 소식', body: old, date: '', createdAt: '' }); // 예전 버전의 한 줄 공지
-  return list.filter(n => !today || !n.until || n.until >= today).sort((a, b) => !!b.pin - !!a.pin || b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id));
+  return list.filter(n => (!today || !n.until || n.until >= today) && (!who || toMe(S, n, who))).sort((a, b) => !!b.pin - !!a.pin || b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id));
 };
 const isRead = (S, noticeId, memberId) => noticeId === 'old' || !!S.reads[`${noticeId}-${memberId}`];
 /** 카카오톡·문자로 보낼 공지 */
@@ -736,17 +766,20 @@ const monthMoney = (S, ym) => {
   return { ym, list, inCat, outCat, inMethod: sum('in', 'method'), income: tot(inCat), expense: tot(outCat), net: tot(inCat) - tot(outCat) };
 };
 
-/** 회원에게 내려보내는 데이터: 본인 것만, 원장 전용 메모는 제외 */
+/** 회원과 손님에게 내려보내는 데이터: 본인 것만, 원장 전용 메모는 제외 */
 const viewFor = (S, id) => {
   const V = { rev: S.rev }, mine = c => Object.fromEntries(Object.entries(S[c]).filter(([, r]) => r.memberId === id));
   for (const c of COLLS) V[c] = {};
-  const { memo, care, contacts, ...me } = S.members[id];
-  V.members[id] = me;
+  const pupil = isPupil(S, id), bare = o => Object.fromEntries(Object.entries(o).map(([k, { note: _, memo: __, ...r }]) => [k, r]));
   V.settings = S.settings; V.curriculum = S.curriculum; V.closures = S.closures;
+  V.notices = Object.fromEntries(Object.entries(S.notices).filter(([, n]) => toMe(S, n, id))); V.reads = mine('reads');
+  if (S.gear[id]) V.gear = bare({ [id]: pupil ? S.gear[id] : { ...S.gear[id], name: whoName(S, id), phone: S.members[id]?.phone || S.gear[id].phone } });
+  V.shop = bare(Object.fromEntries(shopOf(S, id).map(r => [r.id, r])));
+  V.tx = bare(Object.fromEntries(Object.entries(S.tx).filter(([, t]) => t.type === 'in' && ((pupil && t.memberId === id) || (t.shopId && V.shop[t.shopId])))));
+  if (!pupil) return V; // 레슨을 받지 않는 손님은 라켓과 공지만
+  const { memo, care, contacts, ...me } = S.members[id];
+  V.members[id] = me; V.rents = bare(mine('rents'));
   for (const c of ['passes', 'lessons', 'evals', 'requests']) V[c] = mine(c);
-  V.notices = S.notices; V.reads = mine('reads');
-  for (const c of ['gear', 'shop', 'rents']) V[c] = Object.fromEntries(Object.entries(mine(c)).map(([k, { note: _, memo: __, ...r }]) => [k, r]));
-  V.tx = Object.fromEntries(Object.entries(mine('tx')).filter(([, t]) => t.type === 'in').map(([k, { memo: _, ...t }]) => [k, t]));
   return V;
 };
 
@@ -760,6 +793,8 @@ const date = (v, label = '날짜') => { if (!/^\d{4}-\d\d-\d\d$/.test(v || '') |
 const time = v => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v || '')) fail('시간을 확인해 주세요.'); return v; };
 const oneOf = (v, list, label) => { if (!list.includes(v)) fail(`${label} 값을 확인해 주세요.`); return v; };
 
+/** 라켓 무게(그램). 비워 두면 0 */
+const gram = (v, label = '라켓 무게') => { if (v === '' || v == null || v === 0) return 0; const n = Number(v); if (!Number.isInteger(n) || n < 150 || n > 450) fail(`${label}는 150에서 450그램 사이로 적어 주세요.`); return n; };
 /** 텐션(파운드). 0.5 단위까지 */
 const pound = (v, label) => { const n = Number(v); if (!(n >= 20 && n <= 80) || n * 2 % 1) fail(`${label} 텐션을 20에서 80 사이로 적어 주세요.`); return n; };
 const strung = c => { const tm = pound(c.tm, '세로'), main = need(c.main, '스트링', 60), cross = text(c.cross, 60); return { main, cross: cross === main ? '' : cross, tm, tc: c.tc === '' || c.tc == null ? tm : pound(c.tc, '가로') }; };
@@ -771,10 +806,10 @@ const gearOf = (c, x) => {
   c.get('members', c.who, '손님'); return { id: c.who, memberId: c.who, style: '', want: [], rackets: [], note: '', createdAt: x.now };
 };
 /** 이름이 같은 라켓을 찾고, 없으면 손님의 라켓으로 더함 */
-const racketOf = (g, x, name, grip) => {
-  const r = g.rackets.find(r => flat(r.name) === flat(name));
-  if (r) { if (grip && r.grip !== grip) g.rackets = g.rackets.map(q => q === r ? { ...q, grip } : q); return r.id; }
-  const n = { id: x.uid(), name, grip: grip || '' }; g.rackets = [...g.rackets, n]; return n.id;
+const racketOf = (g, x, name, grip, weight) => {
+  const r = g.rackets.find(r => flat(r.name) === flat(name)), more = { ...(grip ? { grip } : {}), ...(weight ? { weight } : {}) };
+  if (r) { if (Object.keys(more).some(k => r[k] !== more[k])) g.rackets = g.rackets.map(q => q === r ? { ...q, ...more } : q); return r.id; }
+  const n = { id: x.uid(), name, grip: '', ...more }; g.rackets = [...g.rackets, n]; return n.id;
 };
 /** 대관료도 대관 하나에 한 건 */
 const rentPay = (c, x, r, method, d) => {
@@ -833,7 +868,16 @@ const H = {
       }));
       if (old) keepOld(c, x, old, was.filter(s => !m.slots.some(v => v.dow === s.dow && v.time === s.time)), x.today, x.time);
     }
-    c.put('members', m); return { id: m.id };
+    c.put('members', m);
+    // 라켓만 맡기던 손님이 레슨을 시작하면 라켓과 작업 기록, 읽은 공지를 그대로 옮김. 지난 매출은 비레슨생으로 남음
+    const g = !old && (c.guest ? c.get('gear', c.guest, '손님') : digits(m.phone).length > 7 && Object.values(c.S.gear).find(g => !g.memberId && digits(g.phone) === digits(m.phone) && flat(g.name) === flat(m.name)));
+    if (!g) return { id: m.id };
+    if (g.memberId) fail('이미 회원인 손님입니다.');
+    const { name: _, phone: __, ...gear } = g, jobs = shopOf(c.S, g.id).map(r => [r, soldTx(c.S, r.id)]);
+    c.del('gear', g.id); c.put('gear', { ...gear, id: m.id, memberId: m.id });
+    for (const [r, t] of jobs) { c.put('shop', { ...r, who: m.id, memberId: m.id, pupil: false }); if (t) c.put('tx', { ...t, memberId: m.id }); }
+    for (const r of Object.values(c.S.reads)) if (r.memberId === g.id) { c.del('reads', r.id); c.put('reads', { ...r, id: `${r.noticeId}-${m.id}`, memberId: m.id }); }
+    return { id: m.id, guest: g.id };
   },
   'member.status'(c, x) {
     const m = { ...c.get('members', c.id, '회원') }, to = oneOf(c.status, ['active', 'paused', 'left'], '상태');
@@ -1052,20 +1096,25 @@ const H = {
   },
   'tx.remove'(c) { const t = c.get('tx', c.id, '내역'); if (t.shopId) fail('라켓·스트링 화면에서 고쳐 주세요.'); if (t.rentId) fail('대관 화면에서 고쳐 주세요.'); c.del('tx', c.id); },
 
-  /** 스트링 작업, 라켓 판매, 용품 판매 */
+  /** 스트링 작업, 라켓 튜닝, 라켓 판매, 용품 판매. 스트링 작업에 튜닝을 함께 적을 수 있음 */
   'shop.save'(c, x) {
-    const old = c.id && c.get('shop', c.id, '기록'), kind = old?.kind || oneOf(c.kind, Object.keys(SHOP), '종류'), str = kind === 'string', nobody = kind === 'goods' && c.who === '';
-    const item = need(c.item, str ? '라켓' : kind === 'racket' ? '라켓 이름' : '용품 이름', 60), grip = oneOf(c.grip || '', ['', ...GRIPS], '그립'), g = nobody ? null : gearOf(c, x), d = date(c.date || x.today);
-    const r = { id: old?.id || x.uid(), createdAt: old?.createdAt || x.now, kind, date: d, item, price: int(c.price || 0, '금액'), memo: text(c.memo, 500), status: str ? oneOf(c.status || 'todo', ['todo', 'done', 'out'], '상태') : 'out' };
-    if (g) { r.who = g.id; if (g.memberId) r.memberId = g.memberId; if (kind !== 'goods') r.rid = racketOf(g, x, item, kind === 'racket' ? grip : ''); }
-    if (kind === 'racket') r.grip = grip;
-    if (str) { Object.assign(r, strung(c)); r.due = c.due ? date(c.due, '찾아갈 날') : ''; if (r.due && r.due < d) fail('찾아갈 날이 맡은 날보다 빠릅니다.'); if (r.status !== 'todo') r.doneAt = old?.doneAt || (d > x.today ? d : old ? x.today : d); }
+    const old = c.id && c.get('shop', c.id, '기록'), kind = old && !(WORKS.includes(old.kind) && WORKS.includes(c.kind)) ? old.kind : oneOf(c.kind, Object.keys(SHOP), '종류'), str = kind === 'string', work = WORKS.includes(kind), weight = kind === 'goods' ? 0 : gram(c.weight), nobody = kind === 'goods' && c.who === '';
+    const item = need(c.item, work ? '라켓' : kind === 'racket' ? '라켓 이름' : '용품 이름', 60), grip = oneOf(c.grip || '', ['', ...GRIPS], '그립'), g = nobody ? null : gearOf(c, x), d = date(c.date || x.today);
+    const r = { id: old?.id || x.uid(), createdAt: old?.createdAt || x.now, kind, date: d, item, price: int(c.price || 0, '금액'), memo: text(c.memo, 500), status: work ? oneOf(c.status || 'todo', ['todo', 'done', 'out'], '상태') : 'out' };
+    if (g) { r.who = g.id; if (g.memberId) r.memberId = g.memberId; if (kind !== 'goods') r.rid = racketOf(g, x, item, kind === 'racket' ? grip : '', weight); r.pupil = old?.who === g.id && old.date === d ? sideOf(old) === 'in' : isPupil(c.S, g.id, d); }
+    if (kind === 'racket') { r.grip = grip; if (weight) r.weight = weight; }
+    if (work) {
+      if (str) Object.assign(r, strung(c));
+      const tune = str ? text(c.tune, 200) : need(c.tune, '튜닝 내용', 200), tw = tune ? gram(c.tw, '튜닝 뒤 무게') : 0; if (tune) r.tune = tune; if (tw) r.tw = tw;
+      r.due = c.due ? date(c.due, '찾아갈 날') : ''; if (r.due && r.due < d) fail('찾아갈 날이 맡은 날보다 빠릅니다.'); if (r.status !== 'todo') r.doneAt = old?.doneAt || (d > x.today ? d : old ? x.today : d);
+      if (tune && r.status !== 'todo') r.tunedAt = old?.tunedAt || (r.doneAt === x.today ? x.now : r.doneAt + ' 12:00');
+    }
     if (g && JSON.stringify(g) !== JSON.stringify(c.S.gear[g.id])) c.put('gear', g);
     c.put('shop', r); soldPay(c, x, r, c.method, old && soldTx(c.S, r.id)?.date === old.date ? d : undefined); return { id: r.id, who: r.who };
   },
   'shop.status'(c, x) {
-    const r = { ...c.get('shop', c.id, '작업') }; if (r.kind !== 'string') fail('스트링 작업이 아닙니다.');
-    r.status = oneOf(c.status, ['todo', 'done', 'out'], '상태'); if (r.status === 'todo') delete r.doneAt; else r.doneAt ||= x.today;
+    const r = { ...c.get('shop', c.id, '작업') }; if (!WORKS.includes(r.kind)) fail('맡아 둔 작업이 아닙니다.');
+    r.status = oneOf(c.status, ['todo', 'done', 'out'], '상태'); if (r.status === 'todo') { delete r.doneAt; delete r.tunedAt; } else { r.doneAt ||= x.today; if (r.tune) r.tunedAt ||= x.now; }
     c.put('shop', r); if (c.method && c.method !== 'none' && owes(c.S, r)) soldPay(c, x, r, c.method, x.today); return { owes: r.status === 'out' ? owes(c.S, r) : 0 };
   },
   'shop.pay'(c, x) { const r = c.get('shop', c.id, '기록'); if (!owes(c.S, r)) fail('이미 받았습니다.'); soldPay(c, x, r, oneOf(c.method, METHODS, '결제 수단'), c.date || x.today); },
@@ -1073,7 +1122,7 @@ const H = {
   /** 대관 예약. times로 매주 같은 시간에 여러 번. 이미 수업이나 다른 대관이 있으면 잡지 못함 */
   'rent.save'(c, x) {
     const old = c.id && c.get('rents', c.id, '대관'), kind = oneOf(c.kind, Object.keys(RENT), '종류'), d0 = date(c.date), t = time(c.time), min = int(c.min, '이용 시간', 10, 720), court = text(c.court, 30), m = c.memberId ? c.get('members', c.memberId, '회원') : null, n = old ? 1 : int(c.times ?? 1, '반복', 1, 26);
-    const who = m ? { memberId: m.id } : { name: need(c.name, '이름', 30), phone: text(c.phone, 20) }, price = int(c.price || 0, '금액');
+    const who = m ? { memberId: m.id, pupil: old?.memberId === m.id && old.date === d0 ? sideOf(old) === 'in' : isPupil(c.S, m.id, d0) } : { name: need(c.name, '이름', 30), phone: text(c.phone, 20) }, price = int(c.price || 0, '금액');
     if (mins(t) + min > 1440) fail('시간을 확인해 주세요.');
     let id;
     for (let k = 0; k < n; k++) {
@@ -1093,18 +1142,24 @@ const H = {
   /** 플레이 스타일과 원하는 느낌. 회원이 아닌 손님은 이름과 연락처도 */
   'gear.save'(c, x) {
     const g = gearOf(c, x); if (!g.memberId) { g.name = need(c.name, '손님 이름', 30); g.phone = text(c.phone, 20); }
-    g.style = oneOf(c.style || '', ['', ...STYLES], '플레이 스타일'); g.want = WANTS.filter(w => (c.want || []).includes(w)); g.note = text(c.note, 500); c.put('gear', g); return { who: g.id };
+    g.style = oneOf(c.style || '', ['', ...STYLES], '플레이 스타일'); g.want = WANTS.filter(w => (c.want || []).includes(w)); g.note = text(c.note, 500);
+    if ('cycle' in c) { if (c.cycle) g.cycle = int(c.cycle, '스트링 교체 주기', 7, 1000); else delete g.cycle; }
+    c.put('gear', g); return { who: g.id };
   },
   'gear.racket'(c, x) {
     const g = gearOf(c, x), name = need(c.item, '라켓', 60), grip = oneOf(c.grip || '', ['', ...GRIPS], '그립'), old = c.rid && (g.rackets.find(r => r.id === c.rid) || fail('라켓을 찾을 수 없습니다.'));
     if (g.rackets.some(r => r.id !== c.rid && flat(r.name) === flat(name))) fail('같은 이름의 라켓이 이미 있습니다. 두 자루면 이름 뒤에 번호를 붙여 주세요.');
     const now = old && gearInfo(c.S, g.id, x.today).rackets.find(r => r.id === c.rid), r = { ...old, id: old?.id || x.uid(), name, grip };
+    if ('weight' in c) { const w = gram(c.weight); if (w) r.weight = w; else delete r.weight; }
+    if ('tune' in c) { const tune = text(c.tune, 200), tw = gram(c.tw, '튜닝 뒤 무게'); if (tw && !tune) fail('어떤 튜닝을 했는지도 적어 주세요.'); if (tune !== (now?.tune || '') || tw !== (now?.tw || 0)) Object.assign(r, { tune, tw, tunedAt: x.now }); }
     // 스트링을 직접 적거나 고쳤을 때만 새로 기록. 그대로면 작업 기록을 따라감
     if (text(c.main) || text(c.tm)) { const s = strung(c), at = date(c.at || x.today, '스트링 맨 날'); if (at > x.today) fail('스트링 맨 날이 오늘보다 늦습니다.'); if (!now || ['main', 'cross', 'tm', 'tc'].some(k => (now[k] || '') !== (s[k] || '')) || now.at !== at) Object.assign(r, s, { at }); }
     g.rackets = old ? g.rackets.map(q => q.id === r.id ? r : q) : [...g.rackets, r]; c.put('gear', g); return { who: g.id };
   },
   'gear.racketDel'(c, x) { const g = gearOf(c, x); if (shopOf(c.S, g.id).some(r => r.rid === c.rid && r.status !== 'out')) fail('맡고 있는 라켓입니다. 작업을 끝낸 뒤 지워 주세요.'); g.rackets = g.rackets.filter(r => r.id !== c.rid); c.put('gear', g); },
-  'gear.remove'(c) { const g = c.get('gear', c.id, '손님'); if (g.memberId) fail('회원은 회원 화면에서 관리합니다.'); if (shopOf(c.S, c.id).length) fail('작업이나 판매 기록이 있는 손님은 지울 수 없습니다.'); c.del('gear', c.id); },
+  'gear.remove'(c) { const g = c.get('gear', c.id, '손님'); if (g.memberId) fail('회원은 회원 화면에서 관리합니다.'); if (shopOf(c.S, c.id).length) fail('작업이나 판매 기록이 있는 손님은 지울 수 없습니다.'); for (const r of Object.values(c.S.reads)) if (r.memberId === c.id) c.del('reads', r.id); c.del('gear', c.id); },
+  /** 손님 한 명에게 앱 알림을 보내고, 보낸 날과 내용을 남김 */
+  'gear.tell'(c, x) { const g = gearOf(c, x), msg = need(c.msg, '보낼 내용', 500); if (!canEnter(c.S, g.id)) fail('손님을 찾을 수 없습니다.'); c.put('gear', { ...g, told: { date: x.today, msg } }); return { who: g.id }; },
   'tx.copyFixed'(c, x) {
     const ym = date(c.month + '-01').slice(0, 7), prev = addMonths(ym, -1), all = Object.values(c.S.tx); let n = 0;
     for (const t of all) if (t.fixed && t.date.startsWith(prev) && !all.some(o => o.fixed && o.date.startsWith(ym) && o.category === t.category && o.memo === t.memo)) {
@@ -1162,6 +1217,7 @@ const H = {
     const old = c.id && c.id !== 'old' ? c.get('notices', c.id, '공지') : null, again = old && c.again;
     const n = { id: old?.id || x.uid(), title: need(c.title, '제목', 60), body: need(c.body, '내용', 2000), date: old && !again ? old.date : x.today, pin: !!c.pin, createdAt: old && !again ? old.createdAt : x.now };
     if (c.until) { n.until = date(c.until, '보여 줄 마지막 날'); if (n.until < x.today && n.until !== old?.until) fail('보여 줄 마지막 날은 오늘부터 고를 수 있습니다.'); }
+    if (oneOf(c.to || '', ['', 'in', 'out'], '받는 사람')) n.to = c.to;
     if (old?.closure) n.closure = old.closure;
     if (c.id === 'old') { const { notice, ...s } = cfg(c.S); c.put('settings', s); }
     if (again) for (const r of Object.values(c.S.reads)) if (r.noticeId === n.id) c.del('reads', r.id);
@@ -1172,8 +1228,8 @@ const H = {
     c.get('notices', c.id, '공지'); dropNotice(c, c.id);
   },
   'notice.read'(c, x) {
-    const n = c.get('notices', c.id, '공지'), m = c.get('members', c.memberId, '회원');
-    if (!isRead(c.S, n.id, m.id)) c.put('reads', { id: `${n.id}-${m.id}`, noticeId: n.id, memberId: m.id, date: x.today });
+    const n = c.get('notices', c.id, '공지'), id = c.memberId; if (!canEnter(c.S, id)) fail('회원을 찾을 수 없습니다.');
+    if (!isRead(c.S, n.id, id)) c.put('reads', { id: `${n.id}-${id}`, noticeId: n.id, memberId: id, date: x.today });
   },
 
   'request.add': long((c, x) => {
@@ -1197,7 +1253,7 @@ const sound = src => {
   const s = T.settings.main, names = a => Array.isArray(a) && a.length && a.every(v => typeof v === 'string' && v), whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, day = v => /^\d{4}-\d\d-\d\d$/.test(v), clock = v => /^\d\d:\d\d$/.test(v);
   if (!s || typeof s.centerName !== 'string' || !names(s.courts) || !names(s.coaches) || !whole(s.lessonMin, 5, 240) || (s.couponMin !== undefined && !whole(s.couponMin, 5, 240)) || !whole(s.openHour, 0, 23) || !whole(s.closeHour, 1, 24) || T.curriculum.main?.levels?.length !== 9) bad();
   for (const m of Object.values(T.members)) if (typeof m.name !== 'string' || !whole(m.level, 1, 9) || !['active', 'paused', 'left'].includes(m.status) || !day(m.joined) || !Array.isArray(m.slots) || !m.slots.every(v => whole(v.dow, 0, 6) && clock(v.time))) bad();
-  for (const k of ['passes', 'lessons', 'evals', 'requests', 'reads']) for (const r of Object.values(T[k])) if (!Object.hasOwn(T.members, r.memberId)) delete T[k][r.id];
+  for (const k of ['passes', 'lessons', 'evals', 'requests', 'reads']) for (const r of Object.values(T[k])) if (!Object.hasOwn(T.members, r.memberId) && !(k === 'reads' && Object.hasOwn(T.gear, r.memberId))) delete T[k][r.id];
   for (const l of [...Object.values(T.lessons), ...Object.values(T.requests)]) if (!day(l.date) || !clock(l.time) || typeof l.status !== 'string' || (l.min !== undefined && !whole(l.min, 5, 240)) || ['movedFrom', 'wasAt'].some(k => l[k] !== undefined && !(day(l[k]?.date) && clock(l[k].time)))) bad();
   for (const p of Object.values(T.passes)) if (!day(p.start) || !day(p.end) || !whole(p.count, 1, 500) || !whole(p.price, 0, 1e9)) bad();
   for (const g of Object.values(T.gear)) { if (g.memberId ? g.id !== g.memberId : typeof g.name !== 'string') bad(); if (g.memberId && !Object.hasOwn(T.members, g.memberId)) { delete T.gear[g.id]; continue; } if (!Array.isArray(g.rackets) || !Array.isArray(g.want) || !g.rackets.every(r => typeof r?.id === 'string' && typeof r.name === 'string')) bad(); }
@@ -1268,11 +1324,11 @@ const reportText = (S, m, e) => {
     ...(e.missions.length ? ['', '지금 집중할 것', ...e.missions.map(t => '· ' + t)] : []), ...(e.comment ? ['', '코치 코멘트', e.comment] : [])].filter((l, i, a) => l || a[i - 1]).join('\n');
 };
 
-return { COLLS, DOW, OUT_CATS, IN_CATS, METHODS, RENT, SHOP, STYLES, WANTS, GRIPS, addDays, addMonths, dow, diffDays, daysIn, seoulNow, REASONS, digits, emptyState, upgrade, cfg, couponMin, spanOf, lessonsOf, passesOf, txOf, shopOf, soldTx, owes, whoName, stringText, tension, gearInfo, shopTodos, monthShop, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, lessonId, makeupOf, makeupState, passInfo, unpaid, schedule, blocks, slotBlocks, evalsOf, levelStatus, debutDate, levelOf, memberInfo, practice, noticesOf, isRead, noticeText, suggest, courtOf, busyText, clash, dayTimes, freeTimes, moveErr, rentErr, slotClash, monthStats, todos, addMin, monthMoney, viewFor, RuleError, MEMBER_CMDS, uid, apply, merge, revert, parseSheet, reportText };
+return { COLLS, DOW, OUT_CATS, IN_CATS, METHODS, RENT, SHOP, WORKS, SIDES, STYLES, WANTS, GRIPS, addDays, addMonths, dow, diffDays, daysIn, seoulNow, REASONS, digits, emptyState, upgrade, cfg, couponMin, spanOf, lessonsOf, passesOf, txOf, isPupil, sideOf, people, canEnter, audience, shopOf, soldTx, owes, whoName, stringText, tension, jobText, gearInfo, shopTodos, monthShop, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, lessonId, makeupOf, makeupState, passInfo, unpaid, schedule, blocks, slotBlocks, evalsOf, levelStatus, debutDate, levelOf, memberInfo, practice, noticesOf, isRead, noticeText, suggest, courtOf, busyText, clash, dayTimes, freeTimes, moveErr, rentErr, slotClash, monthStats, todos, addMin, monthMoney, viewFor, RuleError, MEMBER_CMDS, uid, apply, merge, revert, parseSheet, reportText };
 })();
 
 const $xlsx = (() => {
-const { COLLS, DOW, cfg, dow, addMonths, diffDays, memberInfo, passInfo, passesOf, blocks, slotBlocks, makeupOf, makeupState, monthMoney, levelOf, evalsOf, RuleError, SHOP, RENT, rentName, rentTx, rentOwes, whoName, stringText, tension, soldTx, owes, gearInfo } = $core;
+const { COLLS, DOW, cfg, dow, addMonths, diffDays, memberInfo, passInfo, passesOf, blocks, slotBlocks, makeupOf, makeupState, monthMoney, levelOf, evalsOf, RuleError, SHOP, RENT, rentName, rentTx, rentOwes, whoName, stringText, tension, soldTx, owes, gearInfo, isPupil, sideOf, SIDES, WORKS } = $core;
 const { SKILLS, STAGES } = $curriculum;
 // 엑셀 백업. 한 파일에 사람이 읽는 표와, 그대로 되살릴 때 쓰는 자료(숨긴 시트)를 함께 담음. 외부 패키지 없이 xlsx를 직접 쓰고 읽음
 
@@ -1366,13 +1422,13 @@ const tables = (S, at) => {
     T('수입·지출', [12, 8, 14, 26, 10, 12, 14], ['날짜', '구분', '항목', '내용', '회원', '결제 방법', '금액'], tx.map(t => [day(t.date), t.type === 'in' ? '수입' : '지출', t.category, t.memo, nm(t.memberId), t.method, t.type === 'in' ? t.amount : -t.amount])),
     T('월별 합계', [12, 14, 14, 14], ['월', '수입', '지출', '남은 돈'], months.map(ym => { const m = monthMoney(S, ym); return [ym, m.income, m.expense, m.net]; })),
     T('레벨 평가', [12, 10, 18, ...SKILLS.map(() => 11), 36, 50], ['평가일', '회원', '레벨', ...SKILLS.map(s => s.name), '집중할 것', '코치 의견'], ms.flatMap(m => evalsOf(S, m.id).map(e => [day(e.date), m.name, `${e.level} ${levelOf(S, e.level).name}`, ...SKILLS.map(s => STAGES[e.stages[s.id] || 0].name), (e.missions || []).join('\n'), e.comment]))),
-    T('대관', [12, 6, 8, 10, 14, 12, 10, 16, 12, 12, 12, 34], ['날짜', '요일', '시간', '길이(분)', '구분', '이름', '회원 여부', '전화번호', '금액', '결제 방법', '못 받은 돈', '메모'],
-      Object.values(S.rents).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map(r => [day(r.date), DOW[dow(r.date)], r.time, r.min, RENT[r.kind], rentName(S, r), r.memberId ? '회원' : '비회원', S.members[r.memberId]?.phone || r.phone, r.price, rentTx(S, r.id)?.method || '', rentOwes(S, r), r.memo])),
-    T('라켓·스트링', [12, 14, 12, 10, 24, 26, 12, 8, 12, 12, 12, 10, 34], ['날짜', '구분', '손님', '회원 여부', '라켓·용품', '스트링', '텐션', '그립', '금액', '결제 방법', '못 받은 돈', '상태', '메모'],
-      Object.values(S.shop).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)).map(r => [day(r.date), SHOP[r.kind], whoName(S, r.who), r.memberId ? '회원' : r.who ? '비회원' : '', r.item, r.kind === 'string' ? stringText(r) : '', r.kind === 'string' ? tension(r) : '', r.grip, r.price, soldTx(S, r.id)?.method || '', owes(S, r), r.kind === 'string' ? { todo: '할 작업', done: '찾아갈 것', out: '찾아감' }[r.status] : '판매', r.memo])),
-    T('손님 장비', [12, 10, 16, 20, 20, 24, 8, 26, 12, 14, 34], ['손님', '회원 여부', '전화번호', '플레이 스타일', '원하는 느낌', '라켓', '그립', '스트링', '텐션', '스트링 맨 날', '메모'],
-      Object.values(S.gear).sort((a, b) => whoName(S, a.id).localeCompare(whoName(S, b.id))).flatMap(g => { const a = [whoName(S, g.id), g.memberId ? '회원' : '비회원', S.members[g.id]?.phone || g.phone, g.style, g.want.join(', ')], rs = gearInfo(S, g.id, today).rackets; return (rs.length ? rs : [{}]).map(r => [...a, r.name, r.grip, stringText(r), tension(r), day(r.at), g.note]); })),
-    T('공지', [12, 30, 60, 12], ['올린 날', '제목', '내용', '마지막 날'], Object.values(S.notices).sort((a, b) => b.date.localeCompare(a.date)).map(n => [day(n.date), n.title, n.body, day(n.until)])),
+    T('대관', [12, 6, 8, 10, 14, 12, 10, 16, 12, 12, 12, 34], ['날짜', '요일', '시간', '길이(분)', '구분', '이름', '레슨생 구분', '전화번호', '금액', '결제 방법', '못 받은 돈', '메모'],
+      Object.values(S.rents).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map(r => [day(r.date), DOW[dow(r.date)], r.time, r.min, RENT[r.kind], rentName(S, r), SIDES[sideOf(r)], S.members[r.memberId]?.phone || r.phone, r.price, rentTx(S, r.id)?.method || '', rentOwes(S, r), r.memo])),
+    T('라켓·스트링', [12, 14, 12, 12, 24, 26, 12, 26, 14, 10, 8, 12, 12, 12, 10, 34], ['날짜', '구분', '손님', '레슨생 구분', '라켓·용품', '스트링', '텐션', '튜닝', '튜닝 뒤 무게(g)', '무게(g)', '그립', '금액', '결제 방법', '못 받은 돈', '상태', '메모'],
+      Object.values(S.shop).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)).map(r => [day(r.date), SHOP[r.kind], whoName(S, r.who), r.who ? SIDES[sideOf(r)] : '', r.item, r.kind === 'string' ? stringText(r) : '', r.kind === 'string' ? tension(r) : '', r.tune, r.tw, r.weight, r.grip, r.price, soldTx(S, r.id)?.method || '', owes(S, r), WORKS.includes(r.kind) ? { todo: '할 작업', done: '찾아갈 것', out: '찾아감' }[r.status] : '판매', r.memo])),
+    T('손님 장비', [12, 12, 16, 20, 20, 24, 10, 8, 26, 12, 14, 14, 26, 14, 34], ['손님', '레슨생 구분', '전화번호', '플레이 스타일', '원하는 느낌', '라켓', '무게(g)', '그립', '스트링', '텐션', '스트링 맨 날', '교체 주기(일)', '튜닝', '튜닝 뒤 무게(g)', '메모'],
+      Object.values(S.gear).sort((a, b) => whoName(S, a.id).localeCompare(whoName(S, b.id))).flatMap(g => { const a = [whoName(S, g.id), SIDES[isPupil(S, g.id) ? 'in' : 'out'], S.members[g.id]?.phone || g.phone, g.style, g.want.join(', ')], i = gearInfo(S, g.id, today), rs = i.rackets; return (rs.length ? rs : [{}]).map(r => [...a, r.name, r.weight || '', r.grip, stringText(r), tension(r), day(r.at), i.lim, r.tune, r.tw || '', g.note]); })),
+    T('공지', [12, 12, 30, 60, 12], ['올린 날', '받는 사람', '제목', '내용', '마지막 날'], Object.values(S.notices).sort((a, b) => b.date.localeCompare(a.date)).map(n => [day(n.date), n.to ? SIDES[n.to] : '모두', n.title, n.body, day(n.until)])),
     T('휴관일', [12, 30], ['날짜', '사유'], Object.values(S.closures).sort((a, b) => b.id.localeCompare(a.id)).map(c => [day(c.id), c.reason])),
   ];
 };
@@ -1422,21 +1478,29 @@ const FRAMES = ['윌슨 블레이드 98', '바볼랏 퓨어 드라이브', '헤�
 const STRINGS = [['룩실론 알루파워 1.25', 45000], ['바볼랏 RPM 블라스트 1.25', 40000], ['솔린코 하이퍼G 1.25', 38000], ['요넥스 폴리투어 프로 1.25', 38000], ['테크니화이버 X-One 1.30', 48000], ['윌슨 NXT 1.30', 45000]];
 function rackets(S, today, plan, run) {
   let r = 777; const rnd = () => (r = (r * 48271) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0], ago = n => addDays(today, -n);
-  const guests = [['김도윤', '010-0000-2001'], ['이하늘', '010-0000-2002'], ['박선우', '010-0000-2003']].map(([name, phone], k) => ({ who: run(ago(150 - 20 * k), 'gear.save', { name, phone, style: STYLES[k], want: [WANTS[k]] }).who }));
+  const guests = [['김도윤', '010-0000-2001'], ['이하늘', '010-0000-2002'], ['박선우', '010-0000-2003'], ['정하윤', '010-0000-2004'], ['최시우', '010-0000-2005'], ['윤아린', '010-0000-2006']].map(([name, phone], k) => ({ who: run(ago(150 - 20 * k), 'gear.save', { name, phone, style: STYLES[k % 5], want: [WANTS[k % 5]] }).who }));
+  const WEIGHT = [305, 300, 300, 300, 300, 295, 300, 305];
   // [손님, 스타일, 원하는 느낌, 라켓, 스트링, 가로, 세로 텐션, 가로 텐션, 작업한 날들(며칠 전)]
   const m = k => plan.find(p => p.i === k).id, list = [
     [m(0), 2, ['편안함', '컨트롤'], 5, 4, null, 48, 46, [161, 96, 24]], [m(4), 0, ['스핀', '컨트롤'], 0, 0, null, 50, 48, [170, 120, 74, 31]], [m(6), 3, ['컨트롤'], 7, 3, null, 47, 45, [140, 101]], [m(8), 1, ['편안함'], 1, 5, null, 46, 46, [118]],
     [m(11), 4, ['파워'], 1, 2, null, 50, 50, [99, 12]], [m(12), 0, ['스핀', '내구성'], 4, 1, 5, 52, 50, [165, 122, 81, 40]], [m(13), 2, ['컨트롤'], 6, 3, null, 48, 47, [92]], [m(17), 0, ['스핀'], 4, 1, null, 51, 49, [150, 93, 45]],
     [m(20), 3, ['컨트롤', '편안함'], 0, 0, 4, 49, 51, [158, 112, 66, 20]], [m(23), 4, ['파워', '편안함'], 3, 4, null, 47, 47, [103, 33]], [guests[0].who, 0, ['스핀'], 4, 1, null, 53, 51, [148, 104, 58, 9]], [guests[1].who, 1, ['내구성'], 2, 2, null, 49, 48, [124, 17]], [guests[2].who, 2, ['컨트롤'], 6, 0, null, 50, 50, [108]],
+    [guests[3].who, 0, ['스핀', '파워'], 1, 0, null, 54, 52, [141, 98, 60, 26]], [guests[4].who, 4, ['편안함'], 5, 5, null, 47, 47, [133, 71]], [guests[5].who, 2, ['컨트롤'], 7, 3, null, 49, 47, [88, 36]],
   ];
   for (const [who, st, want, f, s, cross, tm, tc, days] of list) {
     const g = S.gear[who]; run(ago(days[0]), 'gear.save', { who, name: g?.name, phone: g?.phone, style: STYLES[st], want });
-    for (const d of days) run(ago(d), 'shop.save', { kind: 'string', who, date: ago(d), item: FRAMES[f], main: STRINGS[s][0], cross: cross === null ? '' : STRINGS[cross][0], tm, tc, price: STRINGS[s][1], status: 'out', method: pick(['카드', '카드', '계좌이체', '현금']) });
+    for (const d of days) run(ago(d), 'shop.save', { kind: 'string', who, date: ago(d), item: FRAMES[f], weight: WEIGHT[f], main: STRINGS[s][0], cross: cross === null ? '' : STRINGS[cross][0], tm, tc, price: STRINGS[s][1], status: 'out', method: pick(['카드', '카드', '계좌이체', '현금']) });
   }
-  for (const [d, k, f, grip, price] of [[146, 3, 5, '1', 259000], [97, 11, 1, '2', 279000], [52, 23, 3, '2', 289000], [26, 9, 2, '2', 269000], [8, 18, 5, '1', 259000]]) run(ago(d), 'shop.save', { kind: 'racket', who: m(k), date: ago(d), item: FRAMES[f], grip, price, method: '카드' });
+  for (const [d, k, f, grip, price] of [[146, 3, 5, '1', 259000], [97, 11, 1, '2', 279000], [52, 23, 3, '2', 289000], [26, 9, 2, '2', 269000], [8, 18, 5, '1', 259000], [71, -1, 0, '2', 289000]]) run(ago(d), 'shop.save', { kind: 'racket', who: k < 0 ? guests[4].who : m(k), date: ago(d), item: FRAMES[f], weight: WEIGHT[f], grip, price, method: '카드' });
   for (const [d, k, item, price] of [[133, null, '오버그립 3개입', 12000], [88, 4, '오버그립 3개입', 12000], [61, null, '테니스공 1캔', 5000], [47, 12, '댐프너', 8000], [35, 20, '라켓 가방', 89000], [15, null, '오버그립 3개입', 12000], [4, 17, '테니스화', 129000]]) run(ago(d), 'shop.save', { kind: 'goods', who: k === null ? '' : m(k), date: ago(d), item, price, method: pick(['카드', '현금']) });
-  // 지금 맡고 있는 것: 할 작업 둘, 찾아갈 것 하나. 돈을 못 받은 판매 하나
-  const job = (d, who, f, s, tm, tc, x) => run(ago(d), 'shop.save', { kind: 'string', who, date: ago(d), item: FRAMES[f], main: STRINGS[s][0], tm, tc, price: STRINGS[s][1], method: 'none', ...x });
+  // 튜닝: 레슨생 둘, 비레슨생 둘. 자주 치는 손님은 교체 주기를 짧게
+  for (const [d, who, f, tune, tw, price] of [[120, m(4), 0, '3시·9시 납 2g씩', 309, 20000], [66, guests[3].who, 1, '12시 납 3g', 303, 15000], [40, m(12), 4, '그립 속 무게 6g', 306, 25000], [9, guests[0].who, 4, '3시·9시 납 1g씩', 302, 20000]]) run(ago(d), 'shop.save', { kind: 'tune', who, date: ago(d), item: FRAMES[f], tune, tw, price, status: 'out', method: pick(['카드', '현금']) });
+  for (const [who, cycle] of [[m(12), 45], [guests[3].who, 45], [guests[0].who, 60]]) { const g = S.gear[who]; run(today, 'gear.save', { who, name: g.name, phone: g.phone, style: g.style, want: g.want, note: g.note, cycle }); }
+  // 라켓 손님에게만 보이는 이벤트
+  run(ago(3), 'notice.save', { title: '라켓 손님 감사 이벤트', body: '스트링 작업을 맡기시는 모든 분께 오버그립을 하나씩 드립니다.\n이달 말까지 센터에서 받아 가세요.', to: 'out' });
+  // 지금 맡고 있는 것: 할 작업 셋, 찾아갈 것 하나. 돈을 못 받은 판매 하나
+  const job = (d, who, f, s, tm, tc, x) => run(ago(d), 'shop.save', { kind: 'string', who, date: ago(d), item: FRAMES[f], weight: WEIGHT[f], main: STRINGS[s][0], tm, tc, price: STRINGS[s][1], method: 'none', ...x });
+  run(ago(1), 'shop.save', { kind: 'tune', who: guests[5].who, date: ago(1), item: FRAMES[7], tune: '12시 납 2g', tw: 307, price: 15000, due: addDays(today, 3), status: 'todo', method: 'none' });
   job(1, m(12), 4, 1, 52, 50, { due: addDays(today, 1), status: 'todo', memo: '이번 주 시합 전에 필요하다고 함' }); job(0, m(18), 5, 4, 46, 45, { due: addDays(today, 2), status: 'todo', memo: '팔이 편하게 부드러운 줄로' }); job(2, guests[1].who, 2, 2, 49, 48, { status: 'done' }); job(6, m(6), 7, 3, 47, 45, { status: 'out' });
 }
 
@@ -1552,12 +1616,13 @@ return { demoState };
 })();
 
 const $alerts = (() => {
-const { DOW, RENT, cfg, spanOf, schedule, blocks, slotBlocks, lessonId, memberInfo, todos, stringText, tension, addDays, addMin, dow } = $core;
+const { DOW, RENT, cfg, spanOf, schedule, blocks, slotBlocks, lessonId, memberInfo, todos, stringText, jobText, shopTodos, gearInfo, audience, canEnter, isPupil, whoName, addDays, addMin, dow } = $core;
 // 알림 규칙: 누구에게, 언제, 어떤 문구로 알릴지 정함. 서버와 체험판이 함께 쓰고, 실제로 보내는 일은 하지 않음
 
 /** [종류, 이름, 설명]. 받는 사람이 종류마다 끌 수 있음 */
 const KINDS = {
-  member: [['notice', '공지사항', '새 공지가 올라오면'], ['lesson', '수업 미리 알림', '전날 저녁 8시와 수업 1시간 전'], ['change', '수업 변경', '수업이 잡히거나, 시간이 바뀌거나, 취소되면. 결석 신청의 결과'], ['pass', '수강권과 보강 기한', '등록되거나 얼마 남지 않으면'], ['grow', '성장 기록', '새 평가와 승급'], ['gear', '라켓·스트링', '맡긴 라켓의 작업이 끝나면']],
+  member: [['notice', '공지사항', '새 공지가 올라오면'], ['lesson', '수업 미리 알림', '전날 저녁 8시와 수업 1시간 전'], ['change', '수업 변경', '수업이 잡히거나, 시간이 바뀌거나, 취소되면. 결석 신청의 결과'], ['pass', '수강권과 보강 기한', '등록되거나 얼마 남지 않으면'], ['grow', '성장 기록', '새 평가와 승급'], ['gear', '라켓·스트링', '맡긴 라켓의 작업이 끝나거나, 스트링을 바꿀 때가 되면']],
+  guest: [['notice', '공지와 이벤트', '새 공지나 이벤트가 올라오면'], ['gear', '라켓·스트링', '맡긴 라켓의 작업이 끝나거나, 스트링을 바꿀 때가 되면']],
   admin: [['request', '결석 신청', '회원이 신청하거나 취소하면'], ['daily', '아침 요약', '매일 아침 8시에 오늘 수업과 챙길 일']],
 };
 const day = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일 (${DOW[dow(d)]})`, cut = (s, n) => (s = s.replace(/\s+/g, ' ').trim()).length > n ? s.slice(0, n - 1) + '…' : s;
@@ -1574,7 +1639,7 @@ const alertsFor = (S, type, changes, now) => {
   if (type === 'notice.save' || type === 'closure.add') {
     // 고친 글은 '다시 알리기'를 골랐을 때만
     for (const { after: n } of of('notices', c => c.after && c.before?.createdAt !== c.after.createdAt)) if (!n.until || n.until >= now.today)
-      for (const m of Object.values(S.members)) if (m.status !== 'left') say(m.id, 'notice', '#news', n.title, cut(n.body, 140));
+      for (const p of audience(S, n)) say(p.id, 'notice', '#news', n.title, cut(n.body, 140));
   } else if (type === 'lesson.add') {
     const l = one(of('lessons', c => c.after).map(c => c.after)); if (l && later(l)) say(l.memberId, 'change', '#home', `${what(l)}이 잡혔습니다`, at(S, l));
   } else if (type === 'lesson.cancel') {
@@ -1604,7 +1669,9 @@ const alertsFor = (S, type, changes, now) => {
   } else if (type === 'progress.level') {
     for (const { before: b, after: m } of of('members', c => c.before && c.after)) if (m.level > b.level) say(m.id, 'grow', '#grow', `Lv.${m.level} 승급을 축하합니다`, `${S.curriculum.main.levels[m.level - 1].name} 과정을 시작합니다.`);
   } else if (type === 'shop.status' || type === 'shop.save') {
-    for (const { after: r } of of('shop', c => c.after?.status === 'done' && c.before?.status !== 'done')) if (S.members[r.memberId]) say(r.memberId, 'gear', '#home', '스트링 작업이 끝났습니다', `${r.item} · ${stringText(r)}, ${tension(r)}파운드. 편하실 때 찾아가세요.`);
+    for (const { after: r } of of('shop', c => c.after?.status === 'done' && c.before?.status !== 'done')) if (canEnter(S, r.who)) say(r.who, 'gear', '#gear', `${r.main ? '스트링 작업' : '라켓 튜닝'}이 끝났습니다`, `${r.item} · ${jobText(r)}. 편하실 때 찾아가세요.`);
+  } else if (type === 'gear.tell') {
+    for (const { after: g } of of('gear', c => c.after?.told)) say(g.id, 'gear', '#gear', `${cfg(S).centerName} 라켓 안내`, cut(g.told.msg, 240));
   } else if (type === 'request.add' || type === 'request.cancel') {
     const add = type === 'request.add', r = ask(of('requests', c => add ? c.after : c.before && !c.after).map(c => c.after || c.before));
     if (r) say('admin', 'request', '#today', `${S.members[r.memberId]?.name} 회원 결석 신청${add ? '' : ' 취소'}`, at(S, r) + (add && r.reason ? ` · ${r.reason}` : ''));
@@ -1615,7 +1682,7 @@ const alertsFor = (S, type, changes, now) => {
 const lessonAlert = (S, l, title) => ({ to: l.memberId, kind: 'lesson', url: '#home', title, body: at(S, l) });
 const daily = (S, now) => {
   const ls = blocks(S, schedule(S, now.today)).filter(l => l.status === 'scheduled'), t = todos(S, now);
-  const todo = [['결석 신청', t.requests, '건'], ['출석 확인', t.late, '건'], ['재등록', t.renew, '명'], ['미납', [...t.due, ...t.shopDue, ...t.rentDue], '건'], ['보강 잡기', t.makeup, '건'], ['스트링 작업', t.strings, '건']].filter(([, a]) => a.length).map(([k, a, u]) => `${k} ${a.length}${u}`).join(', ');
+  const todo = [['결석 신청', t.requests, '건'], ['출석 확인', t.late, '건'], ['재등록', t.renew, '명'], ['미납', [...t.due, ...t.shopDue, ...t.rentDue], '건'], ['보강 잡기', t.makeup, '건'], ['라켓 작업', t.strings, '건']].filter(([, a]) => a.length).map(([k, a, u]) => `${k} ${a.length}${u}`).join(', ');
   if (!ls.length && !t.requests.length && !t.late.length) return null;
   return { to: 'admin', kind: 'daily', url: '#today', title: ls.length ? `오늘 수업 ${ls.length}건, 첫 수업 ${ls[0].time}` : '오늘은 수업이 없습니다', body: todo ? `챙길 일: ${todo}` : '' };
 };
@@ -1634,11 +1701,14 @@ const dueAlerts = (S, now) => {
     else for (const p of i.passes) if (p.state === 'active' && p.free > 0 && p.pass.end === week) say(`end:${p.pass.id}:${week}`, '수강권 기한이 일주일 남았습니다', `${day(week)}까지 ${p.free}회를 쓸 수 있습니다.`);
     for (const l of i.pending) if (l.deadline === week) say(`mk:${l.id}:${week}`, '보강 기한이 일주일 남았습니다', `${day(l.date)} 결석의 보강을 ${day(week)}까지 받을 수 있습니다.`);
   }
+  // 스트링을 맨 지 정해 둔 날이 지난 손님에게 한 번. 새로 매면 다시 셈
+  if (hit('10:00')) for (const [g, r] of shopTodos(S, now.today).old) if (canEnter(S, g.id)) put(`string:${g.id}:${r.id}:${r.at}`, { to: g.id, kind: 'gear', url: '#gear', title: '스트링을 바꿀 때가 되었습니다', body: `${r.name} · ${stringText(r)}. 맨 지 ${r.days}일이 지나 탄력이 떨어졌을 수 있습니다.` });
   return out;
 };
 /** 시험 알림: 실제로 받게 될 모양으로 */
 const sampleAlert = (S, who, now) => {
   if (who === 'admin') return daily(S, now) || { to: who, kind: 'daily', url: '#today', title: '알림이 켜졌습니다', body: '결석 신청과 아침 요약을 이렇게 알려 드립니다.' };
+  if (!isPupil(S, who)) { const r = gearInfo(S, who, now.today).rackets[0]; return { to: who, kind: 'gear', url: '#gear', title: '알림이 켜졌습니다', body: r?.main ? `${r.name}의 스트링을 바꿀 때가 되면 이렇게 알려 드립니다.` : `${whoName(S, who)}님, 라켓 작업과 이벤트를 이렇게 알려 드립니다.` }; }
   const l = memberInfo(S, S.members[who], now).next; return l ? lessonAlert(S, l, l.date === now.today ? `오늘 ${l.time} 수업이 있습니다` : `다음 수업은 ${day(l.date)}입니다`) : { to: who, kind: 'notice', url: '#news', title: '알림이 켜졌습니다', body: '공지와 수업을 이렇게 알려 드립니다.' };
 };
 
@@ -1652,13 +1722,13 @@ const { alertsFor, sampleAlert } = $alerts;
 // 체험판 저장소. 처음에는 예시 데이터(이 브라우저에만 저장), [실제 운영 시작]을 누르면 claude.ai 비공개 저장소를 씁니다.
 // 원장님께 보내는 체험판은 예시로만 움직이고 저장소를 쓰지 않음 (빌드할 때 true로 바뀜)
 const SHARE = true;
-const KEY = SHARE ? 'tennis-share-5' : 'tennis-trial-5', local = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장 불가 환경 */ } } };
+const KEY = SHARE ? 'tennis-share-6' : 'tennis-trial-6', local = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 저장 불가 환경 */ } } };
 const ROOT = 'app/live/', keyOf = (c, r) => c === 'lessons' ? `${r.memberId}-${r.date.slice(0, 7)}` : c === 'tx' || c === 'shop' || c === 'rents' ? r.date.slice(0, 7) : c === 'reads' ? r.noticeId : r.id;
-try { for (const k of ['tennis-share-1', 'tennis-trial-1', 'tennis-share-2', 'tennis-trial-2', 'tennis-share-3', 'tennis-trial-3', 'tennis-share-4', 'tennis-trial-4']) localStorage.removeItem(k); } catch { /* 저장 불가 환경 */ } // 예전 예시 데이터
+try { for (const k of ['tennis-share-1', 'tennis-trial-1', 'tennis-share-2', 'tennis-trial-2', 'tennis-share-3', 'tennis-trial-3', 'tennis-share-4', 'tennis-trial-4', 'tennis-share-5', 'tennis-trial-5']) localStorage.removeItem(k); } catch { /* 저장 불가 환경 */ } // 예전 예시 데이터
 const undo = new Map();
 let db, unsub = [], queue = Promise.resolve(), pending = 0; const snaps = {};
 const store = {
-  kind: 'trial', share: SHARE, mode: 'demo', S: null, pins: new Set(), changed() {}, failed() {}, alerted() {}, canLive: false, ready: true,
+  kind: 'trial', share: SHARE, mode: 'demo', S: null, pins: new Set(), alarms: new Set(), changed() {}, failed() {}, alerted() {}, canLive: false, ready: true,
   async init() {
     store.demo(); if (!SHARE) (async () => {
       db = await window.claude?.use?.('db'); if (!db) return;
@@ -1731,7 +1801,7 @@ return { store };
 })();
 
 const $app = (() => {
-const { DOW, OUT_CATS, IN_CATS, METHODS, addDays, addMonths, addMin, dow, diffDays, daysIn, seoulNow, digits, cfg, lessonsOf, passesOf, txOf, lessonId, makeupOf, makeupState, passInfo, schedule, evalsOf, levelOf, levelStatus, debutDate, memberInfo, todos, monthMoney, viewFor, parseSheet, reportText, practice, suggest, clash, monthStats, REASONS, noticesOf, isRead, noticeText, blocks, slotBlocks, couponMin, spanOf, unpaid, dayTimes, moveErr, courtOf, busyText, slotClash, rentErr, RENT, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, SHOP, STYLES, WANTS, GRIPS, shopOf, soldTx, owes, whoName, stringText, tension, gearInfo, shopTodos, monthShop } = $core;
+const { DOW, OUT_CATS, IN_CATS, METHODS, addDays, addMonths, addMin, dow, diffDays, daysIn, seoulNow, digits, cfg, lessonsOf, passesOf, txOf, lessonId, makeupOf, makeupState, passInfo, schedule, evalsOf, levelOf, levelStatus, debutDate, memberInfo, todos, monthMoney, viewFor, parseSheet, reportText, practice, suggest, clash, monthStats, REASONS, noticesOf, isRead, noticeText, blocks, slotBlocks, couponMin, spanOf, unpaid, dayTimes, moveErr, courtOf, busyText, slotClash, rentErr, RENT, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, SHOP, STYLES, WANTS, GRIPS, shopOf, soldTx, owes, whoName, stringText, tension, gearInfo, shopTodos, monthShop, isPupil, sideOf, SIDES, WORKS, people, audience, canEnter, jobText } = $core;
 const { SKILLS, STAGES, PROGRAMS, COLORS, DEBUT, CUES } = $curriculum;
 const { store } = $store;
 const { backupFile, readBackup, MIME } = $xlsx;
@@ -1748,7 +1818,7 @@ const md = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일`, mdw = d => `${md(d)} (
 const kym = ym => `${ym.slice(0, 4)}년 ${+ym.slice(5)}월`;
 const at = () => seoulNow();
 
-let session = {}, S, ui = { date: at().today, ym: at().today.slice(0, 7), q: '', filter: 'all', tab: 'sum', lv: 1, coach: '', mk: '', shop: 'job', gq: '', rt: 'list', preview: null, cal: at().today.slice(0, 7) }, today = at().today;
+let session = {}, S, ui = { date: at().today, ym: at().today.slice(0, 7), q: '', filter: 'all', tab: 'sum', lv: 1, coach: '', mk: '', shop: 'job', side: 'all', gq: '', rt: 'list', preview: null, cal: at().today.slice(0, 7) }, today = at().today;
 /** 휴대폰 화면 크기: 작게(기본)는 한 화면에 더 많이, 크게는 글자와 단추를 크게 */
 const setSize = v => { ui.size = document.documentElement.dataset.size = v; try { localStorage.setItem('size', v); } catch { /* 저장 불가 */ } };
 document.documentElement.dataset.size = ui.size = (() => { try { return localStorage.getItem('size') === 'l' ? 'l' : 's'; } catch { return 's'; } })();
@@ -1871,7 +1941,7 @@ const todoSecs = () => {
     ['clock', '출결 미확인', t.late.filter(l => l.date !== today), l => li(S.members[l.memberId], `${mdw(l.date)} ${l.time}${what(l) && ' · ' + what(l)}`, h`<button class="btn sm" data-a="date" data-v="${l.date}">확인</button>`)],
     ['renew', '재등록 안내', t.renew, ([m, i]) => li(m, (i.regular ? `남은 ${i.regular}회` : i.uncharged ? `회차 없이 수업 ${i.uncharged}회` : '남은 회차 없음') + sent(m, 'renew'), h`${tell(m, 'renew')}<button class="btn sm" data-a="open" data-dlg="pass" data-m="${m.id}">등록</button>`)],
     ['money', '미납', [...t.due, ...t.shopDue, ...t.rentDue], x => RENT[x.kind] ? h`<li><span><button class="nm" data-a="open" data-dlg="rentTap" data-id="${x.id}">${rentName(S, x)}</button><small>${md(x.date)} ${RENT[x.kind]} ${won(x.price)}</small></span><span class="row nowrap"><button class="btn sm" data-a="open" data-dlg="rentTap" data-id="${x.id}">수납</button></span></li>` : x.id ? sli(x, `${SHOP[x.kind]} ${won(owes(S, x))}`, h`<button class="btn sm" data-a="open" data-dlg="shopPay" data-id="${x.id}">수납</button>`) : (([m, i]) => li(m, won(i.due) + sent(m, 'due'), h`${tell(m, 'due')}<button class="btn sm" data-a="open" data-dlg="pay" data-id="${i.passes.find(p => p.due).pass.id}">수납</button>`))(x)],
-    ['shop', '스트링 작업', t.strings, r => sli(r, `${stringText(r)} ${tension(r)}${r.due ? ` · ${r.due < today ? '기한 지남' : md(r.due) + '까지'}` : ''}`, h`<button class="btn sm" data-a="strung" data-id="${r.id}">작업 끝</button>`), 'shop'],
+    ['shop', '라켓 작업', t.strings, r => sli(r, `${jobText(r)}${r.due ? ` · ${r.due < today ? '기한 지남' : md(r.due) + '까지'}` : ''}`, h`<button class="btn sm" data-a="strung" data-id="${r.id}">작업 끝</button>`), 'shop'],
     ['makeup', '보강 대기', t.makeup, ([m, l]) => li(m, `${md(l.date)} 결석${long(l) && ' ' + long(l)} · ${l.deadline < today ? '기한 지남' : md(l.deadline) + '까지'}`, h`<button class="btn sm" data-a="open" data-dlg="add" data-m="${m.id}" data-for="${l.id}">보강 잡기</button>`), 'makeup'],
     ['up', '승급 검토', t.promote, ([m]) => li(m, `Lv.${m.level} 목표 달성`, h`<button class="btn sm" data-a="open" data-dlg="promote" data-m="${m.id}">승급</button>`)],
     ['check', '이번 주 평가', t.evals, ([m, i]) => li(m, i.evalDue ? (i.evalLeft < 0 ? `평가일 ${-i.evalLeft}일 지남` : `${md(i.evalDue)} 예정`) : '첫 레벨 진단', h`<button class="btn sm" data-a="open" data-dlg="eval" data-m="${m.id}">평가</button>`), 'levels'],
@@ -2084,141 +2154,176 @@ V.money = () => {
   <section><div class="row sp"><h2>내역 ${c.list.length}건</h2><div class="row"><button class="btn sm" data-a="fixed">지난달 고정비 불러오기</button><button class="btn sm" data-a="csv">엑셀 파일로 저장</button></div></div><div class="list">${c.list.slice(0, ui.txAll ? undefined : 8).map(t => h`<div class="item led"><span class="n">${+t.date.slice(5, 7)}/${+t.date.slice(8)}</span><span>${t.memberId ? h`<button class="nm" data-a="go" data-to="m-${t.memberId}">${name(t.memberId)}</button> ` : ''}${t.memo || t.category} <span class="small mute bk">${t.category} · ${t.method}${t.fixed ? ' · 매달 고정' : ''}</span></span><span class="row nowrap"><b class="amt ${t.type === 'out' ? '' : 'blue'}">${t.type === 'out' ? '-' : t.amount < 0 ? '' : '+'}${won(t.amount)}</b>${t.passId ? '' : t.rentId ? h`<button class="btn sm" data-a="open" data-dlg="rent" data-id="${t.rentId}">수정</button>` : t.shopId ? h`<button class="btn sm" data-a="open" data-dlg="${S.shop[t.shopId]?.kind === 'string' ? 'string' : 'sale'}" data-id="${t.shopId}">수정</button>` : h`<button class="btn sm" data-a="open" data-dlg="tx" data-id="${t.id}">수정</button>`}</span></div>`)}${c.list.length ? '' : h`<p class="empty">이 달에는 내역이 없습니다.</p>`}</div>${c.list.length > 8 ? h`<button class="btn sm wide" data-a="txAll">${ui.txAll ? '접기' : `${c.list.length}건 모두 보기`}</button>` : ''}</section></div>`;
 };
 
-// ── 원장: 라켓·스트링 ── 손님은 회원이거나, 스트링이나 라켓만 맡기고 사는 비회원
+// ── 원장: 라켓·스트링 ── 손님은 레슨생이거나, 라켓만 맡기고 사는 비레슨생
 const FRAMES = ['윌슨 블레이드 98', '윌슨 클래시 100', '윌슨 울트라 100', '바볼랏 퓨어 드라이브', '바볼랏 퓨어 에어로', '바볼랏 퓨어 스트라이크', '헤드 스피드 MP', '헤드 래디컬 MP', '헤드 붐 MP', '요넥스 이존 100', '요넥스 이존 98', '요넥스 브이코어 98', '테크니화이버 T파이트 300', '던롭 CX 200'];
 const GUTS = ['룩실론 알루파워 1.25', '바볼랏 RPM 블라스트 1.25', '솔린코 하이퍼G 1.25', '요넥스 폴리투어 프로 1.25', '테크니화이버 X-One 1.30', '윌슨 NXT 1.30', '바볼랏 터치 VS 1.30'];
 /** 많이 쓴 순서로 정리한 이름과 횟수 */
 const tally = list => { const m = new Map(); for (const v of list) if (v) m.set(v, (m.get(v) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
-const usedGuts = (from = '') => tally(Object.values(S.shop).filter(r => r.kind === 'string' && r.date >= from).flatMap(r => [r.main, r.cross]));
+const usedGuts = (from = '', side = 'all') => tally(Object.values(S.shop).filter(r => r.kind === 'string' && r.date >= from && (side === 'all' || sideOf(r) === side)).flatMap(r => [r.main, r.cross]));
 const dlist = (id, used, more) => h`<datalist id="${id}">${[...new Set([...used, ...more])].map(v => h`<option value="${v}"></option>`)}</datalist>`;
 const since = n => n < 1 ? '오늘' : n < 60 ? `${n}일 전` : `${Math.round(n / 30)}개월 전`;
-const guest = w => w && !S.members[w] ? h`<span class="tag">비회원</span>` : '';
+const sideTag = s => s === 'in' ? h`<span class="tag a">레슨생</span>` : s === 'out' ? h`<span class="tag">비레슨생</span>` : '';
+/** 손님이 지금 레슨생인지 */
+const nowTag = w => w ? sideTag(isPupil(S, w) ? 'in' : 'out') : '';
+/** 전체, 레슨생, 비레슨생으로 나눠 보기. n은 각각의 수 */
+const sideSeg = n => h`<div class="seg sds" role="group" aria-label="레슨생과 비레슨생 나눠 보기">${[['all', '전체'], ['in', '레슨생'], ['out', '비레슨생']].map(([k, x]) => h`<button data-a="side" data-v="${k}" aria-pressed="${String(ui.side === k)}">${k === 'all' ? '' : h`<i class="sq ${k}"></i>`}${x} <span class="n">${n[k]}</span></button>`)}</div>`;
 const whoBtn = w => w ? h`<button class="nm" data-a="go" data-to="g-${w}">${whoName(S, w)}</button>` : h`<span>이름 없이 판매</span>`;
-const pull = s => h`<span class="tn n">${tension(s)}<small>파운드</small></span>`;
+const pull = s => s.tm ? h`<span class="tn n">${tension(s)}<small>파운드</small></span>` : h`<span class="tn n">${s.tw || '튜닝'}${s.tw ? h`<small>그램</small>` : ''}</span>`;
+/** 튜닝 내용과 튜닝한 뒤의 무게 */
+const tuneLine = r => r.tune ? h`<span class="tnl"><span class="tag c">튜닝</span> ${r.tune}${r.tw ? h` <span class="mute">${r.weight && r.weight !== r.tw ? `${r.weight}g → ` : ''}${r.tw}g</span>` : ''}</span>` : '';
+const spec = r => [r.weight && `${r.weight}g`, r.grip && `그립 ${r.grip}`].filter(Boolean).join(' · ');
 const dueTag = r => r.due ? h`<span class="tag ${r.due <= today ? 'b' : 'c'}">${r.due < today ? `${md(r.due)} 지남` : r.due === today ? '오늘까지' : `${mdw(r.due)}까지`}</span>` : '';
-const jobRow = r => h`<div class="item jbr">${pull(r)}<span><span class="row">${whoBtn(r.who)}${guest(r.who)}${r.status === 'todo' ? dueTag(r) : ''}</span><b class="gt">${stringText(r)}</b><span class="small mute">${[r.item, r.memo].filter(Boolean).join(' · ')}</span></span><span class="row acts"><button class="btn sm" data-a="open" data-dlg="string" data-id="${r.id}">고치기</button>${r.status === 'todo' ? h`<button class="btn sm pri" data-a="strung" data-id="${r.id}">작업 끝</button>` : h`<button class="btn sm" data-a="open" data-dlg="shopTell" data-id="${r.id}">안내</button><button class="btn sm pri" data-a="handed" data-id="${r.id}">찾아감</button>`}</span></div>`;
-const saleWhat = r => r.kind === 'string' ? h`<b>${stringText(r)}</b> ${tension(r)}<br><span class="small mute">스트링 작업 · ${r.item}</span>` : h`<b>${r.item}</b><br><span class="small mute">${SHOP[r.kind]}${r.grip ? ` · 그립 ${r.grip}` : ''}</span>`;
+const jobRow = r => h`<div class="item jbr">${pull(r)}<span><span class="row">${whoBtn(r.who)}${nowTag(r.who)}${r.status === 'todo' ? dueTag(r) : ''}</span>${r.main ? h`<b class="gt">${stringText(r)}</b>` : ''}${tuneLine(r)}<span class="small mute dbk">${[r.item, r.memo].filter(Boolean).join(' · ')}</span></span><span class="row acts"><button class="btn sm" data-a="open" data-dlg="string" data-id="${r.id}">고치기</button>${r.status === 'todo' ? h`<button class="btn sm pri" data-a="strung" data-id="${r.id}">작업 끝</button>` : h`<button class="btn sm" data-a="open" data-dlg="shopTell" data-id="${r.id}">안내</button><button class="btn sm pri" data-a="handed" data-id="${r.id}">찾아감</button>`}</span></div>`;
+const saleWhat = r => r.kind === 'string' ? h`<b>${stringText(r)}</b> ${tension(r)}<br><span class="small mute">${SHOP.string} · ${r.item}${r.tune ? ` · 튜닝 ${r.tune}` : ''}</span>` : r.kind === 'tune' ? h`<b>${r.tune}</b>${r.tw ? ` ${r.tw}g` : ''}<br><span class="small mute">${SHOP.tune} · ${r.item}</span>` : h`<b>${r.item}</b><br><span class="small mute">${[SHOP[r.kind], spec(r)].filter(Boolean).join(' · ')}</span>`;
 const ST = { todo: '할 작업', done: '찾아갈 것' };
-/** 작업·판매 한 줄. who가 있으면 손님 이름도 */
-const saleRow = (r, named) => h`<button class="item slr" data-a="open" data-dlg="${r.kind === 'string' ? 'string' : 'sale'}" data-id="${r.id}"><span class="n">${+r.date.slice(5, 7)}/${+r.date.slice(8)}</span><span>${named ? h`<span class="row">${whoName(S, r.who) || '이름 없이 판매'}${guest(r.who)}</span>` : ''}${saleWhat(r)}</span><span class="r"><b class="amt">${won(r.price)}</b>${ST[r.status] ? h`<span class="tag c">${ST[r.status]}</span>` : owes(S, r) ? h`<span class="tag b">미납</span>` : h`<span class="small mute">${soldTx(S, r.id)?.method || ''}</span>`}</span></button>`;
-const customers = () => Object.values(S.gear).filter(g => !g.memberId || (S.members[g.id] && S.members[g.id].status !== 'left')).sort((a, b) => whoName(S, a.id).localeCompare(whoName(S, b.id)));
+/** 작업·판매 한 줄. named면 손님 이름도, me면 손님이 자기 화면에서 보는 줄 */
+const saleRow = (r, named, me) => { const body = h`<span class="n">${+r.date.slice(5, 7)}/${+r.date.slice(8)}</span><span>${named ? h`<span class="row">${whoName(S, r.who) || '이름 없이 판매'}${sideTag(sideOf(r))}</span>` : ''}${saleWhat(r)}</span><span class="r"><b class="amt">${won(r.price)}</b>${me ? h`<span class="small mute">${owes(S, r) ? '결제 전' : '결제함'}</span>` : ST[r.status] ? h`<span class="tag c">${ST[r.status]}</span>` : owes(S, r) ? h`<span class="tag b">미납</span>` : h`<span class="small mute">${soldTx(S, r.id)?.method || ''}</span>`}</span>`; return me ? h`<div class="item slr">${body}</div>` : h`<button class="item slr" data-a="open" data-dlg="${WORKS.includes(r.kind) ? 'string' : 'sale'}" data-id="${r.id}">${body}</button>`; };
+const customers = () => Object.values(S.gear).sort((a, b) => whoName(S, a.id).localeCompare(whoName(S, b.id)));
+const inSide = w => ui.side === 'all' || isPupil(S, w) === (ui.side === 'in');
 const gearRows = () => {
-  const q = ui.gq.trim().replace(/\s/g, '').toLowerCase(), qd = digits(q), all = customers().map(g => [g, gearInfo(S, g.id, today)]), hit = v => (v || '').replace(/\s/g, '').toLowerCase().includes(q);
-  const list = all.filter(([g, i]) => !q || hit(whoName(S, g.id)) || hit(g.style) || i.rackets.some(r => hit(r.name) || hit(r.main) || hit(r.cross)) || (qd.length > 2 && digits(S.members[g.id]?.phone || g.phone).includes(qd)));
-  const rest = q ? [] : Object.values(S.members).filter(m => m.status === 'active' && !S.gear[m.id]).sort((a, b) => a.name.localeCompare(b.name));
-  return h`<div class="list" style="margin:0">${list.map(([g, i]) => { const r = i.rackets[0]; return h`<button class="item grr" data-a="go" data-to="g-${g.id}"><span class="w"><b>${whoName(S, g.id)}</b> ${guest(g.id)}<span class="small mute">${g.style}</span></span><span class="q">${r ? h`<b>${r.name}</b>${i.rackets.length > 1 ? h` <span class="small mute">외 ${i.rackets.length - 1}자루</span>` : ''}<br><span class="small mute">${stringText(r) || '스트링 기록 없음'}</span>` : h`<span class="mute">적어 둔 라켓 없음</span>`}</span><span class="r">${r?.tm ? h`<span class="n">${tension(r)}</span><span class="small ${r.old ? 'clay' : 'mute'}">${since(r.days)}</span>` : ''}</span>${ic('next', 's')}</button>`; })}${list.length ? '' : h`<p class="empty">${q ? '찾는 손님이 없습니다.' : '아직 적어 둔 장비가 없습니다. 스트링 작업을 추가하면 라켓과 텐션이 저절로 남습니다.'}</p>`}</div>${rest.length ? h`<details data-k="nogear"><summary>아직 장비를 적지 않은 회원 <span class="mute">${rest.length}명</span></summary><div class="in seg">${rest.map(m => h`<button data-a="go" data-to="g-${m.id}">${m.name}</button>`)}</div></details>` : ''}`;
+  const q = ui.gq.trim().replace(/\s/g, '').toLowerCase(), qd = digits(q), all = customers().filter(g => inSide(g.id)).map(g => [g, gearInfo(S, g.id, today)]), hit = v => (v || '').replace(/\s/g, '').toLowerCase().includes(q);
+  const list = all.filter(([g, i]) => !q || hit(whoName(S, g.id)) || hit(g.style) || i.rackets.some(r => hit(r.name) || hit(r.main) || hit(r.cross) || hit(r.tune)) || (qd.length > 2 && digits(S.members[g.id]?.phone || g.phone).includes(qd)));
+  const rest = q || ui.side === 'out' ? [] : Object.values(S.members).filter(m => m.status === 'active' && !S.gear[m.id]).sort((a, b) => a.name.localeCompare(b.name));
+  return h`<div class="list" style="margin:0">${list.map(([g, i]) => { const r = i.rackets[0]; return h`<button class="item grr" data-a="go" data-to="g-${g.id}"><span class="w"><b>${whoName(S, g.id)}</b> ${ui.side === 'all' ? nowTag(g.id) : ''}<span class="small mute">${g.style}</span></span><span class="q">${r ? h`<b>${r.name}</b> <span class="small mute">${[r.weight && `${r.weight}g`, i.rackets.length > 1 && `외 ${i.rackets.length - 1}자루`].filter(Boolean).join(' · ')}</span><br><span class="small mute">${stringText(r) || '스트링 기록 없음'}${r.tune ? ` · 튜닝 ${r.tune}` : ''}</span>` : h`<span class="mute">적어 둔 라켓 없음</span>`}</span><span class="r">${r?.tm ? h`<span class="n">${tension(r)}</span><span class="small ${r.old ? 'clay' : 'mute'}">${since(r.days)}</span>` : ''}</span>${ic('next', 's')}</button>`; })}${list.length ? '' : h`<p class="empty">${q ? '찾는 손님이 없습니다.' : '아직 적어 둔 손님이 없습니다. 작업을 추가하면 라켓과 텐션이 저절로 남습니다.'}</p>`}</div>${rest.length ? h`<details data-k="nogear"><summary>아직 장비를 적지 않은 회원 <span class="mute">${rest.length}명</span></summary><div class="in seg">${rest.map(m => h`<button data-a="go" data-to="g-${m.id}">${m.name}</button>`)}</div></details>` : ''}`;
 };
 const SHOPT = {
   job: () => {
     const t = shopTodos(S, today), due = t.due;
     return h`<section class="half"><div><h2>할 작업 <span class="mute">${t.todo.length || ''}</span></h2><div class="list">${t.todo.map(jobRow)}${t.todo.length ? '' : h`<p class="empty">맡은 작업이 없습니다.</p>`}</div></div><div><h2>찾아갈 라켓 <span class="mute">${t.done.length || ''}</span></h2><div class="list">${t.done.map(jobRow)}${t.done.length ? '' : h`<p class="empty">작업을 끝내면 여기로 옮겨집니다.</p>`}</div></div></section>
     ${due.length ? h`<section><h2>받을 돈 <span class="clay">${won(due.reduce((a, r) => a + owes(S, r), 0))}</span></h2><div class="list">${due.map(r => h`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><span>${whoBtn(r.who)} <span class="small mute">${mdw(r.date)} ${SHOP[r.kind]}</span></span><span class="row nowrap"><b class="amt">${won(owes(S, r))}</b><button class="btn sm pri" data-a="open" data-dlg="shopPay" data-id="${r.id}">수납</button></span></div>`)}</div></section>` : ''}
-    ${t.old.length ? h`<section><h2>스트링을 바꿀 때가 된 손님 <span class="mute">${t.old.length}</span></h2><p class="mute small">스트링을 맨 지 ${cfg(S).stringDays || 90}일이 지났습니다. 기준은 설정에서 바꿀 수 있습니다.</p><div class="list">${t.old.map(([g, r]) => h`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><span>${whoBtn(g.id)} ${guest(g.id)}<br><span class="small mute">${r.name} · ${stringText(r)} · ${since(r.days)}</span></span><span class="row nowrap"><button class="btn sm" data-a="open" data-dlg="shopTell" data-who="${g.id}">안내</button><button class="btn sm" data-a="open" data-dlg="string" data-who="${g.id}">작업</button></span></div>`)}</div></section>` : ''}`;
+    ${t.old.length ? h`<section><h2>스트링을 바꿀 때가 된 손님 <span class="mute">${t.old.length}</span></h2><p class="mute small">스트링을 맨 지 ${cfg(S).stringDays || 90}일이 지났거나, 손님마다 정한 교체 주기가 지났습니다. 앱 알림을 켠 손님에게는 저절로 한 번 알려 줍니다.</p><div class="list">${t.old.map(([g, r]) => h`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><span>${whoBtn(g.id)} ${nowTag(g.id)}<br><span class="small mute">${r.name} · ${stringText(r)} · ${since(r.days)}${g.told ? ` · ${md(g.told.date)} 알림 보냄` : ''}</span></span><span class="row nowrap"><button class="btn sm" data-a="open" data-dlg="shopTell" data-who="${g.id}">안내</button><button class="btn sm" data-a="open" data-dlg="string" data-who="${g.id}">작업</button></span></div>`)}</div></section>` : ''}`;
   },
-  gear: () => h`<div class="find">${ic('find')}<input type="search" id="gq" placeholder="이름, 라켓, 스트링으로 찾기" aria-label="손님 찾기" value="${ui.gq}"></div><section id="grows">${gearRows()}</section>`,
+  gear: () => h`${sideSeg((a => ({ all: a.length, in: a.filter(g => isPupil(S, g.id)).length, out: a.filter(g => !isPupil(S, g.id)).length }))(customers()))}<div class="find">${ic('find')}<input type="search" id="gq" placeholder="이름, 라켓, 스트링, 튜닝으로 찾기" aria-label="손님 찾기" value="${ui.gq}"></div><section id="grows">${gearRows()}</section>`,
   sale: () => {
-    const ym = ui.ym, c = monthShop(S, ym), ms = [-5, -4, -3, -2, -1, 0].map(k => monthShop(S, addMonths(ym, k))), guts = usedGuts(addMonths(today.slice(0, 7), -5) + '-01').slice(0, 5), unit = { string: '건', racket: '자루', goods: '건' };
-    return h`${saleHead(c, ms[4], Object.keys(SHOP).map(k => [SHOP[k], c.kinds[k].sum, c.kinds[k].n + unit[k]]))}
+    const ym = ui.ym, c = monthShop(S, ym, ui.side), ms = [-5, -4, -3, -2, -1, 0].map(k => monthShop(S, addMonths(ym, k), ui.side)), guts = usedGuts(addMonths(today.slice(0, 7), -5) + '-01', ui.side).slice(0, 5), unit = { string: '건', tune: '건', racket: '자루', goods: '건' };
+    return h`${sideSeg(sideN(c))}${saleHead(c, ms[4], Object.keys(SHOP).map(k => [SHOP[k], c.kinds[k].sum, c.kinds[k].n + unit[k]]))}
     <section class="half"><div><h2>최근 6개월</h2>${monthBars(ms, ym)}</div><div><h2 style="margin-bottom:8px">많이 쓴 스트링</h2>${guts.map(([k, v]) => h`<div class="bar gb1"><span>${k}</span><span><i style="width:${100 * v / guts[0][1]}%"></i></span><b>${v}건</b></div>`)}${guts.length ? h`<p class="small mute" style="margin-top:8px">최근 6개월. 주문할 때 참고하세요.</p>` : h`<p class="empty">작업 기록이 없습니다.</p>`}</div></section>
     <section><h2>내역 ${c.list.length}건</h2><div class="list">${c.list.slice(0, ui.txAll ? undefined : 10).map(r => saleRow(r, true))}${c.list.length ? '' : h`<p class="empty">이 달에는 기록이 없습니다.</p>`}</div>${c.list.length > 10 ? h`<button class="btn sm wide" data-a="txAll">${ui.txAll ? '접기' : `${c.list.length}건 모두 보기`}</button>` : ''}<p class="small mute" style="margin-top:12px">받은 돈은 수입·지출에 저절로 들어갑니다. 따로 적지 않아도 됩니다.</p></section>`;
   },
 };
 V.shop = () => {
   const t = shopTodos(S, today), n = { job: t.todo.length + t.done.length, gear: customers().length };
-  return h`<header class="band"><div class="hd"><h1>라켓·스트링</h1><div class="row"><button class="btn sm pri" data-a="open" data-dlg="string">${ic('plus', 's')}스트링 작업</button><button class="btn sm" data-a="open" data-dlg="sale">${ic('plus', 's')}판매</button></div></div></header><div class="page"><div class="seg" role="tablist">${[['job', '작업'], ['gear', '손님 장비'], ['sale', '매출']].map(([k, x]) => h`<button role="tab" data-a="shop" data-v="${k}" aria-pressed="${String(ui.shop === k)}" aria-selected="${String(ui.shop === k)}">${x}${n[k] ? h` <span class="n">${n[k]}</span>` : ''}</button>`)}</div>${SHOPT[ui.shop]()}</div>`;
+  return h`<header class="band"><div class="hd"><h1>라켓·스트링</h1><div class="row"><button class="btn sm pri" data-a="open" data-dlg="string">${ic('plus', 's')}작업</button><button class="btn sm" data-a="open" data-dlg="sale">${ic('plus', 's')}판매</button></div></div></header><div class="page"><div class="seg" role="tablist">${[['job', '작업'], ['gear', '손님'], ['sale', '매출']].map(([k, x]) => h`<button role="tab" data-a="shop" data-v="${k}" aria-pressed="${String(ui.shop === k)}" aria-selected="${String(ui.shop === k)}">${x}${n[k] ? h` <span class="n">${n[k]}</span>` : ''}</button>`)}</div>${SHOPT[ui.shop]()}</div>`;
 };
-/** 라켓 한 자루: 지금 걸린 스트링과 텐션 */
-const racketCard = (r, w) => h`<div class="rkb"><div class="row sp nowrap"><h3>${r.name}${r.grip ? h` <small class="mute">그립 ${r.grip}</small>` : ''}</h3>${w ? h`<button class="btn sm" data-a="open" data-dlg="racket" data-who="${w}" data-rid="${r.id}">고치기</button>` : ''}</div>${r.main ? h`<div class="row nowrap rks">${pull(r)}<span><b>${stringText(r)}</b><br><span class="small mute">${dot(r.at)} · ${since(r.days)}</span>${r.old ? h` <span class="tag b">바꿀 때</span>` : ''}</span></div>` : h`<p class="mute">스트링 기록 없음</p>`}</div>`;
+/** 스트링을 맨 지 며칠째인지와 바꾸는 주기 */
+const ageBar = (r, lim) => h`<span class="agb ${r.old ? 'over' : ''}"><i><u style="width:${Math.min(100, 100 * r.days / lim)}%"></u></i><span class="small ${r.old ? 'clay' : 'mute'}">${r.old ? `바꿀 때가 되었습니다 · ${r.days}일째` : `${r.days < 1 ? '오늘 맴' : `${r.days}일째`} · 바꿀 때까지 ${lim - r.days}일`}</span></span>`;
+/** 라켓 한 자루: 무게, 지금 걸린 스트링과 텐션, 튜닝 */
+const racketCard = (r, lim, w) => h`<div class="rkb"><div class="row sp nowrap"><h3>${r.name}${spec(r) ? h` <small class="mute">${spec(r)}</small>` : ''}</h3>${w ? h`<button class="btn sm" data-a="open" data-dlg="racket" data-who="${w}" data-rid="${r.id}">고치기</button>` : ''}</div>${r.main ? h`<div class="row nowrap rks">${pull(r)}<span><b>${stringText(r)}</b><br><span class="small mute">${dot(r.at)}에 맴</span></span></div>${ageBar(r, lim)}` : h`<p class="mute">스트링 기록 없음</p>`}${r.tune ? h`<p class="rkt">${tuneLine(r)}</p>` : ''}</div>`;
 const gearPage = w => {
   const m = S.members[w]; if (!m && !S.gear[w]) return h`<div class="page"><p class="empty">손님을 찾을 수 없습니다.</p></div>`;
   const i = gearInfo(S, w, today), g = i.gear, ph = m ? m.phone : g.phone, sum = i.jobs.reduce((a, r) => a + r.price, 0);
-  return h`<header class="band"><button class="link row" style="gap:4px;margin-bottom:10px" data-a="go" data-to="shop">${ic('prev', 's')}라켓·스트링</button><div class="hd"><div><h1>${whoName(S, w)}</h1><p>${m ? h`Lv.${m.level} ${L(m.level).name} <button class="link" data-a="go" data-to="m-${w}">레슨 기록 보기</button>` : '레슨을 받지 않는 손님'}</p></div><div class="row"><button class="btn sm pri" data-a="open" data-dlg="string" data-who="${w}">스트링 작업</button><button class="btn sm" data-a="open" data-dlg="sale" data-who="${w}">판매</button></div></div>
+  return h`<header class="band"><button class="link row" style="gap:4px;margin-bottom:10px" data-a="go" data-to="shop">${ic('prev', 's')}라켓·스트링</button><div class="hd"><div><h1>${whoName(S, w)}</h1><p>${m && m.status !== 'left' ? h`레슨생 · Lv.${m.level} ${L(m.level).name} <button class="link" data-a="go" data-to="m-${w}">레슨 기록 보기</button>` : '비레슨생 · 라켓만 맡기는 손님'}</p></div><div class="row"><button class="btn sm pri" data-a="open" data-dlg="string" data-who="${w}">작업</button><button class="btn sm" data-a="open" data-dlg="sale" data-who="${w}">판매</button><button class="btn sm" data-a="open" data-dlg="shopTell" data-who="${w}">안내</button>${m && m.status !== 'left' ? '' : h`<button class="btn sm" data-a="open" data-dlg="guest" data-who="${w}">더 보기</button>`}</div></div>
   ${m?.care ? h`<p class="notice clay row nowrap" style="margin-top:16px;white-space:normal">${ic('warn')}<b>${m.care}</b></p>` : ''}</header><div class="page">
-  <section class="half"><div><div class="row sp"><h2>라켓</h2><button class="btn sm" data-a="open" data-dlg="racket" data-who="${w}">라켓 추가</button></div>${i.rackets.map(r => racketCard(r, w))}${i.rackets.length ? '' : h`<p class="empty">적어 둔 라켓이 없습니다.</p>`}</div>
-  <div><div class="row sp"><h2>플레이 스타일</h2><button class="btn sm" data-a="open" data-dlg="gear" data-who="${w}">고치기</button></div><dl class="info"><dt>스타일</dt><dd>${g.style || '–'}</dd><dt>원하는 느낌</dt><dd>${g.want.join(', ') || '–'}</dd>${m && play(m) ? h`<dt>손</dt><dd>${play(m)}</dd>` : ''}<dt>연락처</dt><dd>${ph ? h`<a href="tel:${digits(ph)}">${ph}</a>` : '–'}</dd><dt>메모</dt><dd class="pl">${g.note || '–'}</dd></dl></div></section>
+  <section class="half"><div><div class="row sp"><h2>라켓</h2><button class="btn sm" data-a="open" data-dlg="racket" data-who="${w}">라켓 추가</button></div>${i.rackets.map(r => racketCard(r, i.lim, w))}${i.rackets.length ? '' : h`<p class="empty">적어 둔 라켓이 없습니다.</p>`}</div>
+  <div><div class="row sp"><h2>플레이 스타일</h2><button class="btn sm" data-a="open" data-dlg="gear" data-who="${w}">고치기</button></div><dl class="info"><dt>스타일</dt><dd>${g.style || '–'}</dd><dt>원하는 느낌</dt><dd>${g.want.join(', ') || '–'}</dd><dt>교체 주기</dt><dd>${i.lim}일마다${g.cycle ? '' : h` <span class="mute">(기본)</span>`}${g.told ? h`<br><span class="small mute">${mdw(g.told.date)}에 앱 알림 보냄</span>` : ''}</dd>${m && play(m) ? h`<dt>손</dt><dd>${play(m)}</dd>` : ''}<dt>연락처</dt><dd>${ph ? h`<a href="tel:${digits(ph)}">${ph}</a>` : '–'}</dd><dt>메모</dt><dd class="pl">${g.note || '–'}</dd></dl></div></section>
   <section><div class="row sp"><h2>작업과 구매 ${i.jobs.length ? `${i.jobs.length}건` : ''}</h2>${sum ? h`<b>${won(sum)}</b>` : ''}</div><div class="list">${i.jobs.map(r => saleRow(r))}${i.jobs.length ? '' : h`<p class="empty">아직 기록이 없습니다.</p>`}</div></section></div>`;
 };
-/** 손님 고르기: 회원, 비회원, 새 손님 */
-const whoSel = (v, none) => F.sel('who', '손님', [...(none ? [['', '이름 없이 판매']] : []), ['new', '새 손님 (비회원)'], ...Object.values(S.gear).filter(g => !g.memberId).sort((a, b) => a.name.localeCompare(b.name)).map(g => [g.id, `${g.name} (비회원)`]), ...Object.values(S.members).filter(m => m.status !== 'left' || m.id === v).sort((a, b) => a.name.localeCompare(b.name)).map(m => [m.id, m.name])], v);
+/** 손님 고르기: 새 손님, 비레슨생, 레슨생 */
+const whoSel = (v, none) => F.sel('who', '손님', [...(none ? [['', '이름 없이 판매']] : []), ['new', '새 손님 (비레슨생)'], ...customers().filter(g => !isPupil(S, g.id)).map(g => [g.id, `${whoName(S, g.id)} (비레슨생)`]), ...Object.values(S.members).filter(m => m.status !== 'left' || (m.id === v && !S.gear[m.id])).sort((a, b) => a.name.localeCompare(b.name)).map(m => [m.id, m.name])], v);
 const newGuest = () => h`<div class="g2" id="ng">${F.text('name', '이름', '', { req: true })}${F.text('phone', '전화번호', '', { type: 'tel', ph: '010-0000-0000' })}</div>`;
 const asGuest = f => { const on = f.who.value === 'new'; $('#ng').hidden = !on; f.name.disabled = f.phone.disabled = !on; };
 const PAYS = [...METHODS, ['none', '나중에 받기']], pounds = (k, t, v, o) => F.text(k, t, v, { type: 'number', attr: 'min="20" max="80" step="0.5" inputmode="decimal"', ...o });
 const strFields = r => h`${F.text('main', '스트링', r.main, { req: true, attr: 'list="dl-g"', ph: '예: 룩실론 알루파워 1.25' })}${F.quick('main', usedGuts().slice(0, 4).map(x => x[0]))}<div class="g2">${pounds('tm', '세로 텐션 (파운드)', r.tm ?? '', { req: true })}${pounds('tc', '가로 텐션', r.tc && r.tc !== r.tm ? r.tc : '', { ph: '세로와 같음' })}</div>${F.text('cross', '가로줄이 다른 스트링이면', r.cross, { attr: 'list="dl-g"', ph: '비워 두면 세로와 같은 스트링' })}${dlist('dl-g', usedGuts().map(x => x[0]), GUTS)}`;
+/** 라켓 이름과 무게를 한 줄에 */
+const itemRow = (v, w, label = '라켓') => h`<div class="rkw">${F.text('item', label, v, { req: true, attr: 'list="dl-r"', ph: '예: 윌슨 블레이드 98' })}${F.text('weight', '무게 (g)', w || '', { type: 'number', attr: 'min="150" max="450" step="1" inputmode="numeric"' })}</div>`;
+const TUNES = ['3시·9시 납', '12시 납', '그립 속 무게', '그립 두껍게', '그립 교체'];
+const tuneFields = (r, req) => h`<div class="fld">${F.text('tune', '튜닝 내용', r.tune, { req, ph: '예: 3시·9시에 납 2g씩' })}<div class="seg q">${TUNES.map(v => h`<button type="button" data-a="addTo" data-k="tune" data-v="${v}">${v}</button>`)}</div></div>${F.text('tw', '튜닝한 뒤 무게 (g)', r.tw || '', { type: 'number', attr: 'min="150" max="450" step="1" inputmode="numeric"' })}`;
 const frames = () => dlist('dl-r', tally(Object.values(S.gear).flatMap(g => g.rackets.map(r => r.name))).map(x => x[0]), FRAMES);
 const delBtn = (id, t) => h`<button type="button" class="btn sm bad" data-a="ask" data-c="shop.remove" data-id="${id}" data-msg="${t}">삭제</button>`;
 D.string = ({ id, who }) => {
-  const r = S.shop[id], first = r?.who || who || customers()[0]?.id || 'new', prior = w => { const i = w !== 'new' && gearInfo(S, w, today); return i ? i.rackets : []; }, set = w => prior(w)[0] || {}, x = r || { ...set(first), item: set(first).name };
-  const cost = v => Object.values(S.shop).filter(q => q.kind === 'string' && q.main === v).sort((a, b) => b.date.localeCompare(a.date))[0]?.price;
-  return { title: r ? '스트링 작업 고치기' : '스트링 작업 추가', body: h`${whoSel(first)}${newGuest()}<div id="gi"></div>${F.text('item', '라켓', x.item, { req: true, attr: 'list="dl-r"', ph: '예: 윌슨 블레이드 98' })}<div id="rk"></div>${frames()}${strFields(x)}
+  const r = S.shop[id], first = r?.who || who || customers()[0]?.id || 'new', prior = w => { const i = w !== 'new' && gearInfo(S, w, today); return i ? i.rackets : []; }, set = w => prior(w)[0] || {}, x = r ? { ...r, weight: prior(r.who).find(q => q.id === r.rid)?.weight } : { ...set(first), item: set(first).name, tune: '', tw: '' };
+  const last = f => Object.values(S.shop).filter(f).sort((a, b) => b.date.localeCompare(a.date))[0]?.price, cost = v => last(q => q.kind === 'string' && !q.tune && q.main === v), work = !r || !r.tune ? 'string' : r.kind === 'tune' ? 'tune' : 'both';
+  return { title: r ? '작업 고치기' : '작업 추가', body: h`${F.seg('work', '무슨 작업인가요', [['string', '스트링'], ['tune', '튜닝'], ['both', '스트링과 튜닝']], work)}${whoSel(first)}${newGuest()}<div id="gi"></div>${itemRow(x.item, x.weight)}<div id="rk"></div>${frames()}<fieldset class="bx" id="sf">${strFields(x)}</fieldset><fieldset class="bx" id="tf">${tuneFields(x, true)}</fieldset>
     <div class="g2">${F.money('price', '금액', r ? r.price : cost(x.main) ?? '')}${F.text('due', '찾아갈 날', r?.due || '', { type: 'date' })}</div>${F.seg('method', '결제', PAYS, r ? soldTx(S, r.id)?.method || 'none' : 'none')}${F.seg('status', '상태', [['todo', '할 작업'], ['done', '작업 끝'], ['out', '찾아감']], r?.status || 'todo')}${F.date('date', '맡은 날', r?.date || today)}${F.area('memo', '작업 메모', r?.memo, { rows: 2, hint: '손님에게는 보이지 않습니다' })}${r ? delBtn(id, '이 작업을 삭제할까요? 받은 돈도 수입·지출에서 함께 빠집니다.') : ''}`,
     change(e, f) {
-      asGuest(f); const w = f.who.value, rs = prior(w), put = q => { f.main.value = q?.main || ''; f.cross.value = q?.cross || ''; f.tm.value = q?.tm || ''; f.tc.value = q?.tc && q.tc !== q.tm ? q.tc : ''; if (q?.main) f.price.value = num(cost(q.main) ?? 0); };
+      asGuest(f); const w = f.who.value, rs = prior(w), k = f.work.value, put = q => { f.main.value = q?.main || ''; f.cross.value = q?.cross || ''; f.tm.value = q?.tm || ''; f.tc.value = q?.tc && q.tc !== q.tm ? q.tc : ''; f.weight.value = q?.weight || ''; if (q?.main && k !== 'tune') f.price.value = num(cost(q.main) ?? 0); };
+      for (const [b, on] of [['#sf', k !== 'tune'], ['#tf', k !== 'string']]) { $(b).hidden = $(b).disabled = !on; }
+      if (e?.name === 'work' && !r) { const c = k === 'tune' ? last(q => q.kind === 'tune') : cost(f.main.value); f.price.value = c == null ? '' : num(c); }
       if (e?.name === 'who' && !r) { f.item.value = rs[0]?.name || ''; put(rs[0]); }
-      if (e?.name === 'item' && !r) { const q = rs.find(q => q.name === e.value); if (q?.main) put(q); }
+      if (e?.name === 'item' && !r) { const q = rs.find(q => q.name === e.value); if (q) put(q); }
       if (e?.name === 'main' && !r && cost(e.value) != null) f.price.value = num(cost(e.value));
       const q = rs.find(q => q.name === f.item.value), m = S.members[w], g = S.gear[w];
       $('#rk').innerHTML = rs.length > 1 ? out(F.quick('item', rs.map(q => q.name))) : '';
-      $('#gi').innerHTML = out(h`${m?.care ? h`<p class="notice clay row nowrap" style="white-space:normal">${ic('warn')}<b>${m.care}</b></p>` : ''}${q?.main && !r || g?.style ? h`<p class="mute">${[g?.style && [g.style, ...g.want].join(', '), q?.main && !r && `지난번 ${stringText(q)}, ${tension(q)} (${since(q.days)})`].filter(Boolean).map((t, k) => h`${k ? h`<br>` : ''}${t}`)}</p>` : ''}`);
+      $('#gi').innerHTML = out(h`${m?.care ? h`<p class="notice clay row nowrap" style="white-space:normal">${ic('warn')}<b>${m.care}</b></p>` : ''}${!r && (q?.main || q?.tune) || g?.style ? h`<p class="mute">${[g?.style && [g.style, ...g.want].join(', '), q?.main && !r && `지난번 ${stringText(q)}, ${tension(q)} (${since(q.days)})`, q?.tune && !r && `지금 튜닝 ${q.tune}${q.tw ? `, ${q.tw}g` : ''}`].filter(Boolean).map((t, k) => h`${k ? h`<br>` : ''}${t}`)}</p>` : ''}`);
     },
-    ok: f => run('shop.save', { id, kind: 'string', ...f, price: money(f.price) }, r ? '저장했습니다.' : '스트링 작업을 추가했습니다.') };
+    ok: ({ work: k, ...f }) => run('shop.save', { id, kind: k === 'tune' ? 'tune' : 'string', ...f, price: money(f.price) }, r ? '저장했습니다.' : '작업을 추가했습니다.') };
 };
 D.sale = ({ id, who }) => {
   const r = S.shop[id];
-  return { title: r ? `${SHOP[r.kind]} 고치기` : '판매 추가', body: h`${r ? h`<input type="hidden" name="kind" value="${r.kind}">` : F.seg('kind', '무엇을 팔았나요', [['racket', '라켓'], ['goods', '용품']], 'racket')}${whoSel(r ? r.who || '' : who || 'new', true)}${newGuest()}${F.text('item', '이름', r?.item, { req: true, attr: 'list="dl-r"' })}${frames()}${F.seg('grip', '그립', [['', '모름'], ...GRIPS], r?.grip || '')}<div class="g2">${F.money('price', '금액', r?.price ?? '')}${F.date('date', '날짜', r?.date || today)}</div>${F.seg('method', '결제', PAYS, r ? soldTx(S, r.id)?.method || 'none' : '카드')}${F.area('memo', '메모', r?.memo, { rows: 2 })}${r ? delBtn(id, '이 판매를 삭제할까요? 받은 돈도 수입·지출에서 함께 빠집니다.') : ''}`,
+  return { title: r ? `${SHOP[r.kind]} 고치기` : '판매 추가', body: h`${r ? h`<input type="hidden" name="kind" value="${r.kind}">` : F.seg('kind', '무엇을 팔았나요', [['racket', '라켓'], ['goods', '용품']], 'racket')}${whoSel(r ? r.who || '' : who || 'new', true)}${newGuest()}${itemRow(r?.item, r?.weight, '이름')}${frames()}${F.seg('grip', '그립', [['', '모름'], ...GRIPS], r?.grip || '')}<div class="g2">${F.money('price', '금액', r?.price ?? '')}${F.date('date', '날짜', r?.date || today)}</div>${F.seg('method', '결제', PAYS, r ? soldTx(S, r.id)?.method || 'none' : '카드')}${F.area('memo', '메모', r?.memo, { rows: 2 })}${r ? delBtn(id, '이 판매를 삭제할까요? 받은 돈도 수입·지출에서 함께 빠집니다.') : ''}`,
     change(e, f) {
       const k = r?.kind || f.kind.value, rk = k === 'racket', none = f.who.options[0]; none.disabled = none.hidden = rk; if (rk && !f.who.value) f.who.value = 'new'; if (e?.name === 'kind' && !rk && f.who.value === 'new' && !f.name.value) f.who.value = '';
-      asGuest(f); f.grip[0].closest('fieldset').hidden = !rk; const l = f.item.closest('label'); l.firstElementChild.textContent = rk ? '라켓 이름' : '용품 이름'; f.item.placeholder = rk ? '예: 요넥스 이존 100' : '예: 오버그립 3개입'; rk ? f.item.setAttribute('list', 'dl-r') : f.item.removeAttribute('list');
+      asGuest(f); f.grip[0].closest('fieldset').hidden = f.weight.closest('label').hidden = !rk; f.weight.disabled = !rk; f.weight.closest('.rkw').classList.toggle('one', !rk); const l = f.item.closest('label'); l.firstElementChild.textContent = rk ? '라켓 이름' : '용품 이름'; f.item.placeholder = rk ? '예: 요넥스 이존 100' : '예: 오버그립 3개입'; rk ? f.item.setAttribute('list', 'dl-r') : f.item.removeAttribute('list');
     },
     ok: f => run('shop.save', { id, ...f, price: money(f.price), grip: f.kind === 'racket' ? f.grip : '' }, r ? '저장했습니다.' : '판매를 기록했습니다.') };
 };
 D.shopPay = ({ id, out: o }) => { const r = S.shop[id]; return { title: `${whoName(S, r.who) || '손님'} 결제`, body: h`<p>${r.item} · 받을 돈 <b>${won(owes(S, r))}</b></p>${F.seg('method', '결제 방법', o ? PAYS : METHODS, '카드')}`, okText: o ? '찾아감' : '받음', ok: f => o ? run('shop.status', { id, status: 'out', method: f.method }, f.method === 'none' ? '찾아갔습니다. 받을 돈에 남겨 둡니다.' : '찾아갔습니다. 결제도 기록했습니다.') : run('shop.pay', { id, method: f.method }, '결제를 기록했습니다.') }; };
 D.gear = ({ who }) => {
   const m = S.members[who], g = gearInfo(S, who, today).gear;
-  return { title: `${whoName(S, who)} 플레이 스타일`, body: h`${m ? '' : h`<div class="g2">${F.text('name', '이름', g.name, { req: true })}${F.text('phone', '전화번호', g.phone, { type: 'tel' })}</div>`}${F.seg('style', '스타일', STYLES, g.style)}<fieldset><legend>원하는 느낌 <small class="mute">여러 개 고를 수 있습니다</small></legend><div class="seg">${WANTS.map(w => h`<label><input type="checkbox" name="w-${w}" ${g.want.includes(w) ? 'checked' : ''}>${w}</label>`)}</div></fieldset>${F.area('note', '메모', g.note, { ph: '예: 줄이 자주 끊어짐. 다음엔 굵은 줄 권하기', hint: '손님에게는 보이지 않습니다' })}${!m && !shopOf(S, who).length ? h`<button type="button" class="btn sm bad" data-a="ask" data-c="gear.remove" data-id="${who}" data-to="shop" data-msg="이 손님을 지울까요?">손님 지우기</button>` : ''}`,
-    ok: f => run('gear.save', { who, name: f.name, phone: f.phone, style: f.style, want: WANTS.filter(w => f['w-' + w]), note: f.note }, '저장했습니다.') };
+  return { title: `${whoName(S, who)} 플레이 스타일`, body: h`${m ? '' : h`<div class="g2">${F.text('name', '이름', g.name, { req: true })}${F.text('phone', '전화번호', g.phone, { type: 'tel' })}</div>`}${F.seg('style', '스타일', STYLES, g.style)}<fieldset><legend>원하는 느낌 <small class="mute">여러 개 고를 수 있습니다</small></legend><div class="seg">${WANTS.map(w => h`<label><input type="checkbox" name="w-${w}" ${g.want.includes(w) ? 'checked' : ''}>${w}</label>`)}</div></fieldset>${F.sel('cycle', '스트링 교체 주기', [['', `기본 (${cfg(S).stringDays || 90}일)`], ...[...new Set([30, 45, 60, 75, 90, 120, 180, ...(g.cycle ? [g.cycle] : [])])].sort((a, b) => a - b).map(n => [n, `${n}일마다`])], g.cycle || '')}<p class="small mute" style="margin-top:-8px">이 날짜가 지나면 바꿀 때로 표시하고, 앱 알림을 켠 손님에게 저절로 알려 줍니다.</p>${F.area('note', '메모', g.note, { ph: '예: 줄이 자주 끊어짐. 다음엔 굵은 줄 권하기', hint: '손님에게는 보이지 않습니다' })}${!m && !shopOf(S, who).length ? h`<button type="button" class="btn sm bad" data-a="ask" data-c="gear.remove" data-id="${who}" data-to="shop" data-msg="이 손님을 지울까요?">손님 지우기</button>` : ''}`,
+    ok: f => run('gear.save', { who, name: f.name, phone: f.phone, style: f.style, want: WANTS.filter(w => f['w-' + w]), note: f.note, cycle: +f.cycle }, '저장했습니다.') };
 };
 D.racket = ({ who, rid }) => {
   const r = gearInfo(S, who, today).rackets.find(q => q.id === rid) || {};
-  return { title: rid ? '라켓 고치기' : `${whoName(S, who)} 라켓 추가`, body: h`${F.text('item', '라켓', r.name, { req: true, attr: 'list="dl-r"', ph: '예: 윌슨 블레이드 98' })}${frames()}${F.seg('grip', '그립', [['', '모름'], ...GRIPS], r.grip || '')}<h3>지금 걸려 있는 스트링</h3><p class="small mute">모르면 비워 두세요. 스트링 작업을 끝내면 저절로 바뀝니다.</p>${strFields(r)}${F.text('at', '스트링 맨 날', r.at || '', { type: 'date' })}${rid ? h`<button type="button" class="btn sm bad" data-a="ask" data-c="gear.racketDel" data-who="${who}" data-rid="${rid}" data-msg="이 라켓을 지울까요? 작업 기록은 그대로 남습니다.">라켓 지우기</button>` : ''}`,
+  return { title: rid ? '라켓 고치기' : `${whoName(S, who)} 라켓 추가`, body: h`${itemRow(r.name, r.weight)}${frames()}${F.seg('grip', '그립', [['', '모름'], ...GRIPS], r.grip || '')}<h3>지금 걸려 있는 스트링</h3><p class="small mute">모르면 비워 두세요. 스트링 작업을 끝내면 저절로 바뀝니다.</p>${strFields(r)}${F.text('at', '스트링 맨 날', r.at || '', { type: 'date' })}<h3>튜닝</h3>${tuneFields(r)}${rid ? h`<button type="button" class="btn sm bad" data-a="ask" data-c="gear.racketDel" data-who="${who}" data-rid="${rid}" data-msg="이 라켓을 지울까요? 작업 기록은 그대로 남습니다.">라켓 지우기</button>` : ''}`,
     change(e, f) { f.main.required = f.tm.required = !!(f.main.value || f.tm.value); }, ok: f => run('gear.racket', { who, rid, ...f }, '저장했습니다.') };
 };
 D.shopTell = ({ id, who }) => {
-  const r = S.shop[id], w = r?.who || who, m = S.members[w], ph = digits(m ? m.phone : S.gear[w]?.phone), q = !r && gearInfo(S, w, today).rackets[0], c = cfg(S);
-  const t = r ? `[${c.centerName}] ${whoName(S, w)}님, 맡기신 라켓의 스트링 작업이 끝났습니다.\n${r.item}\n${stringText(r)}, ${tension(r)}파운드${owes(S, r) ? `\n금액: ${won(owes(S, r))}` : ''}\n편하실 때 찾아가세요.` : `[${c.centerName}] ${whoName(S, w)}님, ${q.name} 스트링을 맨 지 ${Math.round(q.days / 30)}개월이 되었습니다.\n스트링은 시간이 지나면 탄력이 떨어집니다. 바꾸실 때가 되면 라켓을 맡겨 주세요.\n지난번: ${stringText(q)}, ${tension(q)}파운드`;
-  return { title: `${whoName(S, w)} 안내 보내기`, body: h`${F.area('msg', '보낼 문구', t, { rows: 7 })}${r && m ? h`<p class="small mute">앱 알림을 켠 회원은 작업을 끝낼 때 알림도 받습니다.</p>` : ''}${ph ? h`<a class="btn" id="sms" href="#">문자 앱으로 열기 <span class="mute">${m ? m.phone : S.gear[w].phone}</span></a>` : h`<p class="clay">등록된 전화번호가 없습니다.</p>`}`, change(e, f) { if (ph) $('#sms').href = `sms:${ph}?&body=${encodeURIComponent(f.msg.value)}`; }, okText: '문구 복사', keep: true, async ok(f) { if (await copy(f.msg)) close(); } };
+  const r = S.shop[id], w = r?.who || who, m = S.members[w], phone = m ? m.phone : S.gear[w]?.phone, ph = digits(phone), i = gearInfo(S, w, today), q = i.rackets[0], s = cfg(S), can = store.kind === 'trial' || store.alarms.has(w), hi = `[${s.centerName}] ${whoName(S, w)}님, `;
+  const T = { done: r && `${hi}맡기신 라켓의 ${r.main ? '스트링 작업' : '튜닝'}이 끝났습니다.\n${r.item}\n${[r.main && `${stringText(r)}, ${tension(r)}파운드`, r.tune && `튜닝: ${r.tune}${r.tw ? ` (${r.tw}g)` : ''}`].filter(Boolean).join('\n')}${owes(S, r) ? `\n금액: ${won(owes(S, r))}` : ''}\n편하실 때 찾아가세요.`,
+    change: q?.main && `${hi}${q.name} 스트링을 맨 지 ${q.days < 60 ? `${q.days}일` : `${Math.round(q.days / 30)}개월`}이 되었습니다.\n스트링은 시간이 지나면 탄력이 떨어집니다. 바꾸실 때가 되면 라켓을 맡겨 주세요.\n지난번: ${stringText(q)}, ${tension(q)}파운드`, free: hi }, ks = [['done', '작업 끝'], ...(q?.old ? [['change', '스트링 교체'], ['free', '직접 쓰기']] : [['free', '직접 쓰기'], ['change', '스트링 교체']])].filter(([k]) => T[k]);
+  return { title: `${whoName(S, w)} 안내 보내기`, body: h`${ks.length > 1 ? F.seg('kind', '어떤 안내인가요', ks, ks[0][0]) : ''}${F.area('msg', '보낼 문구', T[ks[0][0]], { rows: 7 })}<button type="button" class="btn pri" data-a="tell" data-who="${w}" ${can ? '' : 'disabled'}>${ic('bell', 's')}앱 알림으로 보내기</button><p class="small mute">${store.kind === 'trial' ? '알림을 켠 사람의 휴대폰에 바로 뜹니다.' : can ? '이 손님은 앱 알림을 켜 두었습니다.' : '아직 앱 알림을 켜지 않은 손님입니다. 문자나 카카오톡으로 보내 주세요.'}</p>${ph ? h`<a class="btn" id="sms" href="#">문자 앱으로 열기 <span class="mute">${phone}</span></a>` : h`<p class="clay">등록된 전화번호가 없습니다.</p>`}`,
+    change(e, f) { if (e?.name === 'kind') f.msg.value = T[e.value]; if (ph) $('#sms').href = `sms:${ph}?&body=${encodeURIComponent(f.msg.value)}`; }, okText: '문구 복사', keep: true, async ok(f) { if (await copy(f.msg)) close(); } };
 };
-/** 회원 화면: 내 라켓과 스트링, 맡긴 라켓 */
+/** 레슨을 받지 않는 손님에게 할 수 있는 일 */
+D.guest = ({ who }) => ({ title: whoName(S, who), none: true, body: h`<button type="button" class="btn" data-a="preview" data-m="${who}">손님이 보는 화면 열기</button>${store.kind === 'server' ? h`<button type="button" class="btn" data-a="pin" data-m="${who}">${store.pins.has(who) ? '손님 로그인 비밀번호 다시 만들기' : '손님 로그인 비밀번호 만들기'}</button>` : ''}${S.members[who] ? h`<button type="button" class="btn" data-a="go" data-to="m-${who}">지난 레슨 기록 보기</button>` : h`<button type="button" class="btn" data-a="open" data-dlg="member" data-guest="${who}">레슨생으로 등록</button><p class="small mute">레슨생으로 등록하면 라켓과 작업 기록이 그대로 옮겨집니다. 지난 매출은 비레슨생 매출로 남습니다.</p>`}` });
+/** 손님이 보는 라켓 화면: 맡긴 라켓, 내 라켓, 지난 작업. 레슨생의 라켓 화면과 비레슨생의 첫 화면에서 함께 씀 */
+const wkg = r => h`<p class="wkg ${r.status}"><b>${r.status === 'done' ? `${r.main ? '스트링 작업' : '라켓 튜닝'}이 끝났습니다. 편하실 때 찾아가세요.` : `${r.main ? '스트링 작업' : '라켓 튜닝'}을 하고 있습니다.`}</b><br><span class="small">${r.item} · ${jobText(r)}${r.status === 'todo' && r.due ? ` · ${mdw(r.due)}까지` : ''}</span></p>`;
+const myRackets = w => {
+  const i = gearInfo(S, w, today), past = i.jobs.filter(r => r.status === 'out' || !WORKS.includes(r.kind)), [a, b] = [past.slice(0, 5), past.slice(5, 40)];
+  return h`${i.working.length ? h`<section><h2>맡긴 라켓</h2>${i.working.map(wkg)}</section>` : ''}<section><h2>내 라켓</h2>${i.rackets.map(r => racketCard(r, i.lim))}${i.rackets.length ? '' : h`<p class="empty">아직 적어 둔 라켓이 없습니다. 센터에 라켓을 맡기시면 스트링과 텐션, 튜닝이 여기에 남습니다.</p>`}</section>
+  ${past.length ? h`<section><h2>작업과 구매</h2><div class="list">${a.map(r => saleRow(r, false, true))}</div>${b.length ? h`<details data-k="jobs"><summary>지난 기록 <span class="mute">${b.length}건</span></summary><div class="in list">${b.map(r => saleRow(r, false, true))}</div></details>` : ''}</section>` : ''}`;
+};
+/** 레슨생의 첫 화면에 넣는 짧은 라켓 칸 */
 const myGear = m => {
-  const i = gearInfo(S, m.id, today); if (!i.rackets.length) return '';
-  return h`<section><h2>내 라켓</h2>${i.working.map(r => h`<p class="wkg ${r.status}"><b>${r.status === 'done' ? '스트링 작업이 끝났습니다. 편하실 때 찾아가세요.' : '스트링 작업을 하고 있습니다.'}</b><br><span class="small">${r.item} · ${stringText(r)} · ${tension(r)}파운드${r.status === 'todo' && r.due ? ` · ${mdw(r.due)}까지` : ''}</span></p>`)}${i.rackets.slice(0, 3).map(r => racketCard({ ...r, old: false }))}</section>`;
+  const i = gearInfo(S, m.id, today), r = i.rackets[0]; if (!r) return '';
+  return h`<section><div class="row sp"><h2>내 라켓</h2><button class="link" data-a="go" data-to="gear">자세히</button></div>${i.working.map(wkg)}${racketCard(r, i.lim)}</section>`;
 };
+const callRow = () => { const s = cfg(S); return s.phone ? h`<section class="row sp nowrap"><span><h3>센터에 문의</h3><span class="mute">${s.phone}</span></span><span class="row nowrap"><a class="btn sm" href="tel:${digits(s.phone)}">전화</a><a class="btn sm" href="sms:${digits(s.phone)}">문자</a></span></section>` : ''; };
 
 // ── 원장: 대관 ── 레슨과 따로 요금을 받고 코트나 볼머신을 빌려 주는 예약
 const hm = n => [n >= 60 ? `${Math.floor(n / 60)}시간` : '', n % 60 ? `${n % 60}분` : ''].filter(Boolean).join(' ');
-const rentRow = r => h`<button class="item rnr" data-a="open" data-dlg="rentTap" data-id="${r.id}"><span><b class="n">${r.time}</b><small>${mdw(r.date)}</small></span><span><b>${rentName(S, r)}</b> ${r.memberId ? h`<span class="tag">회원</span>` : ''}<br><span class="small mute">${RENT[r.kind]} · ${hm(r.min)}</span></span><span class="r"><b class="amt">${won(r.price)}</b>${rentOwes(S, r) ? h`<span class="tag ${r.date < today ? 'b' : 'c'}">${r.date < today ? '미납' : '받기 전'}</span>` : h`<span class="small mute">${rentTx(S, r.id)?.method || ''}</span>`}</span></button>`;
-/** 여섯 달 매출 막대. 누르면 그 달로 */
-const monthBars = (ms, ym) => { const top = Math.max(1, ...ms.map(m => m.total)); return h`<div class="mch">${ms.map(m => h`<button data-a="ym" data-v="${m.ym}" aria-pressed="${String(m.ym === ym)}" aria-label="${kym(m.ym)} 매출 ${won(m.total)}"><span class="small">${m.total ? `${num(Math.round(m.total / 1e4))}만` : '0'}</span><i style="height:${Math.max(2, 120 * m.total / top)}px"></i><span class="mute">${+m.ym.slice(5)}월</span></button>`)}</div>`; };
+const rentRow = r => h`<button class="item rnr" data-a="open" data-dlg="rentTap" data-id="${r.id}"><span><b class="n">${r.time}</b><small>${mdw(r.date)}</small></span><span><b>${rentName(S, r)}</b> ${sideTag(sideOf(r))}<br><span class="small mute">${RENT[r.kind]} · ${hm(r.min)}</span></span><span class="r"><b class="amt">${won(r.price)}</b>${rentOwes(S, r) ? h`<span class="tag ${r.date < today ? 'b' : 'c'}">${r.date < today ? '미납' : '받기 전'}</span>` : h`<span class="small mute">${rentTx(S, r.id)?.method || ''}</span>`}</span></button>`;
+/** 매출을 나눠 볼 때 단추에 적는 건수 */
+const sideN = c => ({ all: Object.values(c.sides).reduce((a, x) => a + x.n, 0), in: c.sides.in.n, out: c.sides.out.n });
+const man = v => v ? `${num(Math.round(v / 1e4))}만` : '0';
+/** 여섯 달 매출 막대. 레슨생과 비레슨생을 쌓아서 보여 주고, 누르면 그 달로. 아래에 같은 내용을 숫자로 */
+const monthBars = (ms, ym) => {
+  const top = Math.max(1, ...ms.map(m => m.total)), ks = Object.keys(SIDES).filter(k => (ui.side === 'all' || ui.side === k) && ms.some(m => m.sides[k].sum)), say = m => ks.map(k => `${SIDES[k]} ${won(m.sides[k].sum)}`).join(', ');
+  return h`<div class="mch">${ms.map(m => h`<button data-a="ym" data-v="${m.ym}" aria-pressed="${String(m.ym === ym)}" aria-label="${kym(m.ym)} 매출 ${won(m.total)}. ${say(m)}" title="${kym(m.ym)} · ${say(m)}"><span class="small">${man(m.total)}</span><span class="bs" style="height:${Math.max(2, 120 * m.total / top)}px">${ks.filter(k => m.sides[k].sum).reverse().map(k => h`<i class="${k}" style="flex:${m.sides[k].sum} 0 0"></i>`)}</span><span class="mute">${+m.ym.slice(5)}월</span></button>`)}</div>${ks.length > 1 ? h`<p class="lgd">${ks.map(k => h`<span><i class="sq ${k}"></i>${SIDES[k]}</span>`)}</p>` : ''}
+  <details data-k="mtb"><summary>숫자로 보기</summary><div class="in"><table class="mtb"><thead><tr><th>월</th>${ks.map(k => h`<th>${SIDES[k]}</th>`)}${ks.length > 1 ? h`<th>합계</th>` : ''}</tr></thead><tbody>${ms.map(m => h`<tr ${m.ym === ym ? new Raw('class="on"') : ''}><td>${+m.ym.slice(5)}월</td>${ks.map(k => h`<td class="n">${num(m.sides[k].sum)}</td>`)}${ks.length > 1 ? h`<td class="n">${num(m.total)}</td>` : ''}</tr>`)}</tbody></table></div></details>`;
+};
 /** 한 달 매출의 머리: 합계, 지난달과의 차이, 종류별 */
-const saleHead = (c, p, cells) => h`<section><div class="row sp"><h2>${kym(c.ym)} 매출</h2><div class="row" style="gap:6px"><button class="btn sm sq" data-a="ym" data-v="${addMonths(c.ym, -1)}" aria-label="이전 달">${ic('prev', 's')}</button><button class="btn sm sq" data-a="ym" data-v="${addMonths(c.ym, 1)}" aria-label="다음 달">${ic('next', 's')}</button></div></div><p class="n sum">${num(c.total)}<small>원</small></p><p class="mute small">${[p.total ? `지난달보다 ${c.total >= p.total ? '+' : '-'}${num(Math.abs(c.total - p.total))}원` : '', c.due ? `이 가운데 ${won(c.due)}은 아직 받지 않았습니다` : ''].filter(Boolean).join(' · ')}</p><div class="sk ${cells.length < 3 ? 'two' : ''}">${cells.map(([t, v, d]) => h`<div><p class="mute small">${t}</p><p class="n">${num(v)}<small>원</small></p><p class="small mute">${d}</p></div>`)}</div></section>`;
+const saleHead = (c, p, cells) => h`<section><div class="row sp"><h2>${kym(c.ym)} 매출</h2><div class="row" style="gap:6px"><button class="btn sm sq" data-a="ym" data-v="${addMonths(c.ym, -1)}" aria-label="이전 달">${ic('prev', 's')}</button><button class="btn sm sq" data-a="ym" data-v="${addMonths(c.ym, 1)}" aria-label="다음 달">${ic('next', 's')}</button></div></div><p class="n sum">${num(c.total)}<small>원</small></p><p class="mute small">${[p.total ? `지난달보다 ${c.total >= p.total ? '+' : '-'}${num(Math.abs(c.total - p.total))}원` : '', c.due ? `이 가운데 ${won(c.due)}은 아직 받지 않았습니다` : ''].filter(Boolean).join(' · ')}</p>${ui.side === 'all' ? h`<div class="sds2">${Object.keys(SIDES).filter(k => k !== 'none' || c.sides.none.n).map(k => { const x = c.sides[k]; return h`<div><p class="small"><i class="sq ${k}"></i>${SIDES[k]}</p><p class="n">${num(x.sum)}<small>원</small></p><p class="small mute">${c.all ? `${Math.round(100 * x.sum / c.all)}% · ` : ''}${k === 'none' ? '' : `${x.who}명 `}${x.n}건</p></div>`; })}</div>` : h`<p class="mute small">${c.all ? `이 달 전체 매출 ${won(c.all)}의 ${Math.round(100 * c.total / c.all)}%` : ''}${c.sides[ui.side].who ? ` · ${c.sides[ui.side].who}명` : ''}</p>`}<div class="sk ${cells.length % 2 ? '' : 'two'} ${cells.length === 4 ? 'four' : ''}">${cells.map(([t, v, d]) => h`<div><p class="mute small">${t}</p><p class="n">${num(v)}<small>원</small></p><p class="small mute">${d}</p></div>`)}</div></section>`;
 const RT = {
   list: () => {
     const all = Object.values(S.rents).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)), next = all.filter(r => r.date >= today), past = all.filter(r => r.date < today).reverse(), due = past.filter(r => rentOwes(S, r));
     return h`${due.length ? h`<section><h2>받을 돈 <span class="clay">${won(due.reduce((a, r) => a + rentOwes(S, r), 0))}</span></h2><div class="list">${due.map(rentRow)}</div></section>` : ''}<section><h2>앞으로 할 대관 <span class="mute">${next.length || ''}</span></h2><div class="list">${next.slice(0, 40).map(rentRow)}${next.length ? '' : h`<p class="empty">잡힌 대관이 없습니다.</p>`}</div></section>${past.length ? h`<section><h2>지난 대관</h2><div class="list">${past.slice(0, 8).map(rentRow)}</div><p class="small mute" style="margin-top:10px">더 지난 것은 매출에서 달마다 볼 수 있습니다.</p></section>` : ''}`;
   },
   sale: () => {
-    const ym = ui.ym, c = monthRent(S, ym), ms = [-5, -4, -3, -2, -1, 0].map(k => monthRent(S, addMonths(ym, k))), hours = {}; for (const r of ms.flatMap(m => m.list)) { const k = `${DOW[dow(r.date)]}요일`; hours[k] = (hours[k] || 0) + r.min; } const top = Object.entries(hours).sort((a, b) => b[1] - a[1]);
-    return h`${saleHead(c, ms[4], Object.keys(RENT).map(k => [RENT[k], c.kinds[k].sum, `${c.kinds[k].n}건${c.kinds[k].min ? ` · ${hm(c.kinds[k].min)}` : ''}`]))}
+    const ym = ui.ym, c = monthRent(S, ym, ui.side), ms = [-5, -4, -3, -2, -1, 0].map(k => monthRent(S, addMonths(ym, k), ui.side)), hours = {}; for (const r of ms.flatMap(m => m.list)) { const k = `${DOW[dow(r.date)]}요일`; hours[k] = (hours[k] || 0) + r.min; } const top = Object.entries(hours).sort((a, b) => b[1] - a[1]);
+    return h`${sideSeg(sideN(c))}${saleHead(c, ms[4], Object.keys(RENT).map(k => [RENT[k], c.kinds[k].sum, `${c.kinds[k].n}건${c.kinds[k].min ? ` · ${hm(c.kinds[k].min)}` : ''}`]))}
     <section class="half"><div><h2>최근 6개월</h2>${monthBars(ms, ym)}</div><div><h2 style="margin-bottom:8px">많이 빌리는 요일</h2>${top.slice(0, 5).map(([k, v]) => h`<div class="bar gb1"><span>${k}</span><span><i style="width:${100 * v / top[0][1]}%"></i></span><b>${Math.round(v / 60)}시간</b></div>`)}${top.length ? '' : h`<p class="empty">기록이 없습니다.</p>`}</div></section>
     <section><h2>내역 ${c.list.length}건</h2><div class="list">${c.list.slice(0, ui.txAll ? undefined : 10).map(rentRow)}${c.list.length ? '' : h`<p class="empty">이 달에는 기록이 없습니다.</p>`}</div>${c.list.length > 10 ? h`<button class="btn sm wide" data-a="txAll">${ui.txAll ? '접기' : `${c.list.length}건 모두 보기`}</button>` : ''}<p class="small mute" style="margin-top:12px">받은 돈은 수입·지출에 저절로 들어갑니다. 따로 적지 않아도 됩니다.</p></section>`;
   },
 };
 V.rent = () => h`<header class="band"><div class="hd"><h1>대관</h1><div class="row"><button class="btn sm pri" data-a="open" data-dlg="rent">${ic('plus', 's')}대관 예약</button><button class="btn sm" data-a="open" data-dlg="rentFee">요금</button></div></div></header><div class="page"><div class="seg" role="tablist">${[['list', '예약'], ['sale', '매출']].map(([k, x]) => h`<button role="tab" data-a="rt" data-v="${k}" aria-pressed="${String(ui.rt === k)}" aria-selected="${String(ui.rt === k)}">${x}</button>`)}</div>${RT[ui.rt]()}</div>`;
-/** 전에 대관한 적이 있는 비회원. 같은 사람은 한 번만 */
+/** 전에 대관한 적이 있는, 회원이 아닌 사람. 같은 사람은 한 번만 */
 const renters = () => [...new Map(Object.values(S.rents).filter(r => !r.memberId).sort((a, b) => a.date.localeCompare(b.date)).map(r => [r.name + digits(r.phone), r])).values()].sort((a, b) => a.name.localeCompare(b.name));
 D.rent = ({ id, d, t }) => {
   const r = S.rents[id], s = cfg(S), past = renters(), who0 = r ? r.memberId || past.find(p => p.name === r.name && digits(p.phone) === digits(r.phone))?.id || 'new' : 'new', kind0 = r?.kind || 'court', min0 = r?.min || 60, MINS = [20, 30, 40, 60, 80, 90, 100, 120, 150, 180, 240]; let own = !!r;
   const o = { court: r?.court || s.courts[0], min: min0, skip: r ? [r.id] : [] }, [day, tm] = r ? [r.date, r.time] : d ? [d, t || '14:00'] : firstDay(o, '14:00');
-  return { title: r ? '대관 고치기' : '대관 예약', body: h`${F.seg('kind', '무엇을 빌려 주나요', Object.entries(RENT), kind0)}${F.sel('who', '손님', [['new', '새 손님 (직접 적기)'], ...past.map(p => [p.id, `${p.name} (비회원)`]), ...Object.values(S.members).filter(m => m.status !== 'left' || m.id === who0).sort((a, b) => a.name.localeCompare(b.name)).map(m => [m.id, m.name])], who0)}<div class="g2" id="ng">${F.text('name', '이름', '', { req: true, ph: '개인이나 동호회 이름' })}${F.text('phone', '전화번호', '', { type: 'tel', ph: '010-0000-0000' })}</div>
+  return { title: r ? '대관 고치기' : '대관 예약', body: h`${F.seg('kind', '무엇을 빌려 주나요', Object.entries(RENT), kind0)}${F.sel('who', '손님', [['new', '새 손님 (직접 적기)'], ...past.map(p => [p.id, `${p.name} (비레슨생)`]), ...Object.values(S.members).filter(m => m.status !== 'left' || m.id === who0).sort((a, b) => a.name.localeCompare(b.name)).map(m => [m.id, m.name])], who0)}<div class="g2" id="ng">${F.text('name', '이름', '', { req: true, ph: '개인이나 동호회 이름' })}${F.text('phone', '전화번호', '', { type: 'tel', ph: '010-0000-0000' })}</div>
     ${F.sel('min', '이용 시간', [...new Set([...MINS, min0])].sort((a, b) => a - b).map(n => [n, hm(n)]), min0)}${whenF(day, tm)}${one('court', '코트', s.courts, r?.court)}<p id="busy" class="small"></p>${r ? '' : F.sel('times', '반복', [[1, '한 번만'], [4, '매주 같은 시간에 4번'], [8, '매주 같은 시간에 8번'], [12, '매주 같은 시간에 12번']], 1)}${F.money('price', '금액', r ? r.price : rentFee(S, kind0, min0), { hint: '이용 시간에 맞춰 계산합니다. 다르면 고쳐 적으세요' })}${F.seg('method', '결제', PAYS, r ? rentTx(S, r.id)?.method || 'none' : 'none')}${F.area('memo', '메모', r?.memo, { rows: 2 })}`,
     change(e, f) {
       const on = f.who.value === 'new'; $('#ng').hidden = !on; f.name.disabled = f.phone.disabled = !on; o.court = f.court.value; o.min = +f.min.value; if (e?.name === 'price') own = true; if (['kind', 'min'].includes(e?.name) && !(own && r && e.name === 'kind')) f.price.value = num(rentFee(S, f.kind.value, o.min));
@@ -2235,18 +2340,18 @@ D.rentFee = () => ({ title: '대관 요금', body: h`<p>1시간 요금입니다.
 
 // ── 원장: 공지사항 ──
 const onAir = n => !n.until || n.until >= today;
-const audience = () => Object.values(S.members).filter(m => m.status !== 'left');
-const readOf = n => audience().filter(m => isRead(S, n.id, m.id)).length;
+const TO = { in: '레슨생만', out: '비레슨생만' };
+const readOf = n => audience(S, n).filter(m => isRead(S, n.id, m.id)).length;
 const when = n => [n.date && md(n.date), n.until && (onAir(n) ? `${md(n.until)}까지 보임` : `${md(n.until)}에 내림`)].filter(Boolean).join(' · ');
 /** 오늘 화면의 공지: 바로 쓰고, 몇 명이 읽었는지 봄 */
 const noticeCard = () => {
-  const on = noticesOf(S, today), total = audience().length;
-  return h`<section class="card nw"><div class="hd"><h2>공지사항</h2><div class="row">${on.length ? h`<button class="link" data-a="go" data-to="notice">전체 ${on.length}</button>` : ''}<button class="btn sm" data-a="open" data-dlg="notice">공지 쓰기</button></div></div>${on.slice(0, 2).map(n => h`<button class="nr" data-a="open" data-dlg="noticeInfo" data-id="${n.id}">${n.pin ? h`<span class="tag a">고정</span>` : ''}<b>${n.title}</b><span class="mute">${n.id === 'old' ? '' : `${readOf(n)}/${total}명 읽음`}</span></button>`)}${on.length ? '' : h`<p class="mute">올린 공지가 없습니다. 쓴 공지는 모든 회원의 첫 화면에 보입니다.</p>`}</section>`;
+  const on = noticesOf(S, today);
+  return h`<section class="card nw"><div class="hd"><h2>공지사항</h2><div class="row">${on.length ? h`<button class="link" data-a="go" data-to="notice">전체 ${on.length}</button>` : ''}<button class="btn sm" data-a="open" data-dlg="notice">공지 쓰기</button></div></div>${on.slice(0, 2).map(n => h`<button class="nr" data-a="open" data-dlg="noticeInfo" data-id="${n.id}">${n.pin ? h`<span class="tag a">고정</span>` : ''}<b>${n.title}</b><span class="mute">${n.id === 'old' ? '' : `${readOf(n)}/${audience(S, n).length}명 읽음`}</span></button>`)}${on.length ? '' : h`<p class="mute">올린 공지가 없습니다. 쓴 공지는 회원과 라켓 손님의 첫 화면에 보입니다.</p>`}</section>`;
 };
 V.notice = () => {
-  const all = noticesOf(S), on = all.filter(onAir), off = all.filter(n => !onAir(n)), total = audience().length;
-  const row = n => h`<button class="item ntc" data-a="open" data-dlg="noticeInfo" data-id="${n.id}"><span><span class="row">${n.pin ? h`<span class="tag a">고정</span>` : ''}<b>${n.title}</b></span><span class="mute ell">${n.body}</span><span class="small mute">${when(n)}</span></span>${n.id === 'old' ? h`<span></span>` : h`<span class="gauge"><b class="n">${readOf(n)}</b>/${total}명 읽음</span>`}${ic('next', 's')}</button>`;
-  return h`<header class="band"><div class="hd"><h1>공지사항</h1><button class="btn sm pri" data-a="open" data-dlg="notice">${ic('plus', 's')}공지 쓰기</button></div></header><div class="page"><section><h2>회원에게 보이는 공지 <span class="n">${on.length}</span></h2><div class="list">${on.map(row)}${on.length ? '' : h`<p class="empty">올린 공지가 없습니다. 쓴 공지는 모든 회원의 첫 화면에 보입니다.</p>`}</div></section>
+  const all = noticesOf(S), on = all.filter(onAir), off = all.filter(n => !onAir(n));
+  const row = n => h`<button class="item ntc" data-a="open" data-dlg="noticeInfo" data-id="${n.id}"><span><span class="row">${n.pin ? h`<span class="tag a">고정</span>` : ''}${n.to ? h`<span class="tag c">${TO[n.to]}</span>` : ''}<b>${n.title}</b></span><span class="mute ell">${n.body}</span><span class="small mute">${when(n)}</span></span>${n.id === 'old' ? h`<span></span>` : h`<span class="gauge"><b class="n">${readOf(n)}</b>/${audience(S, n).length}명 읽음</span>`}${ic('next', 's')}</button>`;
+  return h`<header class="band"><div class="hd"><h1>공지사항</h1><button class="btn sm pri" data-a="open" data-dlg="notice">${ic('plus', 's')}공지 쓰기</button></div></header><div class="page"><section><h2>회원에게 보이는 공지 <span class="n">${on.length}</span></h2><div class="list">${on.map(row)}${on.length ? '' : h`<p class="empty">올린 공지가 없습니다. 쓴 공지는 회원과 라켓 손님의 첫 화면에 보입니다.</p>`}</div></section>
   ${off.length ? h`<section><h2>지난 공지</h2><div class="list">${off.map(row)}</div></section>` : ''}</div>`;
 };
 
@@ -2256,7 +2361,7 @@ V.config = () => {
   return h`<header class="band"><h1>설정</h1></header><div class="page">
   <section><div class="row sp"><h2>수강권 종류와 금액</h2><button class="btn sm" data-a="open" data-dlg="product">종류 추가</button></div><div class="list">${Object.values(S.products).map(p => h`<button class="item" style="grid-template-columns:minmax(0,1fr) auto" data-a="open" data-dlg="product" data-id="${p.id}"><span><b>${p.name}</b> ${p.active ? '' : h`<span class="tag">판매 중지</span>`}<br><span class="small mute">${p.count}회${p.kind === 'coupon' ? ` (${couponMin(S)}분씩)` : p.len > 1 ? ` (${p.len * s.lessonMin}분씩 ${Math.floor(p.count / p.len)}번)` : ''} · 유효 기간 ${p.days}일</span></span><b>${won(p.price)}</b></button>`)}</div><p class="small mute" style="margin-top:8px">금액을 바꿔도 이미 등록한 수강권에는 영향이 없습니다. 회원마다 다른 금액은 수강권을 등록할 때 따로 적을 수 있습니다.</p></section>
   <section class="half"><div><div class="row sp"><h2>센터 정보</h2><button class="btn sm" data-a="open" data-dlg="center">고치기</button></div><dl class="info"><dt>이름</dt><dd>${s.centerName}</dd><dt>코트</dt><dd>${s.courts.join(', ')}</dd><dt>코치</dt><dd>${s.coaches.join(', ')}</dd><dt>운영 시간</dt><dd>${s.openHour}시 – ${s.closeHour}시</dd><dt>전화번호</dt><dd>${s.phone || '–'}</dd><dt>입금 계좌</dt><dd>${s.account || '–'}</dd></dl></div>
-  <div><div class="row sp"><h2>운영 규칙</h2><button class="btn sm" data-a="open" data-dlg="policy">고치기</button></div><dl class="info"><dt>보강 기한</dt><dd>결석한 날부터 ${s.makeupDays}일</dd><dt>재등록 알림</dt><dd>${s.renewAt}회 이하로 남으면</dd><dt>수업 1회</dt><dd>${s.lessonMin}분 <span class="mute">(${s.lessonMin * 2}분 수업은 2회로 차감)</span></dd><dt>쿠폰 1회</dt><dd>${couponMin(S)}분 레슨</dd><dt>스트링 교체</dt><dd>맨 지 ${s.stringDays || 90}일이 지나면 표시</dd><dt>평가 주기</dt><dd>${s.evalDays}일마다, 매주 ${s.evalPerWeek}명 정도</dd></dl></div></section>
+  <div><div class="row sp"><h2>운영 규칙</h2><button class="btn sm" data-a="open" data-dlg="policy">고치기</button></div><dl class="info"><dt>보강 기한</dt><dd>결석한 날부터 ${s.makeupDays}일</dd><dt>재등록 알림</dt><dd>${s.renewAt}회 이하로 남으면</dd><dt>수업 1회</dt><dd>${s.lessonMin}분 <span class="mute">(${s.lessonMin * 2}분 수업은 2회로 차감)</span></dd><dt>쿠폰 1회</dt><dd>${couponMin(S)}분 레슨</dd><dt>스트링 교체</dt><dd>맨 지 ${s.stringDays || 90}일이 지나면 <span class="mute">(손님마다 다르게 정할 수 있음)</span></dd><dt>평가 주기</dt><dd>${s.evalDays}일마다, 매주 ${s.evalPerWeek}명 정도</dd></dl></div></section>
   <section><div class="row sp"><h2>대관 요금</h2><button class="btn sm" data-a="open" data-dlg="rentFee">고치기</button></div><dl class="info">${Object.entries(RENT).map(([k, t]) => h`<dt>${t}</dt><dd>1시간 ${won(rentFee(S, k))}</dd>`)}</dl></section>
   <section><div class="row sp"><h2>휴관일</h2><button class="btn sm" data-a="open" data-dlg="closure">휴관일 추가</button></div><div class="list">${cl.map(c => h`<div class="item" style="grid-template-columns:1fr auto"><span>${mdw(c.id)} <span class="mute">${c.reason}</span></span><button class="btn sm" data-a="cmd" data-c="closure.remove" data-id="${c.id}">지우기</button></div>`)}${cl.length ? '' : h`<p class="empty">등록된 휴관일이 없습니다. 휴관일에는 수업이 잡히지 않고 회차도 차감되지 않습니다.</p>`}</div></section>
   <section class="szs">${sizeRow()}</section>
@@ -2286,21 +2391,21 @@ const myKey = () => store.kind === 'trial' ? 'trial' : session.memberId || sessi
 const alarm = () => { const a = kept.get('alarm'); return a?.who === myKey() ? a : { who: myKey(), on: false, off: a?.off || [] }; }, setAlarm = x => kept.set('alarm', { ...alarm(), ...x });
 const alarmState = () => !web ? 'none' : inApp ? 'app' : ios && !installed() ? 'install' : !('Notification' in window) || !navigator.serviceWorker || (store.kind === 'server' && !('PushManager' in window)) ? 'no' : Notification.permission === 'denied' ? 'blocked' : alarm().on && Notification.permission === 'granted' ? 'on' : 'off';
 const worker = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('아직 알림을 켤 준비가 되지 않았습니다. 화면을 새로 고친 뒤 다시 눌러 주세요.')), 8000))]);
-const alarmRow = (c = '') => alarmState() === 'off' && !ui.noAlarm && !kept.get('no-alarm') ? h`<section class="ins ${c}"><span class="bi">${ic('bell')}</span><span><b>알림 받기</b><span class="small mute">${isAdmin() ? '결석 신청, 아침 요약' : '공지, 수업 시간'}</span></span><button class="btn sm pri" data-a="alarmOn">켜기</button><button class="xx" data-a="noAlarm" aria-label="알림 안내 닫기">${ic('x')}</button></section>` : '';
+const alarmRow = (c = '') => alarmState() === 'off' && !ui.noAlarm && !kept.get('no-alarm') ? h`<section class="ins ${c}"><span class="bi">${ic('bell')}</span><span><b>알림 받기</b><span class="small mute">${isAdmin() ? '결석 신청, 아침 요약' : S.members[meId()] ? '공지, 수업 시간' : '작업 완료, 교체 시기, 이벤트'}</span></span><button class="btn sm pri" data-a="alarmOn">켜기</button><button class="xx" data-a="noAlarm" aria-label="알림 안내 닫기">${ic('x')}</button></section>` : '';
 const ALARM = { on: '이 기기에서 받고 있습니다', off: '이 기기에서는 꺼져 있습니다', blocked: '이 기기에서 막혀 있습니다', install: '앱으로 설치하면 받을 수 있습니다', app: '기본 브라우저에서 열면 받을 수 있습니다', no: '이 브라우저에서는 받을 수 없습니다' };
 /** 서버에 등록한 것이 풀렸을 수 있으므로 열 때마다 맞춤 */
 const alarmSync = async () => { if (store.kind === 'server' && session.role && alarmState() === 'on') try { await store.alarmOn(await worker(), alarm().off); } catch { /* 다음에 열 때 다시 함 */ } };
 // 체험판: 보냈을 알림을 이 기기에 띄움. 공지처럼 여럿에게 가는 것은 하나만
 store.alerted = async list => {
   const a = list[0]; if (!a || alarmState() !== 'on' || alarm().off.includes(a.kind)) return;
-  const who = a.to === 'admin' ? '원장님이' : list.length > 1 ? '모든 회원이' : `${store.S.members[a.to]?.name} 회원이`;
+  const who = a.to === 'admin' ? '원장님이' : list.length > 1 ? `${list.length}명이` : `${whoName(store.S, a.to)}님이`;
   try { await (await worker()).showNotification(a.title, { body: `${a.body}\n${who} 받는 알림입니다`, tag: a.kind + Date.now(), icon: 'icon-192.png', badge: 'badge.png', lang: 'ko', data: { url: a.url, to: a.to } }); } catch { /* 체험판 알림은 실패해도 하던 일을 막지 않음 */ }
 };
 if (web) navigator.serviceWorker?.addEventListener('message', ({ data: d }) => {
-  if (typeof d?.go !== 'string') return; if (store.kind === 'trial' && d.to) ui.preview = store.S.members[d.to] ? d.to : null; close(); go(d.go || (isAdmin() ? 'today' : 'home'));
+  if (typeof d?.go !== 'string') return; if (store.kind === 'trial' && d.to) ui.preview = canEnter(store.S, d.to) ? d.to : null; close(); go(d.go || (isAdmin() ? 'today' : 'home'));
 });
 D.alarm = () => {
-  const st = alarmState(), { off } = alarm(), kinds = KINDS[isAdmin() ? 'admin' : 'member'], nm = cfg(S).centerName;
+  const st = alarmState(), { off } = alarm(), kinds = KINDS[isAdmin() ? 'admin' : S.members[meId()] ? 'member' : 'guest'], nm = cfg(S).centerName;
   const list = h`<ul class="als">${kinds.map(([, t, x]) => h`<li><b>${t}</b><span class="small mute">${x}</span></li>`)}</ul>`;
   const how = { blocked: ios ? `아이폰 설정에서 알림을 누르고, ${nm}을 찾아 알림 허용을 켜 주세요.` : /Android/.test(UA) ? (installed() ? `휴대폰 설정의 애플리케이션에서 ${nm}을 찾아 알림을 켜 주세요.` : '주소창 왼쪽 단추를 누르고, 권한에서 알림을 허용으로 바꿔 주세요.') : '주소창 왼쪽 단추를 누르고 알림을 허용으로 바꾼 뒤, 화면을 새로 고쳐 주세요.', install: '아이폰과 아이패드는 홈 화면에 설치한 앱에서만 알림이 옵니다. 설치한 앱을 열고 여기서 알림을 켜 주세요.', app: '지금 보고 있는 창에서는 알림을 켤 수 없습니다. 기본 브라우저로 열어 주세요.', no: '크롬, 엣지, 사파리, 파이어폭스 최신 버전에서 열면 받을 수 있습니다.' }[st];
   return { title: '알림', none: true, body: h`<p>${ALARM[st]}.${how ? h` <span class="mute">${how}</span>` : ''}</p>
@@ -2326,15 +2431,23 @@ M.home = (m, i) => {
   return h`<div class="hero home">${court()}${brand(s.centerName, '')}<p class="hi">${m.name} 회원님</p><div class="cnt0"><p class="n big">${i.remain}</p><p class="un">회 남음</p></div>
   ${i.remain ? h`<div class="balls ${(used + i.remain <= 20 ? used : 0) + i.remain > 10 ? 'm' : ''}" aria-hidden="true">${used + i.remain <= 20 ? Array(used).fill(h`<i class="x"></i>`) : ''}${Array(i.owed).fill(h`<i class="o"></i>`)}${Array(Math.min(24, Math.max(0, i.regular))).fill(h`<i class="r"></i>`)}</div>` : ''}<p class="sub">${[i.owed ? `정규 ${i.regular} · 보강 ${i.owed}` : '', i.unit > 1 && i.remain >= i.unit ? `${i.unit * s.lessonMin}분 수업 ${Math.floor(i.remain / i.unit)}번` : '', last ? `${i.coupon ? `쿠폰 레슨 ${couponMin(S)}분 · ` : ''}${md(last.pass.end)}까지` : '', i.plus ? `쿠폰 ${i.plus}회 따로` : ''].filter(Boolean).join(' · ')}</p></div>
   <div class="page">${newsRow(m)}${alarmRow() || installRow()}${i.due ? h`<section style="background:var(--clays)"><h3>미납 ${won(i.due)}</h3>${s.account ? h`<div class="row sp" style="margin-top:4px"><span>${s.account}</span><button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button></div>` : ''}</section>` : i.renew ? h`<section><div class="row sp nowrap"><span><h3>재등록 시기입니다</h3><span class="mute">${s.account || '센터에 말씀해 주세요'}</span></span>${s.account ? h`<button class="btn sm" data-a="copy" data-v="${s.account}">계좌 복사</button>` : ''}</div></section>` : ''}
+  ${gearInfo(S, m.id, today).working.length ? myGear(m) : ''}
   <section><div class="row sp"><h2>다음 수업</h2>${nx ? h`<b class="blue">${ago(nx.date)}</b>` : ''}</div>${nx ? h`<div class="nx"><span class="n">${nx.time}</span><p><b>${mdw(nx.date)}</b><br><span class="mute">${[what(nx), linkText(nx), nx.type === 'makeup' ? '' : crt(nx)].filter(Boolean).join(' · ')}</span></p>${nx.type === 'makeup' ? '' : act(nx, 'btn sm')}</div>${ask(nx) ? h`<p class="clay" style="margin-top:8px">결석 신청함. 센터에서 확인하고 있습니다.</p>` : ''}` : h`<p class="${i.coupon && i.remain && m.status === 'active' ? 'mute' : 'empty'}" style="margin-bottom:12px">${m.status === 'paused' ? '지금은 휴회 중입니다.' : i.coupon && i.remain ? '잡힌 수업이 없습니다. 원하는 날짜와 시간을 센터에 알려 주세요.' : '예정된 수업이 없습니다.'}</p>${i.coupon && i.remain && s.phone && m.status === 'active' ? h`<div class="row"><a class="btn sm pri" href="sms:${digits(s.phone)}">문자로 수업 잡기</a><a class="btn sm" href="tel:${digits(s.phone)}">전화</a></div>` : ''}`}
   ${rest.length ? h`<div class="tix">${rest.map(tile)}</div>` : ''}</section>
   ${(a => a.length ? h`<section><h2>대관 예약</h2><div class="list">${a.map(r => h`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${mdw(r.date)} ${r.time}</b><br><span class="small mute">${RENT[r.kind]} · ${hm(r.min)}</span></span><span class="right"><b class="amt">${won(r.price)}</b><br><span class="small mute">${rentOwes(S, r) ? '결제 전' : '결제함'}</span></span></div>`)}</div></section>` : '')(Object.values(S.rents).filter(r => r.memberId === m.id && r.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 5))}
   ${i.waiting.length ? h`<section><h2>받을 보강 ${i.waiting.length}회</h2>${i.pending.map(pair)}<div class="row sp mkn"><p class="small mute">기한 안에 받지 않으면 소진됩니다.</p>${s.phone ? h`<a class="btn sm" href="sms:${digits(s.phone)}">문자로 보강 잡기</a>` : ''}</div></section>` : ''}
   <section class="bare"><button class="lvcard" data-a="go" data-to="grow">${lc(m.level, '', 'Lv.')}<span><span class="lk">내 레벨</span><b>${L(m.level).name}</b><br><span class="mute">${m.level < 9 ? `Lv.${m.level + 1}까지 ` : ''}목표 ${i.level.total}개 중 ${i.level.met}개 도달</span>${ticks(i)}</span>${ic('next', 's')}</button></section>
   ${focus.length || note ? h`<section><h2>지금 집중할 것</h2>${focus.length ? h`<ul class="mis">${focus.map(t => h`<li>${t}</li>`)}</ul>` : ''}${note ? h`<p class="say pl"><small>코치 · ${md(note.date)}</small>${note.note}</p>` : ''}</section>` : ''}
-  ${myGear(m)}
+  ${gearInfo(S, m.id, today).working.length ? '' : myGear(m)}
   <section class="mini m2 bare"><div><p class="n">${mon.filter(l => l.status === 'attended').length}<small>회</small></p><p class="mute">이번 달 출석</p></div><div><p class="n">${num(i.paidMonth)}<small>원</small></p><p class="mute">이번 달 결제</p></div></section>
-  ${s.phone ? h`<section class="row sp nowrap"><span><h3>센터에 문의</h3><span class="mute">${s.phone}</span></span><span class="row nowrap"><a class="btn sm" href="tel:${digits(s.phone)}">전화</a><a class="btn sm" href="sms:${digits(s.phone)}">문자</a></span></section>` : ''}</div>`;
+  ${callRow()}</div>`;
+};
+M.gear = m => h`<div class="page" style="padding-top:0">${myRackets(m.id)}${callRow()}</div>`;
+/** 레슨을 받지 않고 라켓만 맡기는 손님의 화면. 레슨 메뉴 없이 라켓, 작업, 공지와 이벤트만 */
+const guestHome = g => {
+  const i = gearInfo(S, g.id, today), r = i.rackets.find(r => r.main);
+  return h`<div class="hero home gsh">${court()}${brand(cfg(S).centerName, '')}<p class="hi">${g.name}님</p>${r ? h`${r.days > 0 ? h`<div class="cnt0"><p class="n big">${r.days}</p><p class="un">일째 쓰는 스트링</p></div>` : h`<p class="un new">오늘 새로 맨 스트링</p>`}<div class="gbar" role="img" aria-label="${i.lim}일 가운데 ${r.days}일"><i style="width:${Math.min(100, 100 * r.days / i.lim)}%"></i></div><p class="sub">${r.old ? '바꿀 때가 되었습니다. 라켓을 센터에 맡겨 주세요.' : `바꿀 때까지 ${i.lim - r.days}일 · ${r.name}`}</p>` : h`<p class="sub">라켓을 맡기시면 스트링과 텐션, 바꿀 때를 여기서 볼 수 있습니다.</p>`}</div>
+  <div class="page">${newsRow(g)}${alarmRow() || installRow()}${myRackets(g.id)}${callRow()}</div>`;
 };
 /** 회원 첫 화면의 공지: 안 읽은 글이 먼저 */
 const newsRow = m => {
@@ -2383,15 +2496,15 @@ const slotRow = s => h`<div class="sl ${cfg(S).courts.length < 2 && cfg(S).coach
 /** 회원 창에 적힌 고정 시간 */
 const slotsOf = () => [...dialog.querySelectorAll('[data-slot]')].filter(r => r.querySelector('.tm').value).flatMap(r => { const v = c => r.querySelector(c).value; return Array.from({ length: +v('.ln') }, (_, k) => ({ dow: +v('.dw'), time: k ? addMin(v('.tm'), k * cfg(S).lessonMin) : v('.tm'), court: v('.co'), coach: v('.ch') })); });
 
-D.member = ({ id }) => {
-  const m = S.members[id] || { slots: [], level: 1, joined: today };
+D.member = ({ id, guest }) => {
+  const g = !id && S.gear[guest], m = S.members[id] || { slots: [], level: 1, joined: today, name: g?.name, phone: g?.phone };
   return { title: id ? '회원 정보 수정' : '회원 등록', body: h`<div class="g2">${F.text('name', '이름', m.name, { req: true })}${F.text('phone', '전화번호', m.phone, { type: 'tel', ph: '010-0000-0000', hint: '회원 로그인에 쓰입니다' })}</div><div class="g2">${F.date('joined', '등록일', m.joined)}</div>${id ? '' : F.sel('level', '시작 레벨', S.curriculum.main.levels.map(l => [l.n, `${l.n} ${l.name}`]), m.level)}
     <fieldset><legend>고정 수업 시간</legend><div id="slots" style="display:grid;gap:8px">${slotBlocks(S, m.slots).map(slotRow)}</div><button type="button" class="btn sm" data-a="slotAdd" style="justify-self:start">요일·시간 추가</button><small class="mute">${LEN()[1][1]} 수업은 ${LEN()[0][1]}씩 두 번 이어서 하는 것으로 보고 2회를 차감합니다. 쿠폰 레슨은 비워 두고, 할 때마다 수업 추가에서 잡으세요.</small><p id="sclash" class="small clay"></p></fieldset>
     ${F.text('care', '수업 전에 확인할 점', m.care, { ph: '예: 오른쪽 팔꿈치 통증, 서브는 줄여서', hint: '수업 화면에 크게 표시됩니다. 회원에게는 보이지 않습니다' })}<div class="g2">${F.sel('hand', '주로 쓰는 손', [['', '모름'], ['R', '오른손'], ['L', '왼손']], m.hand || '')}${F.sel('back', '백핸드', [['', '모름'], ['2', '두 손'], ['1', '한 손']], m.back || '')}</div>${F.text('goal', '회원의 목표', m.goal, { ph: '예: 내년 봄 코트 데뷔하기' })}${F.area('memo', '원장 메모', m.memo, { hint: '상담 내용 등. 회원에게 보이지 않습니다' })}`,
     change() { const hit = slotClash(S, slotsOf(), id); $('#sclash').textContent = hit.length ? `${[...new Set(hit.map(([m, s]) => `${DOW[s.dow]} ${s.time} ${m.name}`))].join(', ')} 회원과 시간이 겹칩니다. 함께 배우는 수업이 아니면 다른 시간으로 바꿔 주세요.` : ''; },
     async ok(f) {
       const slots = slotsOf();
-      const r = await run('member.save', { id, name: f.name, phone: f.phone, joined: f.joined, ...(id ? {} : { level: +f.level }), goal: f.goal, memo: f.memo, care: f.care, hand: f.hand, back: f.back, slots }, id ? '저장했습니다.' : `${f.name} 회원을 등록했습니다.`);
+      const r = await run('member.save', { id, ...(g ? { guest } : {}), name: f.name, phone: f.phone, joined: f.joined, ...(id ? {} : { level: +f.level }), goal: f.goal, memo: f.memo, care: f.care, hand: f.hand, back: f.back, slots }, id ? '저장했습니다.' : q => `${f.name} 회원을 등록했습니다.${q.guest ? ' 라켓과 작업 기록도 옮겼습니다.' : ''}`);
       if (!id) { ui.tab = 'sum'; go('m-' + r.id); return ['pass', { m: r.id }]; }
     } };
 };
@@ -2521,26 +2634,28 @@ D.more = ({ m }) => {
   const x = S.members[m];
   return { title: x.name, none: true, body: h`<button type="button" class="btn" data-a="preview" data-m="${m}">회원이 보는 화면 열기</button><button type="button" class="btn" data-a="open" data-dlg="member" data-id="${m}">회원 정보 고치기</button>${store.kind === 'server' ? h`<button type="button" class="btn" data-a="pin" data-m="${m}">${store.pins.has(m) ? '회원 로그인 비밀번호 다시 만들기' : '회원 로그인 비밀번호 만들기'}</button>` : ''}
     ${x.status === 'active' ? h`<button type="button" class="btn" data-a="ask" data-c="member.status" data-id="${m}" data-status="paused" data-msg="오늘부터 휴회할까요? 잡혀 있는 수업이 비워지고, 복귀하면 쉰 날만큼 수강권 기간이 늘어납니다.">휴회 처리</button>` : h`<button type="button" class="btn pri" data-a="cmd" data-c="member.status" data-id="${m}" data-status="active" data-close="1">${x.status === 'paused' ? '휴회 끝내고 복귀' : '다시 등록 회원으로'}</button>`}
-    ${x.status !== 'left' ? h`<button type="button" class="btn bad" data-a="ask" data-c="member.status" data-id="${m}" data-status="left" data-msg="탈퇴 처리할까요? 기록은 남고 회원 로그인은 막힙니다. 남은 회차가 있으면 먼저 환불해 주세요.">탈퇴 처리</button>` : ''}${txOf(S, m).length || shopOf(S, m).length || Object.values(S.rents).some(r => r.memberId === m) ? '' : h`<button type="button" class="btn bad" data-a="ask" data-c="member.remove" data-id="${m}" data-to="members" data-msg="잘못 등록한 회원을 완전히 삭제할까요?">회원 삭제</button>`}` };
+    ${x.status !== 'left' ? h`<button type="button" class="btn bad" data-a="ask" data-c="member.status" data-id="${m}" data-status="left" data-msg="탈퇴 처리할까요? 기록은 남고 레슨 화면은 닫힙니다. 라켓을 맡기는 사람은 라켓 화면만 볼 수 있습니다. 남은 회차가 있으면 먼저 환불해 주세요.">탈퇴 처리</button>` : ''}${txOf(S, m).length || shopOf(S, m).length || Object.values(S.rents).some(r => r.memberId === m) ? '' : h`<button type="button" class="btn bad" data-a="ask" data-c="member.remove" data-id="${m}" data-to="members" data-msg="잘못 등록한 회원을 완전히 삭제할까요?">회원 삭제</button>`}` };
 };
-D.pin = ({ m, pin }) => { const t = `[${cfg(S).centerName}] ${name(m)} 회원님, 남은 회차와 성장 기록을 직접 보실 수 있습니다.\n주소: ${location.origin}\n아이디: ${S.members[m].phone}\n비밀번호: ${pin}`; return { title: '회원 로그인 안내', body: h`<p class="n" style="font-size:52px;letter-spacing:.08em">${pin}</p><p class="mute">이 번호는 지금 한 번만 보입니다. 안내 문구를 복사해 회원에게 보내 주세요.</p><pre class="rep">${t}</pre>`, okText: '안내 문구 복사', keep: true, ok: () => copy(t) }; };
+D.pin = ({ m, pin }) => { const me = isPupil(S, m), t = `[${cfg(S).centerName}] ${whoName(S, m)}${me ? ' 회원님, 남은 회차와 성장 기록을' : '님, 맡기신 라켓과 스트링 교체 시기를'} 직접 보실 수 있습니다.\n주소: ${location.origin}\n아이디: ${S.members[m]?.phone || S.gear[m]?.phone}\n비밀번호: ${pin}\n로그인한 뒤 알림을 켜면 ${me ? '수업과 공지를' : '작업이 끝났을 때와 이벤트를'} 알려 드립니다.`; return { title: me ? '회원 로그인 안내' : '손님 로그인 안내', body: h`<p class="n" style="font-size:52px;letter-spacing:.08em">${pin}</p><p class="mute">이 번호는 지금 한 번만 보입니다. 안내 문구를 복사해 보내 주세요.</p><pre class="rep">${t}</pre>`, okText: '안내 문구 복사', keep: true, ok: () => copy(t) }; };
 D.tx = ({ id, ty }) => { const t = S.tx[id] || { type: ty, date: today.startsWith(ui.ym) ? today : ui.ym + '-01', method: '카드', amount: '' }, o = t.type === 'out'; return { title: `${o ? '지출' : '기타 수입'} ${id ? '수정' : '입력'}`, body: h`${F.seg('category', '항목', o ? OUT_CATS : IN_CATS.slice(1).filter(c => !['용품 판매', '코트 대여'].includes(c) || c === t.category), t.category || (o ? OUT_CATS[0] : '기타'))}<div class="g2">${F.money('amount', '금액', t.amount)}${F.date('date', '날짜', t.date)}</div>${F.seg('method', '결제 방법', METHODS, t.method)}${F.text('memo', '내용', t.memo, { ph: o ? '예: 12월 코트 임대료' : '예: 대회 참가비 정산' })}${o ? F.chk('fixed', '매달 나가는 고정비', t.fixed) : h`<p class="small mute">라켓과 스트링은 라켓·스트링에서, 대관은 대관에서 적으면 여기에 저절로 들어옵니다.</p>`}${id ? h`<button type="button" class="btn sm bad" data-a="ask" data-c="tx.remove" data-id="${id}" data-msg="이 내역을 삭제할까요?">삭제</button>` : ''}`, ok: f => run('tx.save', { id, type: t.type, category: f.category, amount: money(f.amount), date: f.date, method: f.method, memo: f.memo, fixed: !!f.fixed }, '저장했습니다.') }; };
 D.product = ({ id }) => { const p = S.products[id] || { kind: 'weekly', perWeek: 1, len: 1, count: 4, price: '', days: 35, active: true }; return { title: id ? '수강권 종류 수정' : '수강권 종류 추가', body: h`${F.text('name', '이름', p.name, { req: true, ph: '예: 2:1 주 2회' })}${F.seg('kind', '방식', [['weekly', '매주 정해진 횟수'], ['coupon', '쿠폰 (자유롭게 사용)']], p.kind)}${F.seg('len', '한 번 수업', LEN(), p.len || 1)}<div class="g2">${F.num('perWeek', '주 횟수', p.perWeek || 1, { min: 1, max: 7 })}${F.num('count', '총 횟수', p.count, { min: 1, hint: `${cfg(S).lessonMin}분을 1회로 셉니다` })}${F.money('price', '금액', p.price)}${F.num('days', '유효 기간 (일)', p.days, { min: 1 })}</div>${F.chk('active', '새로 등록할 때 보이기', p.active)}`, change(e, f) { const c = f.kind.value === 'coupon'; f.perWeek.disabled = f.perWeek.closest('label').hidden = f.len[0].closest('fieldset').hidden = c; f.count.nextElementSibling.textContent = `${c ? couponMin(S) : cfg(S).lessonMin}분을 1회로 셉니다`; if (['len', 'perWeek'].includes(e?.name) && f.kind.value === 'weekly') f.count.value = 4 * f.perWeek.value * f.len.value; }, ok: f => run('product.save', { id, name: f.name, kind: f.kind, perWeek: +f.perWeek || 1, len: +f.len, count: +f.count, price: money(f.price), days: +f.days, active: !!f.active }, '저장했습니다.') }; };
 D.center = () => { const s = cfg(S); return { title: '센터 정보', body: h`${F.text('centerName', '센터 이름', s.centerName, { req: true })}${F.text('courts', '코트', s.courts.join(', '), { hint: '쉼표로 나누어 적으세요' })}${F.text('coaches', '코치', s.coaches.join(', '), { hint: '쉼표로 나누어 적으세요' })}<div class="g2">${F.num('openHour', '시작 시간', s.openHour, { max: 23 })}${F.num('closeHour', '마감 시간', s.closeHour, { min: 1, max: 24 })}</div>${F.text('phone', '센터 전화번호', s.phone, { type: 'tel', hint: '회원 첫 화면에 문의 단추로 보입니다' })}${F.text('account', '입금 계좌', s.account, { hint: '미납 안내와 재등록 문구에 들어갑니다' })}`, ok: f => run('settings.save', { ...f, courts: f.courts.split(','), coaches: f.coaches.split(','), openHour: +f.openHour, closeHour: +f.closeHour }, '저장했습니다.') }; };
 const NTPL = [
   ['휴관', '○월 ○일 휴관 안내', '○○ 관계로 하루 쉽니다.\n이 날 수업은 회차가 차감되지 않습니다.'], ['시간 변경', '운영 시간이 바뀝니다', '○월 ○일부터 운영 시간이 바뀝니다.\n평일 ○시 – ○시, 주말 ○시 – ○시'],
   ['레슨비', '레슨비 안내', '○월 ○일부터 레슨비가 바뀝니다.\n이미 등록하신 수강권은 그대로 쓰실 수 있습니다.'], ['행사', '회원 교류전을 엽니다', '일시: ○월 ○일 ○시\n대상: 레벨 ○ 이상\n신청: 수업 때 말씀해 주세요.'],
+  ['스트링 이벤트', '스트링 할인 이벤트', '기간: ○월 ○일 – ○월 ○일\n스트링 작업을 ○% 할인해 드립니다.\n라켓을 센터에 맡겨 주세요.'],
 ];
 D.notice = ({ id }) => {
   const n = noticesOf(S).find(x => x.id === id) || {};
-  return { title: id ? '공지 고치기' : '공지 쓰기', body: h`${id ? '' : h`<fieldset><legend>자주 쓰는 공지</legend><div class="seg q">${NTPL.map(([t], i) => h`<button type="button" data-a="ntpl" data-i="${i}">${t}</button>`)}</div></fieldset>`}${F.text('title', '제목', n.title, { req: true, attr: 'maxlength="60"' })}${F.area('body', '내용', n.body, { rows: 6 })}${F.text('until', '보여 줄 마지막 날', n.until, { type: 'date', hint: '비워 두면 계속 보입니다' })}${F.chk('pin', '중요한 공지로 맨 위에 고정', n.pin)}${id && id !== 'old' ? F.chk('again', '회원에게 새 글로 다시 알리기', false) : ''}`,
-    okText: id ? '저장' : '올리기', ok(f) { if (/○/.test(f.title + f.body)) throw new Error('○로 남은 자리를 채워 주세요.'); return run('notice.save', { id, title: f.title, body: f.body, until: f.until, pin: !!f.pin, again: !!f.again }, id ? '공지를 고쳤습니다.' : store.alarms ? `공지를 올렸습니다. 알림을 켠 회원 ${store.alarms}명에게 곧 알림이 갑니다.` : '공지를 올렸습니다. 회원 첫 화면에 보입니다.'); } };
+  return { title: id ? '공지 고치기' : '공지 쓰기', body: h`${id ? '' : h`<fieldset><legend>자주 쓰는 공지</legend><div class="seg q">${NTPL.map(([t], i) => h`<button type="button" data-a="ntpl" data-i="${i}">${t}</button>`)}</div></fieldset>`}${F.text('title', '제목', n.title, { req: true, attr: 'maxlength="60"' })}${F.area('body', '내용', n.body, { rows: 6 })}${F.seg('to', '받는 사람', [['', '모두'], ['in', '레슨생만'], ['out', '비레슨생만']], n.to || '')}<p class="small mute" id="toN"></p>${F.text('until', '보여 줄 마지막 날', n.until, { type: 'date', hint: '비워 두면 계속 보입니다' })}${F.chk('pin', '중요한 공지로 맨 위에 고정', n.pin)}${id && id !== 'old' ? F.chk('again', '회원에게 새 글로 다시 알리기', false) : ''}`,
+    change(e, f) { const a = audience(S, { to: f.to.value }), on = a.filter(p => store.alarms.has(p.id)).length; $('#toN').textContent = `${a.length}명의 첫 화면에 보입니다.${store.kind === 'trial' ? ' 앱 알림을 켠 사람에게는 알림도 갑니다.' : ` 앱 알림을 켠 ${on}명에게는 알림도 갑니다.`}`; },
+    okText: id ? '저장' : '올리기', ok(f) { if (/○/.test(f.title + f.body)) throw new Error('○로 남은 자리를 채워 주세요.'); return run('notice.save', { id, title: f.title, body: f.body, to: f.to, until: f.until, pin: !!f.pin, again: !!f.again }, id ? '공지를 고쳤습니다.' : (on => on ? `공지를 올렸습니다. 알림을 켠 ${on}명에게 곧 알림이 갑니다.` : '공지를 올렸습니다. 받는 사람의 첫 화면에 보입니다.')(audience(S, { to: f.to }).filter(p => store.alarms.has(p.id)).length)); } };
 };
 D.noticeInfo = ({ id }) => {
   const n = noticesOf(S).find(x => x.id === id); if (!n) return { title: '공지', none: true, body: h`<p>지워진 공지입니다.</p>` };
-  const no = audience().filter(m => !isRead(S, id, m.id)).sort((a, b) => a.name.localeCompare(b.name)), all = audience().length;
-  return { title: n.title, okText: '카카오톡용 문구 복사', keep: true, ok: () => copy(noticeText(S, n)), body: h`<p class="small mute">${n.pin ? h`<span class="tag a">고정</span> ` : ''}${when(n)}</p><p class="pl nb">${n.body}</p>
-    ${id === 'old' ? '' : h`<div><p class="row sp"><b>${all}명 중 ${all - no.length}명이 읽었습니다</b></p><span class="prog full"><i><u style="width:${all ? 100 * (all - no.length) / all : 0}%"></u></i></span>${no.length ? h`<details><summary>안 읽은 회원 ${no.length}명</summary><p class="in mute">${no.map(m => m.name).join(', ')}</p></details>` : ''}</div>`}
+  const no = audience(S, n).filter(m => !isRead(S, id, m.id)).sort((a, b) => a.name.localeCompare(b.name)), all = audience(S, n).length;
+  return { title: n.title, okText: '카카오톡용 문구 복사', keep: true, ok: () => copy(noticeText(S, n)), body: h`<p class="small mute">${n.pin ? h`<span class="tag a">고정</span> ` : ''}${n.to ? h`<span class="tag c">${TO[n.to]}</span> ` : ''}${when(n)}</p><p class="pl nb">${n.body}</p>
+    ${id === 'old' ? '' : h`<div><p class="row sp"><b>${all}명 중 ${all - no.length}명이 읽었습니다</b></p><span class="prog full"><i><u style="width:${all ? 100 * (all - no.length) / all : 0}%"></u></i></span>${no.length ? h`<details><summary>안 읽은 사람 ${no.length}명</summary><p class="in mute">${no.map(m => m.name).join(', ')}</p></details>` : ''}</div>`}
     <div class="row"><button type="button" class="btn sm" data-a="open" data-dlg="notice" data-id="${id}">고치기</button><button type="button" class="btn sm bad" data-a="ask" data-c="notice.remove" data-id="${id}" data-msg="이 공지를 지울까요? 회원 화면에서도 사라집니다.">지우기</button></div>` };
 };
 /** 회원이 읽는 공지 */
@@ -2615,20 +2730,23 @@ Object.assign(A, {
   todo: d => { ui.todo = d.o === 'true' ? '' : d.v; render(); }, date: d => { ui.date = d.v; close(); if (page() === 'today' || page() === 'week') render(); else go('today'); }, ym: d => { ui.ym = d.v; render(); }, cal: d => { ui.cal = d.v; render(); }, tab: d => { ui.tab = d.v; render(); }, lv: d => { ui.lv = +d.v; render(); open('levelMembers', { n: +d.v }); },
   filter: d => { ui.filter = d.v; $('#rows').innerHTML = out(memberRows()); showOn(); },
   coach: d => { ui.coach = d.v; render(); }, mk: d => { ui.mk = d.v; render(); }, txAll: () => { ui.txAll = !ui.txAll; render(); },
+  addTo: d => { const e = $('#f-' + d.k); e.value = [e.value.trim(), d.v].filter(Boolean).join(', '); e.dispatchEvent(new Event('change', { bubbles: true })); },
   fill: d => { const e = $('#f-' + d.k); e.value = d.v; e.dispatchEvent(new Event('change', { bubbles: true })); },
   wk: d => { const e = $('#f-date'); e.value = addDays(e.value || today, +d.v); e.dispatchEvent(new Event('change', { bubbles: true })); },
   cue: d => { const e = $('#f-note'); e.value = (e.value.trim() ? e.value.trim() + '\n' : '') + d.v; e.dispatchEvent(new Event('change', { bubbles: true })); },
+  side: d => { ui.side = d.v; ui.txAll = false; render(); },
   rt: d => { ui.rt = d.v; ui.txAll = false; render(); },
   async tapMark(d) { const l = lessonAt(d.m, d.d, d.t, d.n); if (d.s === l?.status && d.r === undefined) return close(); await run('lesson.mark', { memberId: d.m, date: d.d, time: d.t, n: d.n, status: d.s, ...(d.r === undefined ? {} : { reason: d.r }) }, r => d.r !== undefined ? '결석 사유를 적었습니다.' : d.s === 'absent' ? (r.owed ? `${name(d.m)} 결석. 보강으로 남겼습니다.` : `${name(d.m)} 결석. 차감하지 않았습니다.`) : d.s === 'noshow' ? `${name(d.m)} 무단 결석. ${markMsg('', r).replace(/^ 출석[,.] /, '')}` : markMsg(name(d.m), r)); if (d.s === 'absent') open('tap', { m: d.m, d: d.d, t: d.t, n: d.n }); else close(); },
   shop: d => { ui.shop = d.v; ui.txAll = false; render(); }, strung: d => run('shop.status', { id: d.id, status: 'done' }, '작업을 끝냈습니다. 찾아갈 라켓으로 옮겼습니다.'),
   handed: d => owes(S, S.shop[d.id]) ? open('shopPay', { id: d.id, out: 1 }) : run('shop.status', { id: d.id, status: 'out' }, '찾아갔습니다.'),
+  tell: async d => { const f = dialog.querySelector('form'); await run('gear.tell', { who: d.who, msg: f.msg.value }, '알림을 보냈습니다.'); close(); },
   told: d => run('member.contact', { id: d.m, kind: dialog.querySelector('form').kind.value }),
   mark: d => run('lesson.mark', { memberId: d.m, date: d.d, time: d.t, n: d.n, status: d.s, reason: d.r }, r => d.s === 'absent' ? `${name(d.m)} 결석을 승인했습니다.` : markMsg(name(d.m), r)),
   markAll() { const items = day1(ui.date).filter(l => l.status === 'scheduled' && begun(l) && mine(l)).map(l => ({ memberId: l.memberId, date: l.date, time: l.time, n: l.n })); return run('lesson.markMany', { items }, r => `${r.n}명을 출석 처리했습니다.${r.noPass ? ` ${r.noPass}명은 남은 회차가 없습니다.` : ''}`); },
   async cmd({ c, close: cl, a, ...x }) { await run(c, x, '처리했습니다.'); if (cl) close(); }, ask: ({ a, ...x }) => open('confirm', x),
   undo: async d => { $('#toast').innerHTML = ''; await store.undo(d.k); toast('되돌렸습니다.'); }, copy: d => copy(d.v), fixed: () => run('tx.copyFixed', { month: ui.ym }, r => `고정비 ${r.n}건을 불러왔습니다.`),
   slotAdd: () => $('#slots').insertAdjacentHTML('beforeend', out(slotRow({ dow: 1, time: '19:00' }))) || dlg.d.change(), slotDel: (d, el) => { el.closest('[data-slot]').remove(); dlg.d.change(); },
-  preview: d => { ui.preview = d.m; close(); go('home'); }, exit: () => { const m = ui.preview; ui.preview = null; ui.tab = 'sum'; go(m ? 'm-' + m : 'today'); },
+  preview: d => { ui.preview = d.m; close(); go('home'); }, exit: () => { const m = ui.preview; ui.preview = null; ui.tab = 'sum'; go(!m ? 'today' : isPupil(store.S, m) ? 'm-' + m : 'g-' + m); },
   pin: async d => open('pin', { m: d.m, pin: await store.pin(d.m) }), logout: async () => { try { if (store.kind === 'server' && alarmState() === 'on') await store.alarmOff(await worker()); } catch { /* 서버가 로그아웃할 때 함께 지움 */ } setAlarm({ on: false }); await store.logout(); location.hash = ''; location.reload(); },
   // 원장이 미리 볼 때는 읽은 것으로 세지 않음 (체험판 예시는 예외)
   read: async d => { open('news', { id: d.id }); if (!isRead(S, d.id, meId()) && (session.role === 'member' || store.mode === 'demo')) await store.cmd('notice.read', { id: d.id, memberId: meId() }); },
@@ -2660,7 +2778,7 @@ document.addEventListener('change', e => { if (e.target.id === 'who') { ui.previ
 
 // ── 그리기 ──
 const NAV = [['today', '오늘 수업'], ['week', '시간표'], ['makeup', '보강'], ['members', '회원'], ['levels', '성장 단계'], ['notice', '공지사항'], ['shop', '라켓·스트링'], ['rent', '대관'], ['money', '수입·지출'], ['config', '설정']];
-const MNAV = [['home', '홈'], ['log', '출결'], ['grow', '성장'], ['pay', '결제']];
+const MNAV = [['home', '홈'], ['log', '출결'], ['grow', '성장'], ['gear', '라켓'], ['pay', '결제']];
 const page = () => decodeURIComponent(location.hash.slice(1));
 let lastPage;
 function render() {
@@ -2673,14 +2791,14 @@ function render() {
   if (drag?.on) { drag.late = true; return; } // 끌고 있는 동안에는 화면을 새로 그리지 않음
   let html, key;
   if (store.share && (!p || p === 'start')) { ui.preview = null; S = store.S; app.innerHTML = out(startPage()); document.title = `${cfg(S).centerName} 체험판`; if (lastPage !== 'start') { scrollTo(0, 0); lastPage = 'start'; } return; }
-  const strip = store.kind === 'trial' && session.role === 'admin' ? h`<div class="strip">${store.mode === 'demo' ? h`${store.share ? h`<button class="link row" style="gap:3px" data-a="go" data-to="start">${ic('prev', 's')}체험판</button>` : h`<b>체험판</b>`}<span class="mute wd">예시 데이터이며 모두 가상입니다</span>` : h`<b>${store.ready ? '내 데이터' : '불러오는 중…'}</b>`}<span class="row" style="margin-left:auto">${ui.preview ? h`<select id="who" aria-label="회원 고르기">${Object.values(store.S.members).map(m => h`<option value="${m.id}" ${m.id === ui.preview ? 'selected' : ''}>${m.name}</option>`)}</select>` : ''}<span class="sw"><button data-a="exit" aria-pressed="${String(!ui.preview)}">원장 화면</button>${Object.keys(store.S.members).length ? h`<button data-a="preview" data-m="${ui.preview || sample()}" aria-pressed="${String(!!ui.preview)}">회원 화면</button>` : ''}</span></span></div>` : ui.preview ? h`<div class="strip"><span><b>${name(ui.preview)}</b> 회원이 보는 화면입니다</span><button class="btn sm" data-a="exit" style="margin-left:auto">원장 화면으로</button></div>` : '';
+  const strip = store.kind === 'trial' && session.role === 'admin' ? h`<div class="strip">${store.mode === 'demo' ? h`${store.share ? h`<button class="link row" style="gap:3px" data-a="go" data-to="start">${ic('prev', 's')}체험판</button>` : h`<b>체험판</b>`}<span class="mute wd">예시 데이터이며 모두 가상입니다</span>` : h`<b>${store.ready ? '내 데이터' : '불러오는 중…'}</b>`}<span class="row" style="margin-left:auto">${ui.preview ? h`<select id="who" aria-label="회원 고르기">${[['레슨생', true], ['비레슨생', false]].map(([x, on]) => [x, people(store.S).filter(p => p.pupil === on)]).filter(([, a]) => a.length).map(([x, a]) => h`<optgroup label="${x}">${a.map(p => h`<option value="${p.id}" ${p.id === ui.preview ? 'selected' : ''}>${p.name}</option>`)}</optgroup>`)}</select>` : ''}<span class="sw"><button data-a="exit" aria-pressed="${String(!ui.preview)}">원장 화면</button>${Object.keys(store.S.members).length ? h`<button data-a="preview" data-m="${ui.preview || sample()}" aria-pressed="${String(!!ui.preview)}">회원 화면</button>` : ''}</span></span></div>` : ui.preview ? h`<div class="strip"><span><b>${whoName(store.S, ui.preview)}</b>님이 보는 화면입니다</span><button class="btn sm" data-a="exit" style="margin-left:auto">원장 화면으로</button></div>` : '';
   if (isAdmin()) {
     const isM = p.startsWith('m-'), isG = p.startsWith('g-'), cur = isM ? 'member' : isG ? 'gearOf' : V[p] && p !== 'member' ? p : 'today'; key = isM || isG ? p : cur;
     const cnt = counts(), on = k => (k === cur || (k === 'members' && isM) || (k === 'shop' && isG)) ? new Raw('aria-current="page"') : '';
     html = h`${strip}<div class="shell"><nav class="side" aria-label="메뉴"><p class="brand">${brand(cfg(S).centerName)}</p>${NAV.map(([k, n]) => h`${{ today: h`<small>수업</small>`, members: h`<small>회원</small>`, shop: h`<small>경영</small>` }[k]}<a href="#${k}" ${on(k)}>${ic(k)}${n}${cnt[k] ? h`<span class="cnt n ${k === 'today' ? 'hot' : ''}">${cnt[k]}</span>` : ''}</a>`)}</nav><main>${isM ? V.member(p.slice(2)) : isG ? gearPage(p.slice(2)) : V[cur]()}</main><nav class="tabs" aria-label="메뉴">${['today', 'members', 'makeup', 'money'].map(k => NAV.find(x => x[0] === k)).map(([k, n]) => h`<a href="#${k}" ${on(k)}>${ic(k)}${n.replace(' 수업', '')}${cnt[k] ? h`<i class="${k === 'today' ? 'hot' : ''}" aria-label="${cnt[k]}건">${cnt[k]}</i>` : ''}</a>`)}<button data-a="open" data-dlg="menu" ${['notice', 'week', 'levels', 'shop', 'gearOf', 'rent', 'config'].includes(cur) ? new Raw('aria-current="page"') : ''}>${ic('more')}더 보기${cnt.levels + cnt.shop ? h`<i aria-label="${cnt.levels + cnt.shop}건">${cnt.levels + cnt.shop}</i>` : ''}</button></nav></div>`;
   } else {
-    const m = S.members[meId()], cur = M[p] ? p : 'home'; key = 'me' + cur;
-    html = m ? h`${strip}<div class="me"><main>${M[cur](m, memberInfo(S, m, at()))}</main><div class="foot">${sizeRow()}<div class="row sp">${alarmState() === 'none' ? h`<span></span>` : h`<button class="link" data-a="open" data-dlg="alarm">알림 설정</button>`}${session.role === 'member' ? h`<button class="link" data-a="logout">로그아웃</button>` : ''}</div></div><nav class="tabs" aria-label="메뉴">${MNAV.map(([k, n]) => h`<a href="#${k}" ${k === (cur === 'news' ? 'home' : cur) ? new Raw('aria-current="page"') : ''}>${ic({ home: 'home', log: 'today', grow: 'levels', pay: 'money' }[k])}${n}</a>`)}</nav></div>` : h`<p class="boot">회원 정보를 찾을 수 없습니다.</p>`;
+    const m = S.members[meId()], g = !m && S.gear[meId()], cur = g ? p === 'news' ? p : 'home' : M[p] ? p : 'home'; key = 'me' + cur;
+    html = m || g ? h`${strip}<div class="me"><main>${g ? cur === 'news' ? M.news(g) : guestHome(g) : M[cur](m, memberInfo(S, m, at()))}</main><div class="foot">${sizeRow()}<div class="row sp">${alarmState() === 'none' ? h`<span></span>` : h`<button class="link" data-a="open" data-dlg="alarm">알림 설정</button>`}${session.role === 'member' ? h`<button class="link" data-a="logout">로그아웃</button>` : ''}</div></div>${g ? '' : h`<nav class="tabs" aria-label="메뉴">${MNAV.map(([k, n]) => h`<a href="#${k}" ${k === (cur === 'news' ? 'home' : cur) ? new Raw('aria-current="page"') : ''}>${ic({ home: 'home', log: 'today', grow: 'levels', gear: 'shop', pay: 'money' }[k])}${n}</a>`)}</nav>`}</div>` : h`<p class="boot">회원 정보를 찾을 수 없습니다.</p>`;
   }
   app.innerHTML = out(html); document.title = isAdmin() ? `${cfg(S).centerName} 운영` : cfg(S).centerName;
   for (const k of open) app.querySelector(`details[data-k="${k}"]`)?.setAttribute('open', '');
@@ -2692,11 +2810,13 @@ function render() {
   if (key === 'week' && lastPage !== key) { const w = $('#wkS'), c = $('.wb .dc.t') || $('.wb .dc'), now = $('.wb .now'), first = [...document.querySelectorAll('.wb .lb')].map(b => b.offsetTop).sort((a, b) => a - b)[0] || 0; w.scrollTo(c.classList.contains('t') ? c.offsetLeft - $('.wb .ax').offsetWidth : 0, Math.max(0, (now ? now.offsetTop - w.clientHeight * .35 : first - 30))); }
   if (lastPage !== key) { scrollTo(0, 0); lastPage = key; }
 }
+/** 체험판에서 보여 줄 라켓 손님 */
+const sampleGuest = () => people(store.S).find(p => !p.pupil)?.id;
 const sample = () => Object.values(store.S.members).find(m => m.status === 'active')?.id || Object.keys(store.S.members)[0];
 /** 원장님께 보내는 체험판의 첫 화면 */
 const startPage = () => h`<div class="start"><div class="top">${court()}<div><h1>${brand(cfg(S).centerName, cfg(S).centerName)}</h1><p>운영 프로그램 체험판</p></div></div>
-  <div class="doors"><button data-a="go" data-to="today"><span><b>원장 화면</b>출석, 보강, 수강권, 라켓·스트링, 대관, 수입과 지출</span>${ic('next')}</button><button data-a="preview" data-m="${sample()}"><span><b>회원 화면</b>남은 회차, 결석 신청, 출결, 성장 기록</span>${ic('next')}</button></div>
-  <div class="try"><h2>이렇게 눌러 보세요</h2><ol>${[['today', '출석을 누르면', '남은 회차가 바로 줄어듭니다'], ['week', '시간표에서 수업을 끌면', '시간이 바뀝니다. 누르면 출석과 결석을 바로 적습니다'], ['notice', '공지를 쓰면', '회원 첫 화면에 뜨고, 몇 명이 읽었는지 보입니다'], ['shop', '스트링 작업을 추가하면', '라켓, 스트링, 텐션이 손님마다 남고 매출에도 들어갑니다'], ['home', '회원이 결석을 신청하면', '원장 화면의 챙길 일에 올라옵니다']].map(([to, a, b]) => h`<li><button data-a="${to === 'home' ? 'preview' : 'go'}" data-to="${to}" data-m="${sample()}"><span><b>${a}</b><br>${b}</span>${ic('next', 's')}</button></li>`)}${alarmState() === 'none' ? '' : h`<li><button data-a="open" data-dlg="alarm"><span><b>알림을 켜면</b><br>공지나 결석 신청이 어떤 모양으로 오는지 보입니다</span>${ic('next', 's')}</button></li>`}</ol>
+  <div class="doors"><button data-a="go" data-to="today"><span><b>원장 화면</b>출석, 보강, 수강권, 라켓·스트링, 대관, 수입과 지출</span>${ic('next')}</button><button data-a="preview" data-m="${sample()}"><span><b>회원 화면</b>남은 회차, 결석 신청, 성장 기록, 내 라켓</span>${ic('next')}</button>${sampleGuest() ? h`<button data-a="preview" data-m="${sampleGuest()}"><span><b>비레슨생 화면</b>레슨 없이 스트링만 맡기는 분이 보는 화면</span>${ic('next')}</button>` : ''}</div>
+  <div class="try"><h2>이렇게 눌러 보세요</h2><ol>${[['today', '출석을 누르면', '남은 회차가 바로 줄어듭니다'], ['week', '시간표에서 수업을 끌면', '시간이 바뀝니다. 누르면 출석과 결석을 바로 적습니다'], ['notice', '공지를 쓰면', '회원 첫 화면에 뜨고, 몇 명이 읽었는지 보입니다'], ['shop', '스트링이나 튜닝 작업을 추가하면', '손님마다 라켓 기록이 남고, 매출을 레슨생과 비레슨생으로 나눠 볼 수 있습니다'], ['home', '회원이 결석을 신청하면', '원장 화면의 챙길 일에 올라옵니다']].map(([to, a, b]) => h`<li><button data-a="${to === 'home' ? 'preview' : 'go'}" data-to="${to}" data-m="${sample()}"><span><b>${a}</b><br>${b}</span>${ic('next', 's')}</button></li>`)}${alarmState() === 'none' ? '' : h`<li><button data-a="open" data-dlg="alarm"><span><b>알림을 켜면</b><br>공지나 결석 신청이 어떤 모양으로 오는지 보입니다</span>${ic('next', 's')}</button></li>`}</ol>
   ${canInstall() ? h`<button class="btn wide" data-a="install">${ic('phone', 's')}휴대폰에 앱으로 설치</button>` : ''}<p class="small mute">회원 ${Object.keys(S.members).length}명과 여섯 달 기록은 모두 가상입니다. 눌러 본 내용은 이 기기에만 남고 다음 날 처음 상태로 돌아갑니다. 실제 회원 정보는 넣지 마세요.</p></div></div>`;
 D.install = () => {
   const steps = inApp ? [kakao ? '아래 단추로 기본 브라우저를 엽니다' : '오른쪽 위 메뉴에서 다른 브라우저로 열기를 고릅니다', '열린 화면에서 앱으로 설치하기를 누릅니다'] : ios ? ['화면 아래나 위의 공유 단추(네모에서 화살표가 올라가는 모양)를 누릅니다', '목록에서 홈 화면에 추가를 고릅니다', '오른쪽 위 추가를 누릅니다'] : ['브라우저 오른쪽 위 메뉴(점 세 개)를 누릅니다', '앱 설치 또는 홈 화면에 추가를 고릅니다'];
@@ -2706,7 +2826,7 @@ D.menu = () => ({ title: '더 보기', none: true, body: h`${sizeRow()}<div clas
 const counts = () => { const t = todos(S, at()); return { today: t.requests.length + t.late.length, makeup: t.makeup.length, levels: t.evals.length + t.promote.length, shop: t.strings.length, rent: t.rentDue.length }; };
 function login() {
   if ($('#login')) return; const setup = session.needSetup, admin = page() === 'admin' || setup;
-  $('#app').innerHTML = out(h`<div class="login">${court()}<div class="art"><p class="brand">${brand(session.centerName || '테니스 레슨장')}</p><h1>${setup ? '운영을 시작할 준비를 합니다' : admin ? '원장님 로그인' : '나의 테니스는 지금 어디쯤일까요'}</h1>${setup || admin ? '' : h`<p>남은 회차와 성장 기록을 확인하세요</p>`}</div>
+  $('#app').innerHTML = out(h`<div class="login">${court()}<div class="art"><p class="brand">${brand(session.centerName || '테니스 레슨장')}</p><h1>${setup ? '운영을 시작할 준비를 합니다' : admin ? '원장님 로그인' : '나의 테니스는 지금 어디쯤일까요'}</h1>${setup || admin ? '' : h`<p>남은 회차와 성장 기록, 라켓과 스트링을 확인하세요</p>`}</div>
   <form id="login">${setup ? h`<p>관리자 비밀번호를 정해 주세요. 이 비밀번호로 모든 회원 정보를 관리하게 되니 다른 곳에서 쓰지 않는 것으로 정하세요.</p>${F.text('password', '새 비밀번호 (8자 이상)', '', { type: 'password', req: true, ac: 'new-password' })}` : admin ? F.text('password', '관리자 비밀번호', '', { type: 'password', req: true, ac: 'current-password' }) : h`${F.text('phone', '전화번호', '', { type: 'tel', req: true, ac: 'username' })}${F.text('password', '비밀번호', '', { type: 'password', req: true, ac: 'current-password', hint: '센터에서 받은 여섯 자리 숫자' })}`}<p class="err" role="alert"></p><button class="btn pri">${setup ? '시작하기' : '로그인'}</button>${setup ? '' : h`<a href="#${admin ? '' : 'admin'}" class="link" style="text-decoration:none">${admin ? '회원 로그인으로' : '원장님이신가요?'}</a>`}</form><button class="btn" id="instL" data-a="install" ${canInstall() ? '' : 'hidden'}>${ic('phone', 's')}앱으로 설치</button></div>`);
   $('#login').addEventListener('submit', async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); try { setup ? await store.setup(f.password) : await store.login({ role: admin ? 'admin' : 'member', ...f }); $('#login').remove(); location.hash = ''; await boot(); } catch (x) { e.target.querySelector('.err').textContent = x.message; } });
 }
