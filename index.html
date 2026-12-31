@@ -20,7 +20,7 @@
 --bg:light-dark(#eef0ec,#0c0e0d);--card:light-dark(#fff,#181b19);--soft:light-dark(#f4f5f2,#222623);--fill:light-dark(rgb(24 44 32/.075),rgb(230 245 236/.1));--ink:light-dark(#131815,#f3f6f3);--mute:light-dark(#5c665f,#a3ada6);--line:light-dark(rgb(24 44 32/.12),rgb(230 245 236/.13));--edge:light-dark(#b9c1bb,#4d5650);
 --court:light-dark(#17643f,#24774d);--go:light-dark(#17643f,#7ccfa1);--tint:light-dark(#e5efe9,#1c3327);--bar:light-dark(#2a7d54,#3f9d6d);--grey:light-dark(#8b948e,#7a847d);
 --clay:light-dark(#c4502a,#bd4d27);--clayt:light-dark(#ad3d1a,#ff9f7e);--clays:light-dark(#fbebe4,#3a231b);
---cp:light-dark(#e2ec5a,#646e15);--cpi:light-dark(#2f3506,#fbfde4);
+--cp:light-dark(#e2ec5a,#646e15);--cpi:light-dark(#2f3506,#fbfde4);--mv:light-dark(#bcd8f7,#1d3f63);--mvi:light-dark(#1a4f87,#a5cdf5);
 --s1:light-dark(#a3ceb6,#2f5a44);--s2:light-dark(#78b595,#3a7255);--s3:light-dark(#4f9b74,#468b67);--s4:light-dark(#2f7d56,#5ba67e);--s5:light-dark(#1f6845,#7fc49d);--s6:light-dark(#0f4a30,#ade0c3);
 --in:#1f7049;--out:#134c32;--r:18px;--num:"Court Num","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -166,6 +166,8 @@ details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{
 .lb.mkp{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--bar)}.lb.cp{background:var(--cp);color:var(--cpi)}.lb.cp .n,.lb.cp small{color:inherit}
 .lb.rt{background:repeating-linear-gradient(-45deg,light-dark(#e3e5e1,#343a36) 0 5px,light-dark(#eceeea,#2c312e) 5px 10px);box-shadow:inset 3px 0 0 var(--grey)}.lb.rt .bx{padding-left:10px}.lb.rt .n{color:inherit}
 .lb.dn{background:light-dark(#e4e7e3,#2c322e);color:var(--mute);font-weight:500}.lb.dn.cp{background:light-dark(#f1f4c9,#3b4019);color:light-dark(#5c6222,#c3c98e)}.lb.dn .n{color:inherit}.lb.dn .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px;stroke-width:2.8;color:var(--bar)}
+/* 시간을 옮긴 수업만 하늘색 */
+.lb.mvd{background:var(--mv);color:var(--ink);box-shadow:inset 3px 0 0 var(--mvi)}.lb.mvd .n,.lb.mvd small{color:var(--mvi)}.lb.mvd .bx{padding-left:9px}.lb.mvd.dn{background:light-dark(#e3edf8,#1c2c3d);color:light-dark(#4d6076,#a3b6c9)}.lb.mvd.dn .n,.lb.mvd.dn small{color:inherit}
 .lb.off{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font-weight:500}.lb.off .n,.lb.off .bx>span{color:inherit;text-decoration:line-through}.lb.ns{background:var(--clays);box-shadow:none;color:var(--clayt)}.lb.ns small{color:inherit}
 .dc .now{position:absolute;z-index:2;left:0;right:0;top:calc(var(--rh)*var(--y));height:0;border-top:2px solid var(--clay);pointer-events:none}.dc .now::before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--clay)}
 .lb.lift{opacity:.35}.lb.drop{z-index:3;pointer-events:none;box-shadow:0 0 0 2px var(--court),0 8px 22px rgb(0 0 0/.24);opacity:1}.lb.drop.bad{background:var(--clays);color:var(--clayt);box-shadow:0 0 0 2px var(--clay)}.lb.drop.bad .n{color:inherit}.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
@@ -176,7 +178,7 @@ dialog.pop{width:min(396px,calc(100vw - 24px));border-radius:18px}dialog.pop::ba
 .chg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:17px}.chg span{color:var(--mute)}.fts .tk{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);line-height:1.15;cursor:default}.fts .tk small{display:block;font:500 13px/1.2 "Pretendard Variable",Pretendard,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}.mkn{padding-top:12px}
 /* 대관 */
 .rnr{grid-template-columns:104px minmax(0,1fr) auto}.rnr>:first-child .n{display:block;font-size:22px;line-height:1.15}.rnr small{font-size:13px;color:var(--mute)}.rnr .r{display:grid;justify-items:end;gap:3px;text-align:right}.rti{background:var(--fill)!important;color:var(--mute)!important}.tag.cp{background:var(--cp);color:var(--cpi)}.sk.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.lg{gap:6px 16px!important;margin-top:8px;font-size:14px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:light-dark(#c4ddcf,#2a4a39)}.lg .dn{background:light-dark(#d5dad6,#3c433e)}.lg .mkp{background:none;box-shadow:inset 0 0 0 1.5px var(--bar)}.lg .cp{background:var(--cp)}.lg .rt{background:repeating-linear-gradient(-45deg,var(--grey) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--grey)}.lg .off{background:none;position:relative}.lg .off::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--clayt)}
+.lg{gap:6px 16px!important;margin-top:8px;font-size:14px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:light-dark(#c4ddcf,#2a4a39)}.lg .dn{background:light-dark(#d5dad6,#3c433e)}.lg .mkp{background:none;box-shadow:inset 0 0 0 1.5px var(--bar)}.lg .cp{background:var(--cp)}.lg .mvd{background:var(--mv);box-shadow:inset 3px 0 0 var(--mvi)}.lg .rt{background:repeating-linear-gradient(-45deg,var(--grey) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--grey)}.lg .off{background:none;position:relative}.lg .off::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--clayt)}
 
 /* 돈 */
 .plot{display:grid;grid-template-columns:46px minmax(0,1fr);margin-top:20px}.yx{position:relative;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.yx span{white-space:nowrap;position:absolute;right:10px;transform:translateY(50%)}.chart{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:230px;border-bottom:1px solid var(--edge);align-items:end}.chart hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:1px solid var(--line)}
@@ -654,16 +656,19 @@ const noticeText = (S, n) => `[${cfg(S).centerName}] ${n.title}\n\n${n.body}`;
 const suggest = (S, m, i) => { const p = practice(S, m.id, i.evals[0]?.date); return i.evals.length ? i.level.lacking.slice().sort((a, b) => p[a.id] - p[b.id]) : []; };
 
 const over = (S, l, t, min) => mins(l.time) < t + min && t < mins(l.time) + spanOf(S, l);
+/** 어느 코트인지. 이름이 비었거나 지금 설정에 없는 이름(가져온 회원, 이름을 바꾼 코트)은 첫 코트로 봄 */
+const courtOf = (S, name) => { const all = cfg(S).courts; return all.includes(name) ? name : all[0]; };
+const sameCourt = (S, a, b) => courtOf(S, a) === courtOf(S, b);
 /** 그날 코트를 쓰는 것: 결석이 아닌 수업과 대관 */
 const using = (S, date) => [...schedule(S, date).filter(l => l.status !== 'absent'), ...rentsOn(S, date)];
 const busyText = (S, o) => o.kind ? `${o.time}에 ${RENT[o.kind]}이 있습니다.` : `${o.time}에 ${S.members[o.memberId].name} 회원 수업이 있습니다.`;
 /** 같은 코트에서 시간이 겹치는 수업과 대관. min은 길이(분) */
-const clash = (S, date, time, court, min = cfg(S).lessonMin) => using(S, date).filter(l => (l.court || '') === (court || '') && over(S, l, mins(time), min));
+const clash = (S, date, time, court, min = cfg(S).lessonMin) => using(S, date).filter(l => sameCourt(S, l.court, court) && over(S, l, mins(time), min));
 /** 그 코트에서 min분 수업을 시작할 수 있는 시간과, 이미 차 있는 시간(by에 그 수업). who를 주면 그 회원의 다른 수업도 피하고, skip은 옮기는 중인 수업.
  *  다른 수업이 끝나는 때도 넣어 자투리 없이 이어서 잡을 수 있음 */
 const dayTimes = (S, date, court, at, min = cfg(S).lessonMin, who, skip = []) => {
   const { openHour: a, closeHour: b, lessonMin: n } = cfg(S); if (S.closures[date]) return [];
-  const day = using(S, date).filter(l => !skip.includes(l.id) && ((l.court || '') === (court || '') || (who && l.memberId === who))), grid = new Set(), ends = day.map(l => mins(l.time) + spanOf(S, l));
+  const day = using(S, date).filter(l => !skip.includes(l.id) && (sameCourt(S, l.court, court) || (who && l.memberId === who))), grid = new Set(), ends = day.map(l => mins(l.time) + spanOf(S, l));
   for (let t = a * 60; t < b * 60; t += min % n ? min : n) grid.add(t);
   const had = who ? schedule(S, date, who).filter(l => l.status === 'absent' && !skip.includes(l.id)).map(l => mins(l.time)) : []; // 결석한 그 시각에 같은 회원을 또 넣지는 않음
   return [...new Set([...grid, ...ends])].filter(t => t >= a * 60 && t + min <= b * 60 && !had.includes(t)).sort((x, y) => x - y).map(t => ({ time: addMin('00:00', t), by: day.find(l => over(S, l, t, min)), on: grid.has(t) })).filter(t => (date > at.today || t.time > at.time) && (t.on || !t.by)).map(({ on, ...t }) => t);
@@ -678,7 +683,7 @@ const moveErr = (S, parts, d, t0, court, today) => {
   if (S.closures[d]) return '휴관일입니다.';
   if (mins(t0) + min > 1440) return '시간을 확인해 주세요.';
   if (parts.some(p => S.requests['r-' + p.id]?.status === 'pending')) return '결석 신청이 들어온 수업입니다. 신청을 먼저 처리해 주세요.';
-  const all = schedule(S, d).filter(o => !ids.includes(o.id)), hit = using(S, d).find(o => !ids.includes(o.id) && over(S, o, mins(t0), min) && (o.memberId === l.memberId || (o.court || '') === (court || '')));
+  const all = schedule(S, d).filter(o => !ids.includes(o.id)), hit = using(S, d).find(o => !ids.includes(o.id) && over(S, o, mins(t0), min) && (o.memberId === l.memberId || sameCourt(S, o.court, court)));
   if (hit) return busyText(S, hit);
   if (parts.some((p, k) => all.some(o => o.memberId === l.memberId && o.time === addMin(t0, k * n)))) return '이 회원이 결석한 시간입니다. 다른 시간을 골라 주세요.';
   if (parts.some((p, k) => { const a = p.forId && S.lessons[p.forId]; return a && d + addMin(t0, k * n) <= a.date + a.time; })) return '보강은 결석한 날 이후로 잡아 주세요.';
@@ -692,7 +697,7 @@ const rentErr = (S, r, d, t, min = r.min, court = r.court) => {
 /** 고정 시간이 다른 회원의 고정 시간과 겹치는지. [그 회원, 시간] */
 const slotClash = (S, slots, id) => {
   const n = cfg(S).lessonMin, out = [];
-  for (const m of Object.values(S.members)) if (m.id !== id && m.status === 'active') for (const s of m.slots) if (slots.some(v => v.dow === s.dow && (v.court || '') === (s.court || '') && Math.abs(mins(v.time) - mins(s.time)) < n)) out.push([m, s]);
+  for (const m of Object.values(S.members)) if (m.id !== id && m.status === 'active') for (const s of m.slots) if (slots.some(v => v.dow === s.dow && sameCourt(S, v.court, s.court) && Math.abs(mins(v.time) - mins(s.time)) < n)) out.push([m, s]);
   return out;
 };
 
@@ -966,7 +971,7 @@ const H = {
   /** 시간 옮기기. 40분 수업은 두 칸을 함께. always면 그날부터 고정 시간을 바꿈 */
   'lesson.move'(c, x) {
     const step = cfg(c.S).lessonMin, l = find(c, x), parts = Array.from({ length: len(c) }, (_, k) => k ? find({ S: c.S, memberId: l.memberId, date: l.date, time: addMin(l.time, k * step) }) : l);
-    const d = date(c.toDate), t0 = time(c.toTime), court = text(c.court ?? l.court, 30), coach = text(c.coach ?? l.coach, 30), to = k => addMin(t0, k * step), same = d === l.date && t0 === l.time && court === (l.court || '') && coach === (l.coach || '');
+    const d = date(c.toDate), t0 = time(c.toTime), court = text(c.court ?? l.court, 30), coach = text(c.coach ?? l.coach, 30), to = k => addMin(t0, k * step), same = d === l.date && t0 === l.time && sameCourt(c.S, court, l.court) && coach === (l.coach || '');
     if (same) return {};
     const bad = moveErr(c.S, parts, d, t0, court, x.today); if (bad) fail(bad);
     const m = c.S.members[l.memberId], bare = p => !p.note && !p.skills?.length;
@@ -989,9 +994,9 @@ const H = {
     }
     for (const p of parts) if (c.S.lessons[p.id]) c.del('lessons', p.id);
     parts.forEach((p, k) => {
-      const { virtual, movedFrom, ...r } = p, t = to(k), from = p.type === 'regular' ? movedFrom || { date: p.date, time: p.time } : null, home = from && from.date === d && from.time === t;
-      if (home && bare(p) && m.slots.some(s => s.dow === dow(d) && s.time === t && d >= s.from && (s.court || '') === court && (s.coach || '') === coach)) return; // 원래 자리로 돌아옴
-      c.put('lessons', { ...r, id: lessonId(m.id, d, t), date: d, time: t, court, coach, createdAt: r.createdAt || x.now, ...(from && !home ? { movedFrom: from } : {}) });
+      const { virtual, movedFrom, wasAt, ...r } = p, t = to(k), fixed = p.type === 'regular', from = movedFrom || wasAt || { date: p.date, time: p.time }, home = from.date === d && from.time === t; // 보강과 쿠폰은 비워 둘 고정 자리가 없어 처음 잡은 때만 적어 둠
+      if (home && bare(p) && m.slots.some(s => s.dow === dow(d) && s.time === t && d >= s.from && sameCourt(c.S, s.court, court) && (s.coach || '') === coach)) return; // 원래 자리로 돌아옴
+      c.put('lessons', { ...r, id: lessonId(m.id, d, t), date: d, time: t, court, coach, createdAt: r.createdAt || x.now, ...(home ? {} : fixed ? { movedFrom: from } : { wasAt: from }) });
     });
     return { back: !c.S.lessons[lessonId(m.id, d, t0)] };
   },
@@ -1193,7 +1198,7 @@ const sound = src => {
   if (!s || typeof s.centerName !== 'string' || !names(s.courts) || !names(s.coaches) || !whole(s.lessonMin, 5, 240) || (s.couponMin !== undefined && !whole(s.couponMin, 5, 240)) || !whole(s.openHour, 0, 23) || !whole(s.closeHour, 1, 24) || T.curriculum.main?.levels?.length !== 9) bad();
   for (const m of Object.values(T.members)) if (typeof m.name !== 'string' || !whole(m.level, 1, 9) || !['active', 'paused', 'left'].includes(m.status) || !day(m.joined) || !Array.isArray(m.slots) || !m.slots.every(v => whole(v.dow, 0, 6) && clock(v.time))) bad();
   for (const k of ['passes', 'lessons', 'evals', 'requests', 'reads']) for (const r of Object.values(T[k])) if (!Object.hasOwn(T.members, r.memberId)) delete T[k][r.id];
-  for (const l of [...Object.values(T.lessons), ...Object.values(T.requests)]) if (!day(l.date) || !clock(l.time) || typeof l.status !== 'string' || (l.min !== undefined && !whole(l.min, 5, 240)) || (l.movedFrom !== undefined && !(day(l.movedFrom?.date) && clock(l.movedFrom.time)))) bad();
+  for (const l of [...Object.values(T.lessons), ...Object.values(T.requests)]) if (!day(l.date) || !clock(l.time) || typeof l.status !== 'string' || (l.min !== undefined && !whole(l.min, 5, 240)) || ['movedFrom', 'wasAt'].some(k => l[k] !== undefined && !(day(l[k]?.date) && clock(l[k].time)))) bad();
   for (const p of Object.values(T.passes)) if (!day(p.start) || !day(p.end) || !whole(p.count, 1, 500) || !whole(p.price, 0, 1e9)) bad();
   for (const g of Object.values(T.gear)) { if (g.memberId ? g.id !== g.memberId : typeof g.name !== 'string') bad(); if (g.memberId && !Object.hasOwn(T.members, g.memberId)) { delete T.gear[g.id]; continue; } if (!Array.isArray(g.rackets) || !Array.isArray(g.want) || !g.rackets.every(r => typeof r?.id === 'string' && typeof r.name === 'string')) bad(); }
   for (const r of Object.values(T.rents)) { if (!day(r.date) || !clock(r.time) || !whole(r.min, 10, 720) || !Object.hasOwn(RENT, r.kind) || !whole(r.price, 0, 1e9) || !(r.memberId ? typeof r.memberId === 'string' : typeof r.name === 'string') || typeof r.createdAt !== 'string') bad(); if (r.memberId && !Object.hasOwn(T.members, r.memberId)) delete T.rents[r.id]; }
@@ -1263,7 +1268,7 @@ const reportText = (S, m, e) => {
     ...(e.missions.length ? ['', '지금 집중할 것', ...e.missions.map(t => '· ' + t)] : []), ...(e.comment ? ['', '코치 코멘트', e.comment] : [])].filter((l, i, a) => l || a[i - 1]).join('\n');
 };
 
-return { COLLS, DOW, OUT_CATS, IN_CATS, METHODS, RENT, SHOP, STYLES, WANTS, GRIPS, addDays, addMonths, dow, diffDays, daysIn, seoulNow, REASONS, digits, emptyState, upgrade, cfg, couponMin, spanOf, lessonsOf, passesOf, txOf, shopOf, soldTx, owes, whoName, stringText, tension, gearInfo, shopTodos, monthShop, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, lessonId, makeupOf, makeupState, passInfo, unpaid, schedule, blocks, slotBlocks, evalsOf, levelStatus, debutDate, levelOf, memberInfo, practice, noticesOf, isRead, noticeText, suggest, busyText, clash, dayTimes, freeTimes, moveErr, rentErr, slotClash, monthStats, todos, addMin, monthMoney, viewFor, RuleError, MEMBER_CMDS, uid, apply, merge, revert, parseSheet, reportText };
+return { COLLS, DOW, OUT_CATS, IN_CATS, METHODS, RENT, SHOP, STYLES, WANTS, GRIPS, addDays, addMonths, dow, diffDays, daysIn, seoulNow, REASONS, digits, emptyState, upgrade, cfg, couponMin, spanOf, lessonsOf, passesOf, txOf, shopOf, soldTx, owes, whoName, stringText, tension, gearInfo, shopTodos, monthShop, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, lessonId, makeupOf, makeupState, passInfo, unpaid, schedule, blocks, slotBlocks, evalsOf, levelStatus, debutDate, levelOf, memberInfo, practice, noticesOf, isRead, noticeText, suggest, courtOf, busyText, clash, dayTimes, freeTimes, moveErr, rentErr, slotClash, monthStats, todos, addMin, monthMoney, viewFor, RuleError, MEMBER_CMDS, uid, apply, merge, revert, parseSheet, reportText };
 })();
 
 const $xlsx = (() => {
@@ -1531,6 +1536,13 @@ function demoState(today) {
   post(16, 20, 'notice.save', { title: '수업 5분 전에 도착해 주세요', body: '앞뒤 수업이 바로 이어져 있어 정해진 시간에 시작하고 마칩니다.\n5분 먼저 오셔서 몸을 풀어 두시면 수업을 온전히 쓰실 수 있습니다.' });
   post(6, 17, 'notice.save', { title: '이번 달 레벨 평가를 시작합니다', body: '매주 다섯 분씩 수업 시간에 평가합니다. 따로 준비하실 것은 없습니다.\n결과는 성장 화면에서 지난 평가와 나란히 보실 수 있습니다.' });
   rackets(S, today, plan, run); rentals(S, today, plan, run, court);
+  // 며칠 안의 고정 수업 두 건은 시간을 옮겨 둠: 하나는 같은 날 다른 시간, 하나는 다음 날
+  let moved = '';
+  for (let k = 1, left = 2; k <= 9 && left; k++) for (const l of blocks(S, schedule(S, addDays(today, k)))) {
+    if (l.type !== 'regular' || l.status !== 'scheduled' || Object.values(S.requests).some(q => q.memberId === l.memberId) || S.members[l.memberId].name === moved) continue;
+    const to = addDays(l.date, 2 - left), h = +l.time.slice(0, 2), time = ![to, l.date].includes(off) && freeTimes(S, to, court, { today, time: '12:00' }, l.min, l.memberId, l.parts.map(p => p.id)).filter(t => +t.slice(3) % 20 === 0 && +t.slice(0, 2) !== h).sort((a, b) => Math.abs(+a.slice(0, 2) - h) - Math.abs(+b.slice(0, 2) - h))[0];
+    if (time) { run(today, 'lesson.move', { memberId: l.memberId, date: l.date, time: l.time, n: l.n, toDate: to, toTime: time }); moved = S.members[l.memberId].name; left--; break; }
+  }
   run(addDays(today, -2), 'data.backup');
   post(1, 9, 'closure.add', { date: off, reason: '코트 바닥 보수', notify: true });
   return S;
@@ -1719,7 +1731,7 @@ return { store };
 })();
 
 const $app = (() => {
-const { DOW, OUT_CATS, IN_CATS, METHODS, addDays, addMonths, addMin, dow, diffDays, daysIn, seoulNow, digits, cfg, lessonsOf, passesOf, txOf, lessonId, makeupOf, makeupState, passInfo, schedule, evalsOf, levelOf, levelStatus, debutDate, memberInfo, todos, monthMoney, viewFor, parseSheet, reportText, practice, suggest, clash, monthStats, REASONS, noticesOf, isRead, noticeText, blocks, slotBlocks, couponMin, spanOf, unpaid, dayTimes, moveErr, busyText, slotClash, rentErr, RENT, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, SHOP, STYLES, WANTS, GRIPS, shopOf, soldTx, owes, whoName, stringText, tension, gearInfo, shopTodos, monthShop } = $core;
+const { DOW, OUT_CATS, IN_CATS, METHODS, addDays, addMonths, addMin, dow, diffDays, daysIn, seoulNow, digits, cfg, lessonsOf, passesOf, txOf, lessonId, makeupOf, makeupState, passInfo, schedule, evalsOf, levelOf, levelStatus, debutDate, memberInfo, todos, monthMoney, viewFor, parseSheet, reportText, practice, suggest, clash, monthStats, REASONS, noticesOf, isRead, noticeText, blocks, slotBlocks, couponMin, spanOf, unpaid, dayTimes, moveErr, courtOf, busyText, slotClash, rentErr, RENT, rentsOn, rentTx, rentOwes, rentName, rentFee, monthRent, SHOP, STYLES, WANTS, GRIPS, shopOf, soldTx, owes, whoName, stringText, tension, gearInfo, shopTodos, monthShop } = $core;
 const { SKILLS, STAGES, PROGRAMS, COLORS, DEBUT, CUES } = $curriculum;
 const { store } = $store;
 const { backupFile, readBackup, MIME } = $xlsx;
@@ -1792,11 +1804,12 @@ const ICON = {
 };
 const iconOf = l => ICON[l.type === 'makeup' && l.status === 'attended' ? 'makeup' : l.status];
 const label = l => l.type === 'makeup' ? { scheduled: '보강 예정', attended: '보강 완료', absent: '보강 취소', noshow: '보강 불참' }[l.status] : { scheduled: '예정', attended: '출석', absent: '결석', noshow: '무단 결석' }[l.status];
+/** 한 번 옮긴 수업이면 원래 날짜와 시간 */
+const movedAt = l => { const p = (l.parts || [l])[0]; return p.movedFrom || p.wasAt; }, movedText = l => (o => o ? `${mdw(o.date)} ${o.time}에서 옮긴 수업` : '')(movedAt(l));
 /** 결석 ↔ 보강을 서로 설명하는 문장 */
 const linkText = l => {
   if (l.type === 'makeup' && l.forId) { const a = [...new Set((l.parts || [l]).map(p => S.lessons[p.forId]?.date).filter(Boolean))]; return a.length ? `${a.map(mdw).join(', ')} 결석에 대한 보강` : '보강 수업'; }
-  const org = (l.parts || [l])[0].movedFrom; if (org && l.status !== 'absent') return `${mdw(org.date)} ${org.time}에서 옮긴 수업`;
-  if (l.status !== 'absent') return '';
+  if (l.status !== 'absent') return movedText(l);
   const st = makeupState(S, l), k = makeupOf(S, l.id);
   return { none: '', waiting: `보강 대기 · ${md(l.deadline || l.date)}까지`, scheduled: k && `${mdw(k.date)} ${k.time} 보강 예정`, done: k && `${mdw(k.date)} 보강 완료`, forfeited: '보강 기한이 지나 소진' }[st];
 };
@@ -1894,14 +1907,15 @@ const forDates = l => [...new Set((l.parts || [l]).map(p => S.lessons[p.forId]?.
 const block = l => {
   const st = cfg(S).lessonMin, pos = `--y:${(minOf(l.time) - weekAt.a) / st};--h:${l.min / st};--k:${l.k};--of:${l.of}`, tall = l.min / st >= 1.4;
   if (l.kind) return h`<button class="lb rt" style="${pos}" data-a="open" data-dlg="rentTap" data-id="${l.id}" data-mv="rent" title="${RENT[l.kind]} · ${rentName(S, l)}"><span class="bx"><b class="n">${l.time}</b> ${RENT[l.kind].split(' ')[0]}${tall ? h`<small>${rentName(S, l)}${rentOwes(S, l) && l.date < today ? ' · 미납' : ''}</small>` : ` ${rentName(S, l)}`}</span></button>`;
-  const sub = l.status === 'noshow' ? '무단 결석' : l.status === 'absent' ? '결석' : l.type === 'makeup' ? `${forDates(l)} 결석 보강` : l.type === 'coupon' ? '쿠폰' : l.parts.some(p => p.movedFrom) ? '시간 변경' : long(l);
-  return h`<button class="lb ${{ coupon: 'cp', makeup: 'mkp' }[l.type] || ''} ${{ attended: 'dn', absent: 'off', noshow: 'off ns' }[l.status] || ''}" style="${pos}" data-a="open" data-dlg="tap" ${argsOf(l)} ${l.status === 'scheduled' ? new Raw('data-mv="lesson"') : ''} title="${[label(l), what(l), linkText(l), crt(l)].filter(Boolean).join(' · ')}"><span class="bx">${l.status === 'attended' ? ic('tick', 's') : ''}<b class="n">${l.time}</b> <span>${name(l.memberId)}</span>${sub && (tall || l.of < 2) ? h`<small class="${tall ? '' : 'in'}">${tall ? sub : l.status === 'noshow' ? '무단' : l.type === 'makeup' && l.status !== 'absent' ? '보강' : sub}</small>` : ''}</span></button>`;
+  const mv = movedAt(l), from = mv && `${+mv.date.slice(5, 7)}/${+mv.date.slice(8)} ${mv.time}`;
+  const sub = l.status === 'noshow' ? '무단 결석' : l.status === 'absent' ? '결석' : mv ? { makeup: `보강 · ${from}`, coupon: `쿠폰 · ${from}` }[l.type] || `${from}에서` : l.type === 'makeup' ? `${forDates(l)} 결석 보강` : l.type === 'coupon' ? '쿠폰' : long(l);
+  return h`<button class="lb ${{ coupon: 'cp', makeup: 'mkp' }[l.type] || ''} ${mv ? 'mvd' : ''} ${{ attended: 'dn', absent: 'off', noshow: 'off ns' }[l.status] || ''}" style="${pos}" data-a="open" data-dlg="tap" ${argsOf(l)} ${l.status === 'scheduled' ? new Raw('data-mv="lesson"') : ''} title="${[label(l), what(l), linkText(l), l.type === 'makeup' && movedText(l), crt(l)].filter(Boolean).join(' · ')}"><span class="bx">${l.status === 'attended' ? ic('tick', 's') : ''}<b class="n">${l.time}</b> <span>${name(l.memberId)}</span>${sub && (tall || l.of < 2) ? h`<small class="${tall ? '' : 'in'}">${tall ? sub : l.status === 'noshow' ? '무단' : l.status === 'absent' ? sub : l.type === 'makeup' ? '보강' : mv ? '옮김' : sub}</small>` : ''}</span></button>`;
 };
 V.week = () => {
   const d = ui.date, mon = addDays(d, -((dow(d) + 6) % 7)), days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(mon, i)), s = cfg(S), st = s.lessonMin, all = days.map(k => [...day1(k).filter(mine), ...(coachList().includes(ui.coach) ? [] : rentsOn(S, k))]), every = all.flat();
   const a = Math.min(s.openHour * 60, ...every.map(l => Math.floor(minOf(l.time) / 60) * 60)), b = Math.max(s.closeHour * 60, ...every.map(l => minOf(l.time) + l.min)), rows = Math.ceil((b - a) / st), per = 60 % st ? 1 : 60 / st, now = at().time; weekAt.a = a;
   const free = (ls, r) => { const x = a + r * st; return !ls.some(l => l.status !== 'absent' && minOf(l.time) < x + st && x < minOf(l.time) + l.min); };
-  return h`<header class="band"><div class="hd"><div><h1>시간표 <span>${md(mon)} – ${md(days[6])}</span></h1><p class="row lg"><span><i></i>예정</span><span><i class="mkp"></i>보강</span><span><i class="cp"></i>쿠폰</span><span><i class="rt"></i>대관</span><span><i class="dn"></i>출석</span><span><i class="off"></i>결석</span></p></div><div class="row"><button class="btn sm" data-a="date" data-v="${today}">이번 주</button><button class="btn sm sq" data-a="date" data-v="${addDays(d, -7)}" aria-label="지난주">${ic('prev', 's')}</button><button class="btn sm sq" data-a="date" data-v="${addDays(d, 7)}" aria-label="다음 주">${ic('next', 's')}</button><button class="btn sm pri" data-a="open" data-dlg="add">${ic('plus', 's')}수업</button><button class="btn sm" data-a="open" data-dlg="rent">${ic('plus', 's')}대관</button></div></div></header>
+  return h`<header class="band"><div class="hd"><div><h1>시간표 <span>${md(mon)} – ${md(days[6])}</span></h1><p class="row lg"><span><i></i>예정</span><span><i class="mkp"></i>보강</span><span><i class="cp"></i>쿠폰</span><span><i class="mvd"></i>시간 옮김</span><span><i class="rt"></i>대관</span><span><i class="dn"></i>출석</span><span><i class="off"></i>결석</span></p></div><div class="row"><button class="btn sm" data-a="date" data-v="${today}">이번 주</button><button class="btn sm sq" data-a="date" data-v="${addDays(d, -7)}" aria-label="지난주">${ic('prev', 's')}</button><button class="btn sm sq" data-a="date" data-v="${addDays(d, 7)}" aria-label="다음 주">${ic('next', 's')}</button><button class="btn sm pri" data-a="open" data-dlg="add">${ic('plus', 's')}수업</button><button class="btn sm" data-a="open" data-dlg="rent">${ic('plus', 's')}대관</button></div></div></header>
   <div class="page">${coachSeg()}<p class="small mute wtip">수업을 누르면 출석과 결석을 적고, <span class="ms">끌어서 놓으면</span><span class="tc">길게 누른 채 끌면</span> 시간이 바뀝니다. 빈칸을 누르면 수업을 넣습니다.</p><div class="card wkc"><div class="scroll" id="wkS"><div class="wg" style="--rows:${rows};--per:${per}">
   <div class="wh"><span class="hr"></span>${days.map((k, i) => { const n = all[i].filter(l => !l.kind && l.status !== 'absent' && l.status !== 'noshow').length; return h`<div class="${k === today ? 't' : ''}"><b>${DOW[dow(k)]} ${+k.slice(8)}</b><span>${S.closures[k] ? '휴관' : n ? `${n}명` : '–'}</span></div>`; })}</div>
   <div class="wb"><div class="ax" aria-hidden="true">${Array.from({ length: rows }, (_, r) => { const x = a + r * st, m = x % 60; return h`<span class="n ${m ? 'q' : ''}">${m && per > 1 ? `:${m}` : `${Math.floor(x / 60)}:${String(m).padStart(2, '0')}`}</span>`; })}</div>${days.map((k, i) => h`<div class="dc ${k === today ? 't' : ''} ${S.closures[k] ? 'cl' : ''}" data-day="${k}">${S.closures[k] ? '' : Array.from({ length: rows }, (_, r) => free(all[i], r) ? h`<button class="add" tabindex="-1" style="--y:${r}" data-a="open" data-dlg="add" data-d="${k}" data-t="${addMin('00:00', a + r * st)}" aria-label="${mdw(k)} ${addMin('00:00', a + r * st)} 수업 추가">+</button>` : '')}${lanes(all[i]).map(block)}${k === today && minOf(now) >= a && minOf(now) < b ? h`<i class="now" style="--y:${(minOf(now) - a) / st}"></i>` : ''}</div>`)}</div>
@@ -1961,7 +1975,7 @@ D.tap = ({ m, d, t, n }) => {
   const l = lessonAt(m, d, t, n); if (!l) return { title: '수업', body: h`<p>수업을 찾을 수 없습니다.</p>`, none: true };
   const mem = S.members[m], left = leftOf(memberInfo(S, mem, { today }), l), a = argsOf(l), cp = l.type === 'coupon', mk = l.type === 'makeup', k = l.status === 'absent' && makeupOf(S, l.id), wait = l.status === 'absent' && makeupState(S, l) === 'waiting', req = S.requests['r-' + l.id]?.status === 'pending' && S.requests['r-' + l.id];
   const cut = `${cp ? '쿠폰 1' : l.n}회 차감`, keep = mk ? '보강 대기로' : cp ? '쿠폰 그대로' : keeps(m, d) ? '보강으로 남음' : '차감 없음', b = (s, x, y) => h`<button type="button" class="${s}" data-a="tapMark" data-s="${s}" ${a} aria-pressed="${String(l.status === s)}">${ICON[s]}<b>${x}</b><small>${y}</small></button>`;
-  return { title: mem.name, pop: `.lb[data-dlg="tap"][data-m="${m}"][data-d="${d}"][data-t="${l.time}"]`, none: true, body: h`<p class="tpt"><b>${mdw(d)} ${l.time} – ${addMin(l.time, l.min)}</b><br><span class="mute">${[label(l), what(l), l.status === 'scheduled' ? `${cp ? '쿠폰 ' : ''}${left.n}회 남음` : '', linkText(l), l.reason].filter(Boolean).join(' · ')}</span></p>
+  return { title: mem.name, pop: `.lb[data-dlg="tap"][data-m="${m}"][data-d="${d}"][data-t="${l.time}"]`, none: true, body: h`<p class="tpt"><b>${mdw(d)} ${l.time} – ${addMin(l.time, l.min)}</b><br><span class="mute">${[label(l), what(l), l.status === 'scheduled' ? `${cp ? '쿠폰 ' : ''}${left.n}회 남음` : '', linkText(l), l.type === 'makeup' && movedText(l), l.reason].filter(Boolean).join(' · ')}</span></p>
     ${mem.care ? h`<p class="notice clay row nowrap" style="white-space:normal">${ic('warn')}<b>${mem.care}</b></p>` : ''}${req ? h`<p class="notice clay">결석을 신청했습니다${req.createdAt.slice(0, 10) === d ? ' (당일 신청)' : ''}${req.reason ? `: ${req.reason}` : ''}</p>` : ''}
     <div class="mk3 ${d > today ? 'one' : ''}">${d > today ? '' : b('attended', '출석', cut)}${b('absent', '사유 있는 결석', keep)}${d > today ? '' : b('noshow', '무단 결석', cut)}</div>
     ${l.status === 'absent' ? h`<div class="seg q" role="group" aria-label="결석 사유">${REASONS.map(r => h`<button type="button" data-a="tapMark" data-s="absent" data-r="${r}" ${a} aria-pressed="${String(l.reason === r)}">${r}</button>`)}</div>` : ''}
@@ -2454,7 +2468,7 @@ D.move = ({ m, d, t, n, td, tt }) => {
   const was = h`<span>${mdw(d)} ${l.time}${long(l) && ` · ${long(l)}`}</span>`;
   if (td) return { title: `${name(m)} 시간 변경`, okText: '옮기기', body: h`<p class="chg">${was}${ic('next', 's')}<b>${mdw(td)} ${tt}</b></p>${how}`, ok: f => send(td, tt, f) };
   return { title: `${name(m)} 시간 변경`, okText: '옮기기', body: h`<p class="chg">지금 ${was}</p>${whenF(d < today ? today : d, l.time)}${one('court', '코트', s.courts, l.court)}<p id="busy" class="small"></p>${how}`,
-    change(e, f) { o.court = f.court.value; const { d: nd, t: nt } = whenSet(e, f, o), same = nd === d && nt === l.time && o.court === (l.court || ''), bad = nd && nt && !same ? moveErr(S, l.parts, nd, nt, o.court, today) : ''; $('#busy').innerHTML = out(saveOff(f, bad || same || !nd || !nt) && bad ? h`<b class="clay">${bad}</b>` : same ? h`<span class="mute">옮길 날짜와 시간을 고르세요.</span>` : h`<span class="mute">${nd && nt ? `${mdw(nd)} ${nt} – ${addMin(nt, l.min)}` : ''}${l.type === 'makeup' && nd > l.parts.map(p => S.lessons[p.forId]?.deadline || '9').sort()[0] ? ' · 보강 기한이 지난 날짜입니다' : ''}</span>`); },
+    change(e, f) { o.court = f.court.value; const { d: nd, t: nt } = whenSet(e, f, o), same = nd === d && nt === l.time && courtOf(S, o.court) === courtOf(S, l.court), bad = nd && nt && !same ? moveErr(S, l.parts, nd, nt, o.court, today) : ''; $('#busy').innerHTML = out(saveOff(f, bad || same || !nd || !nt) && bad ? h`<b class="clay">${bad}</b>` : same ? h`<span class="mute">옮길 날짜와 시간을 고르세요.</span>` : h`<span class="mute">${nd && nt ? `${mdw(nd)} ${nt} – ${addMin(nt, l.min)}` : ''}${l.type === 'makeup' && nd > l.parts.map(p => S.lessons[p.forId]?.deadline || '9').sort()[0] ? ' · 보강 기한이 지난 날짜입니다' : ''}</span>`); },
     ok: f => send(f.date, f.time, f) };
 };
 D.add = a => {
